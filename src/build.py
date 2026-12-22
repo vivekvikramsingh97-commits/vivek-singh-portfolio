@@ -1,0 +1,102 @@
+"""Builds index.html from the files in src/. Run from the repo root: python3 src/build.py (needs node)."""
+import re,json,os,subprocess
+O=open('src/opening.html').read();js=O[O.index('<script>')+8:O.index('</script>')].strip()
+def r(a,b,n=1):
+    global js
+    assert js.count(a)==n,(js.count(a),a[:70]);js=js.replace(a,b)
+# the opening, kept as it was, with sketched frames that lead somewhere
+js=js[1:].rstrip()[:-1]
+a=js.index("const P=[[");b=js.index("const D={");js=js[:a]+'''const P=[['ranbhoomi','ranbhoomi'],['squirrel','squirrel'],['bubble','pop-the-bubble'],['pepsi','pepsi'],['apocalyptica','apocalyptica'],['deerupt','deerupt'],['zbrain','zbrain'],['vidhi','vidhi']].map(([f,id])=>{const p=PROJECTS.find(x=>x.id==id);return[f,p.name,p.line,id]});
+/* the picture is coloured in by hand, so its edges stay ragged */
+const ragged=(w,h,k)=>{const D=max(9,w*.042);let d='';const e=()=>R()*D*1.25-D*.15;
+ if(k%2)for(let x=2;x<w-1;x+=3.4)d+=`M${n1(x+j(1.5)+2)} ${n1(e())}L${n1(x+j(1.5)-1)} ${n1(h-e())}`;else for(let y=2;y<h-1;y+=3.4)d+=`M${n1(e())} ${n1(y+j(1.5)+1.5)}L${n1(w-e())} ${n1(y+j(1.5)-1)}`;
+ for(let i=0;i<5;i++){const y=k%2?0:R()<.5?D*.4:h-D*.4;if(!(k%2))d+=`M${n1(D+R()*w*.2)} ${n1(y+j(2))}L${n1(w-D-R()*w*.3)} ${n1(y+j(4))}`}
+ return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect x="${D}" y="${D}" width="${w-2*D}" height="${h-2*D}"/><path d="${d}" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/></svg>`)}") 0 0/100% 100% no-repeat`};
+/* and boxed in twice with a quick white pencil */
+const boxed=(w,h)=>{const s=(o,v)=>{const q=(x1,y1,x2,y2)=>`M${n1(x1+j(3))} ${n1(y1+j(3))}Q${n1((x1+x2)/2+j(5))} ${n1((y1+y2)/2+j(5))} ${n1(x2+j(3))} ${n1(y2+j(3))}`;return q(o-v,o,w-o+v*1.5,o)+q(w-o,o-v,w-o,h-o+v)+q(w-o+v,h-o,o-v*1.4,h-o)+q(o,h-o+v,o,o-v)};return`<svg viewBox="0 0 ${n1(w)} ${n1(h)}" fill="none" stroke="#fff" stroke-linecap="round" aria-hidden="true"><path d="${s(3,7)}" stroke-width="2.4"/><path d="${s(-1.5,3)}" stroke-width="1.3" opacity=".7"/></svg>`};
+'''+js[b:]
+# the first screen: a wide quote on top, the roll standing two thirds across, a hello beside it
+r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;m=W<700;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(34,max(18,W*.021));hq=m?(H<745?26:33):big?min((W-2*pad)/17.6,H*.08):min(W*.05,50);const qb=70+1.92*hq;")
+r("let W,H,fw,","let big,pad,hq,W,H,fw,")
+r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-138-qb)/1.2/1.32,W*.25,470):min(H*(m?(H<745?.245:.29):.36),W*(m?.8:.44)/1.5,400)")
+r("y0=H*(m?.52:.585);","y0=big?qb+16+.642*T+max(0,H-138-qb-1.2*T)/2:H*(m?.5:.55);")
+r("x0=(m?-cw*.45:max(W*.032,18))+cw","x0=(m?-cw*.45:pad+6)+cw")
+r("s0=(m?.36:.95)*st+R0;\n anc=.5+(st/2+g/2)/W;","anc=.5+(st/2+g/2)/W;s0=big?anc*W-x0:(m?.36:.95)*st+R0;")
+r("const hq=m?33:min(W*.038,H*.06,50),mk=marks.length;","const X0=x0+s0,ix=big?X0+R0*1.75:pad;")
+r('left:${m?18:max(W*.032,18)}px;top:${m?72:min(72,H*.092)}px;width:${m?W-36:min(W*.62,hq*15.2)}px','left:${pad}px;top:${m?72:70}px;width:${big?hq*17.6:W-2*pad}px')
+r('and to feel.”<cite>from The Secret Life of Walter Mitty</cite></h1>`',"and to feel.”${big?'':'<cite>from The Secret Life of Walter Mitty</cite>'}</h1>${big?`<cite class=\"first on\" style=\"right:auto;left:${ix}px;top:${qb-54}px\">from The Secret Life<br>of Walter Mitty</cite>`:''}<div class=\"first on hey\" style=\"left:${big?mid(1)-fw/2+4:pad}px;width:${big?W-pad-mid(1)+fw/2:m?W*.6:min(W-2*pad,430)}px;top:${y0+T/2+A+(big?12:m?22:118)}px\"><p>I’m Vivek, a designer from Lucknow.</p></div>`")
+r('<text x="${x}" y="${up(x)-12}"','<text x="${i==1&&big?x-fw*.36:x}" y="${up(x)-12}"')
+a=js.index('+`<div class="hand on" id="hint"');b=js.index("+note(mid(2)-fw*.36",a)
+js=js[:a]+'+`<button class="hand on" id="hint" style="left:${big?ix+(W-pad-ix)*.18:m?W*.68:W*.66}px;top:${big?y0-T*.2:y0+T/2+A+16}px">scroll<svg viewBox="0 0 120 84" aria-hidden="true"><path d="M3 50C16 16 52 12 58 40C62 64 38 66 40 44C43 22 84 30 114 38M92 59L116 39L95 16"/></svg></button>`\n  '+js[b:]
+r("$('ask').style.top=(y0+T/2+A+(m?24:14))+'px';","$('hint').onclick=()=>slide(scrollY+st);{const o=$('offer').style,x=anc*W+W*.03+18;o.left=(big?x:pad)+'px';o.width=(big?W-pad-x:min(W-2*pad,520))+'px';o.top=(big?y0:y0+T/2+A+(m?48:64))+'px'};{const a=$('ask').style;a.left=pad+'px';a.right=m?pad+'px':'auto';a.top=(big?min(66,y0-T/2-A-118):m?(H<745?54:62):84)+'px'};")
+r("if(f!==cap){","if(big&&s<s0+st*.22)f=0;if(f!==cap){")
+r("$('hint').classList.toggle('on',s<s0+st*.35);","$('hint').classList.toggle('on',s<s0+st*.35);document.querySelectorAll('.first').forEach(e=>e.classList.toggle('on',s<s0+st*.22));")
+a=js.index("const c=mid(i),q=()=>");b=js.index("caps+=`<div class=\"cap\"")
+js=js[:a]+'''const c=mid(i),mk=ragged(Math.round(fw),Math.round(fh),i);
+  pics+=`<a class="pic" id="p${i}" href="#/${p[3]}" tabindex="-1" aria-hidden="true" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i style='-webkit-mask:${mk};mask:${mk}'><img src="bw/${p[0]}.jpg" alt=""><img src="roll/${p[0]}.jpg" alt=""></i>${boxed(fw,fh)}</a>`;
+  '''+js[b:]
+r('caps+=`<div class="cap" id="c${i}"','caps+=`<a class="cap" id="c${i}" href="#/${p[3]}"');r('<b>${p[1]}</b>${p[2]}</div>`})','<b>${p[1]}</b>${p[2]}<u>Look inside</u></a>`})')
+r("requestAnimationFrame(tick)}\nfunction paint","if(live)requestAnimationFrame(tick)}\nfunction paint")
+a=js.index("$('work').onclick=");b=js.index("/* grab the roll");js=js[:a]+js[b:]
+r("const go=y=>scrollTo","const slide=y=>scrollTo");r("e.preventDefault();go(scrollY","e.preventDefault();slide(scrollY")
+r("addEventListener('keydown',e=>{if(","addEventListener('keydown',e=>{if(live&&(");r("e.key=='ArrowLeft'){","e.key=='ArrowLeft')){")
+r("const size=()=>{const s=$('stage');","const size=()=>{const s=$('stage');if(!live||!s.clientWidth)return;")
+r("addEventListener('resize',size);blank();size();requestAnimationFrame(tick);","addEventListener('resize',size);blank();\nreturn{on(v){const was=live;live=v;if(v&&!was){pt=0;cur=null;last=-1;if($('stage').clientWidth!=bw)size();requestAnimationFrame(tick)}}}")
+r("const $=i=>document.getElementById(i),{sin","const {sin");r("let sd=7,","let live=false;const kinds=['product','brand','world','story'];let sd=7,")
+r("$('ask').inert=!done;","$('ask').inert=!done;$('offer').classList.toggle('on',done);$('offer').inert=!done;")
+a=js.index("const arts=[");b=js.index("\n];",a)+3;js=js[:a]+js[b:]
+a=js.index("function paint(");b=js.index("const slide=",a);js=js[:a]+'''$('row').innerHTML=['A product','A brand','A world','A story','Not sure yet'].map(n=>`<button>${n}</button>`).join('');[...$('row').children].forEach((b,i)=>b.onclick=()=>guide(['product','brand','world','story',''][i]));
+'''+js[b:]
+r("blank();\nreturn","\nreturn");r("if(picked>=0)paint(picked,1);","");r(",picked=-1;",";");r("const kinds=['product','brand','world','story'];","")
+# the question sits above, on the right. the note about no. 25 sits below
+a=js.index("+(m?note(mid(8)-fw*.44");b=js.index("\n",a);js=js[:a]+"+note(mid(8)-fw*(m?.4:.36),y0+T/2+(m?12:16),'we never found no. 25',blue,-3,mid(8)-fw*.1)"+js[b:]
+# the label on the can asks the visitor something, and the roll pulls out slowly the first time
+a=js.index('font-size="${cw*.42}"');b=js.index('</g>`',a);js=js[:a]+'font-size="${cw*(m?.235:.4)}" fill="#1c1c20"><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.485}">got an</text><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.6}">idea?</text>'+js[b:]
+r("max(0,scrollY));","max(0,scrollY));let ease=95;");r(",200)/95)",",200)/ease)")
+r("\nreturn{on(v)","\nreturn{pull(){if(live&&!still&&scrollY<4){cur=R0*.7;ease=430;setTimeout(()=>ease=95,2200)}},on(v)")
+opening='const OPEN=(()=>{\n'+js.strip()+'\n})();'
+P=subprocess.run(['node','src/words.js'],capture_output=True,text=True,check=True).stdout;pages=open('src/pages.js').read();css=open('src/site.css').read()
+# picture sizes, by file name. add a line to sizes.json when you add a picture to img/
+dim=json.load(open('src/sizes.json'))
+AR='<svg class="ar" viewBox="0 0 46 24" aria-hidden="true"><path d="M2 13C14 9 28 15 43 12M32 3L44 12L33 22"/></svg>'
+PRE=[d+'/'+f for d in('roll','bw','img')for f in sorted(os.listdir(d))]
+html=f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vivek Singh</title>
+<meta name="claude:search" content="Vivek Singh's full design portfolio site, a working prototype. It opens on a pencil-drawn film roll that unrolls as you scroll and ends on an empty frame 25. Each of the 23 projects has its own page with handwritten notes in the margins pointing at details in the work: AI products, brands, board and card games, books, posters and research. Includes a work list, an about page and a say hello page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&family=DM+Mono&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+{css}</style>
+</head>
+<body>
+<div id="load" role="status" aria-label="Loading the site"></div>
+<div id="track" hidden><main id="stage">
+ <header class="bar"><a href="#/"><b>Vivek Singh</b></a><nav><a href="#/work">Work</a><a href="#/about">About</a><a href="#/hello">Say hello</a></nav></header>
+ <div id="world"></div>
+ <svg id="roll" aria-hidden="true"></svg><div id="grab"></div>
+ <section id="ask"><h2>What are you bringing?</h2><div class="row" id="row"></div></section>
+ <section id="offer" aria-label="What I do" inert><p>I help startups turn a fuzzy idea into a brand, a game or a product. Open for freelance, worldwide.</p><div class="row"><a class="go" href="#/work">See all the work {AR}</a><a href="#/about/hire">Work with me</a></div><p class="m ln"><a href="#/ranbhoomi">DNA Paris winner</a><a href="#/squirrel">80K+ kids on Squirrel</a></p></section>
+</main></div>
+<main id="page" hidden></main>
+<footer id="foot"></footer>
+<div id="birds" aria-hidden="true"></div>
+<div id="guide" role="status" hidden></div>
+<dialog id="zoom" aria-label="Larger picture"><img alt=""><button class="btn">Close</button></dialog>
+<script>
+{{
+{P}
+const DIM={json.dumps(dim)};
+const PRE={json.dumps(PRE)};
+{pages.split('/* ---- printer')[0].split("let sd=5;")[0]}
+{opening}
+{pages.replace("const $=i=>document.getElementById(i);","",1)}
+}}
+</script>
+</body>
+</html>
+'''
+open('index.html','w').write(html)
+print('built index.html,',len(PRE),'pictures')
