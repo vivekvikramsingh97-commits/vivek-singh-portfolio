@@ -1,0 +1,25 @@
+/* ---- sounds, made on the spot: film ticking past, a pencil tap, a shutter, a scribble. no audio files ---- */
+const snd=(()=>{let c=null,out,hiss,on=true,last=0;try{on=localStorage.sound!='off'}catch{}
+ const ready=()=>on&&c&&c.state=='running';
+ /* browsers only allow sound after a first click, tap or key */
+ const wake=()=>{const A=window.AudioContext||window.webkitAudioContext;if(!on||!A)return;
+  if(!c){c=new A;out=c.createGain();out.gain.value=1.1;out.connect(c.destination);hiss=c.createBuffer(1,c.sampleRate,c.sampleRate);const d=hiss.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(c.state!='running')c.resume().catch(()=>{});document.documentElement.classList.add('heard')};
+ const env=(t,v,a,d)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);g.connect(out);return g};
+ const noise=(t,v,f,q,a,d,type='bandpass')=>{const s=c.createBufferSource(),b=c.createBiquadFilter();s.buffer=hiss;b.type=type;b.frequency.value=f;b.Q.value=q;s.connect(b).connect(env(t,v,a,d));s.start(t,Math.random()*.5,a+d+.02)};
+ const knock=(t,v,f1,f2,d)=>{const o=c.createOscillator();o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(env(t,v,.002,d));o.start(t);o.stop(t+d+.02)};
+ const V={
+  tick(v=1){const n=performance.now();if(n-last<34)return;last=n;const t=c.currentTime;noise(t,.34*v,2500+Math.random()*900,2.2,.001,.02);knock(t,.1*v,210,120,.03)},
+  tap(){const t=c.currentTime;noise(t,.3,1500,.8,.001,.03);knock(t,.26,430,230,.05)},
+  shutter(){const t=c.currentTime;noise(t,.5,3200,1.2,.001,.03);knock(t,.24,300,130,.05);noise(t+.085,.4,2100,1.2,.001,.045);knock(t+.085,.2,220,100,.06)},
+  stop(){const t=c.currentTime;knock(t,.42,150,62,.13);noise(t,.3,900,.8,.001,.05)},
+  scribble(){const t=c.currentTime;for(let i=0;i<9;i++)noise(t+i*.092+Math.random()*.012,.26+Math.random()*.1,(i%2?2300:3100)+Math.random()*500,.9,.022,.062)}};
+ const mark=()=>document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-pressed',on));
+ ['pointerdown','pointerup','keydown'].forEach(e=>addEventListener(e,wake,true));
+ document.addEventListener('click',e=>{const b=e.target.closest('.snd');
+  if(b){on=!on;try{localStorage.sound=on?'on':'off'}catch{}mark();if(on){wake();setTimeout(()=>play('tap'),60)}return}
+  const a=e.target.closest('a,button');if(!a||a.closest('#row'))return;const h=a.getAttribute('href')||'';
+  play(a.dataset.zoom||h.startsWith('#/')&&PROJECTS.some(p=>p.id==h.slice(2))?'shutter':'tap')},true);
+ const play=(k,v)=>{if(ready())V[k](v)};
+ const button=()=>`<button class="snd" aria-label="Sound" aria-pressed="${on}"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 10C6 9 8 10 10 9L17 3C18 9 17 17 17.500 23L10 17C8 16 5 17 3 16z"/><path class="w" d="M22 9C24 11 24 15 22 17M26 5C31 9 31 17 26 21"/><path class="x" d="M22 9L31 18M31 8L22 18"/></svg></button>`;
+ return{play,mark,button,get on(){return on}}})();

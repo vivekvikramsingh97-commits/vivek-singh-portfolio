@@ -54,6 +54,9 @@ a=js.index("+(m?note(mid(8)-fw*.44");b=js.index("\n",a);js=js[:a]+"+note(mid(8)-
 a=js.index('font-size="${cw*.42}"');b=js.index('</g>`',a);js=js[:a]+'font-size="${cw*(m?.235:.4)}" fill="#1c1c20"><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.485}">got an</text><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.6}">idea?</text>'+js[b:]
 r("max(0,scrollY));","max(0,scrollY));let ease=95;");r(",200)/95)",",200)/ease)")
 r("\nreturn{on(v)","\nreturn{pull(){if(live&&!still&&scrollY<4){cur=R0*.7;ease=430;setTimeout(()=>ease=95,2200)}},on(v)")
+# the film ticks as its holes go past, and knocks when it is fully open
+r("function draw(s,rock=0){","let notch=null,wasDone=false;\nfunction draw(s,rock=0){const nk=Math.floor(s/(fw/7));if(nk!==notch){if(notch!=null)snd.play('tick');notch=nk}")
+r("$('ask').classList.toggle('on',done);","if(done&&!wasDone)snd.play('stop');wasDone=done;$('ask').classList.toggle('on',done);")
 opening='const OPEN=(()=>{\n'+js.strip()+'\n})();'
 P=subprocess.run(['node','src/words.js'],capture_output=True,text=True,check=True).stdout;pages=open('src/pages.js').read();css=open('src/site.css').read()
 # picture sizes, by file name. add a line to sizes.json when you add a picture to img/
@@ -74,7 +77,7 @@ html=f'''<!DOCTYPE html>
 <body>
 <div id="load" role="status" aria-label="Loading the site"></div>
 <div id="track" hidden><main id="stage">
- <header class="bar"><a href="#/"><b>Vivek Singh</b></a><nav><a href="#/work">Work</a><a href="#/about">About</a><a href="#/hello">Say hello</a></nav></header>
+ <header class="bar"><a href="#/"><b>Vivek Singh</b></a><nav><a href="#/work">Work</a><a href="#/about">About</a><a href="#/hello">Say hello</a><span id="sndhome"></span></nav></header>
  <div id="world"></div>
  <svg id="roll" aria-hidden="true"></svg><div id="grab"></div>
  <section id="ask"><h2>What are you bringing?</h2><div class="row" id="row"></div></section>
@@ -91,7 +94,9 @@ html=f'''<!DOCTYPE html>
 const DIM={json.dumps(dim)};
 const PRE={json.dumps(PRE)};
 {pages.split('/* ---- printer')[0].split("let sd=5;")[0]}
+{open('src/sound.js').read()}
 {opening}
+$('sndhome').outerHTML=snd.button();
 {pages.replace("const $=i=>document.getElementById(i);","",1)}
 }}
 </script>

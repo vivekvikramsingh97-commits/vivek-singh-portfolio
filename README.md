@@ -17,6 +17,7 @@ Then open http://localhost:8000
 | `src/projects.js` | Projects, About, Work with me, client quotes |
 | `src/design.js` | Each project's colour, headline and notes |
 | `src/pages.js` | Page layouts, loader, links between pages |
+| `src/sound.js` | Film, pencil and shutter sounds |
 | `src/site.css` | All styling |
 | `src/opening.html` | The original film roll drawing |
 | `src/build.py` | Puts it together into `index.html` |

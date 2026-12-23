@@ -64,7 +64,7 @@ const LINE='<i class="v vr"></i>',V=(...c)=>c.map(k=>`<i class="v v${k}" style="
 const bird=n=>{const f=['M4 13C12 3 24 5 32 23C38 8 50 1 62 9','M3 21C13 11 25 14 32 24C40 14 52 10 63 18','M5 33C13 20 25 19 32 23C40 18 52 20 60 31'];return`<i class="b${n}"><svg viewBox="0 0 66 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${f.map(d=>`<g><path d="${d}" stroke-width="2.3"/><path d="${d}" stroke-width="1" opacity=".6" transform="translate(1.2 1.8)"/></g>`).join('')}</svg></i>`};
 const sky=(n=3)=>`<div class="sky fl" aria-hidden="true">${[1,2,3].slice(0,n).map(bird).join('')}</div>`;
 const NAV=[['work','Work'],['about','About'],['hello','Say hello']];
-const bar=(on='',mid='')=>`<header class="bar g"><a class="c" href="#/"><b>Vivek Singh</b></a><div class="c m mid">${mid}</div><nav class="c m">${NAV.map(([k,t])=>`<a href="#/${k}"${k==on?' aria-current="page"':''}>${t}</a>`).join('')}</nav></header>`;
+const bar=(on='',mid='')=>`<header class="bar g"><a class="c" href="#/"><b>Vivek Singh</b></a><div class="c m mid">${mid}</div><nav class="c m">${NAV.map(([k,t])=>`<a href="#/${k}"${k==on?' aria-current="page"':''}>${t}</a>`).join('')}${snd.button()}</nav></header>`;
 const N=PROJECTS.length,SHOT={deerupt:'x_de_billboard.jpg'},shot=p=>SHOT[p.id]||p.cover[0];
 /* a title, split into words so they can rise in one by one */
 const W=h=>h.split(' ').map((t,i)=>`<span class="w" style="--i:${i}"><span>${U(t)}</span></span>`).join(' ');
@@ -120,13 +120,13 @@ ${onward('#/'+q.id,`Next project, ${PROJECTS.indexOf(q)+1}/${N}`,q.name,TIPS[q.i
 
 /* ---- the Work page. pictures slide sideways, the list on the left opens as you go ---- */
 const kept0=[];const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const work=()=>`<h1 class="sr">Things I’ve made</h1><p class="sr" id="say" aria-live="polite"></p><section id="reel" aria-label="All projects, one at a time"><div class="s sand" id="st">
+const work=()=>`<h1 class="sr">Things I’ve made</h1><p class="sr" id="now" aria-live="polite"></p><section id="reel" aria-label="All projects, one at a time"><div class="s sand" id="st">
  ${bar('work')}<div class="ruler" role="group" aria-label="All projects">${PROJECTS.map((p,i)=>`<button data-go="${i}" title="${p.name}" aria-label="${p.name}"${i&&PROJECTS[i-1].g!=p.g?' class="gap"':''}></button>`).join('')}</div>
  ${sky()}<nav class="c cats" aria-label="Kinds of work">${GROUPS.map(([k,t])=>`<div class="gp" data-g="${k}"><button data-cat="${k}">${t}</button><ul><div>${PROJECTS.map((p,i)=>p.g==k?`<li><button data-go="${i}">${p.name}</button></li>`:'').join('')}</div></ul></div>`).join('')}</nav>
  <div class="win">${PROJECTS.map(p=>`<a class="it" href="#/${p.id}" tabindex="-1" draggable="false"><div class="px">${p.cover.sk?sketch(p.cover.sk):`<img data-src="${src(shot(p))}" alt="" decoding="async" draggable="false">`}</div><div class="cp"><span class="up">${p.name}</span><span class="sub">${p.line}<u class="m">Look inside</u></span></div></a>`).join('')}</div>
  ${V(1)}<p class="c n note" aria-hidden="true"></p><div class="wire" aria-hidden="true"></div><p class="c m cnt"><span class="num"></span><span class="cue">Scroll</span></p></div></section>`;
 const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>[...e.querySelectorAll(s)];
- let live=false,o=null,at=0,p=0,rest=0,touch=0,tick=0,last=0,idle=0,nt=0,W=[];const kept=[];
+ let live=false,o=null,at=0,p=0,rest=0,touch=0,tick=0,last=0,idle=0,nt=0,notch=null,W=[];const kept=[];
  const first=k=>Math.max(0,PROJECTS.findIndex(x=>x.g==k)),step=()=>Math.max(300,innerHeight*.5),end=()=>(N-1)*step(),target=()=>cl(scrollY/step(),0,N-1),phone=()=>innerWidth<=760;
  const measure=()=>{const b=document.createElement('div');b.style.cssText='position:absolute;visibility:hidden;font-size:100px';b.innerHTML=PROJECTS.map(x=>`<span class="up" style="position:absolute">${x.name}</span>`).join('');document.body.append(b);W=[...b.children].map(e=>e.offsetWidth);b.remove()};
  const load=i=>qa('#st [data-src]').forEach(e=>{const k=o.it.indexOf(e.closest('.it'));if(Math.abs(k-i)<4){e.src=e.dataset.src;e.removeAttribute('data-src')}});
@@ -142,9 +142,9 @@ const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>
  function active(i,force){if(i==at&&!force)return;at=i;const x=PROJECTS[i];
   qa('#st .gp').forEach(e=>{const on=e.dataset.g==x.g;e.classList.toggle('open',on);e.firstElementChild.setAttribute('aria-current',on)});qa('#st li button').forEach(e=>e.setAttribute('aria-current',e.dataset.go==i));
   qa('.ruler button').forEach((e,k)=>e.classList.toggle('act',k==i));o.it.forEach((e,k)=>{e.classList.toggle('act',k==i);e.tabIndex=k==i?0:-1});
-  o.st.querySelector('.num').textContent=`${i+1}/${N}`;o.st.querySelector('.cue').style.opacity=i?0:1;$('say').textContent=x.name+'. '+x.line;load(i);
+  o.st.querySelector('.num').textContent=`${i+1}/${N}`;o.st.querySelector('.cue').style.opacity=i?0:1;$('now').textContent=x.name+'. '+x.line;load(i);
   o.st.querySelector('.note').classList.remove('on');o.st.querySelector('.wire').classList.remove('on');clearTimeout(nt);nt=setTimeout(extras,still?0:500)}
- function frame(t){tick=0;if(!live||!o)return;const dt=cl(t-last,0,120);last=t;const g=still?Math.round(target()):target();p=cl(p+(g-p)*(still?1:1-Math.exp(-dt/135)),0,N-1);if(Math.abs(g-p)<.0006)p=g;draw();active(Math.round(p));if(p!=g)tick=requestAnimationFrame(frame)}
+ function frame(t){tick=0;if(!live||!o)return;const dt=cl(t-last,0,120);last=t;const g=still?Math.round(target()):target();p=cl(p+(g-p)*(still?1:1-Math.exp(-dt/135)),0,N-1);if(Math.abs(g-p)<.0006)p=g;draw();active(Math.round(p));const k=Math.floor(p*9);if(k!=notch){if(notch!=null)snd.play('tick',.8);notch=k}if(p!=g)tick=requestAnimationFrame(frame)}
  const wake=()=>{if(live&&!tick){last=performance.now();tick=requestAnimationFrame(frame)}};
  /* it always comes to rest on a project. past the last one, the page scrolls on to the footer */
  const settle=()=>{if(!live||!o||touch)return;if(scrollY>end()+2){rest=N-1;return}const y=scrollY/step(),d=y-rest;rest=cl(Math.abs(d)<.12?rest:d>0?Math.ceil(y-.12):Math.floor(y+.12),0,N-1);if(Math.abs(rest*step()-scrollY)>1)scrollTo(0,rest*step())};
@@ -245,7 +245,7 @@ let soon=0;
 const guide=k=>{const g=$('guide'),r=k?'work/'+k:'hello/',l=PROJECTS.filter(p=>p.g==k),w=innerWidth,h=innerHeight,t=h/8;let d='M'+-t+' '+-t;sd=9;
  for(let y=0;y<h+t*2;y+=t*.62)d+=`L${f1(w+t)} ${f1(y-t*.5+j(12))}L${f1(-t)} ${f1(y+j(12))}`;
  const leave=()=>{clearTimeout(soon);g.onclick=null;hopping++;history.pushState(null,'','#/'+r);show(r);g.classList.add('out');soon=setTimeout(()=>g.hidden=true,480)};
- clearTimeout(soon);g.className=k||'talk';g.hidden=false;
+ snd.play('scribble');clearTimeout(soon);g.className=k||'talk';g.hidden=false;
  g.innerHTML=`<svg class="wash" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path pathLength="1" d="${d}" stroke-width="${f1(t*.95)}"/><path class="lead" pathLength="1" d="${d}" stroke-width="2"/></svg><div class="way"><p class="big">${k?'this way to the '+{product:'products',brand:'brands',world:'worlds',story:'stories'}[k]:'not sure yet? that’s fine'}</p>${ARROW}<p class="m">${k?`${l.length} projects, starting with ${l[0].name}`:'Let’s just say hello'}</p></div>`;
  soon=setTimeout(leave,still?1100:2500);g.onclick=leave};
 const stay=()=>{if(!$('guide').hidden&&!$('guide').classList.contains('out')){clearTimeout(soon);$('guide').hidden=true}};
@@ -268,7 +268,7 @@ show(parse());
  let holes='',hatch='',zig='';for(let k=0;k<11;k++)holes+=box(14+k*53,13,30,24,2)+box(14+k*53,363,30,24,2);
  for(let x=3;x<598;x+=6)hatch+=`M${f1(x+j(3))} ${f1(j(4))}l${f1(j(4))} ${f1(50+j(4))}M${f1(x+j(3))} ${f1(350+j(4))}l${f1(j(4))} ${f1(50+j(4))}`;
  for(let x=24,k=0;x<690;x+=8.5+R()*4,k++){const y=k%2?66+R()*12:324+R()*12,X=x-(k%2?0:92);zig+=(k?'L':'M')+f1(Math.min(576+j(6),Math.max(24+j(6),X)))+' '+f1(y)}
- L.innerHTML=`<div class="fr"><p class="no"><span>1</span><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M20 44C10 14 48 4 74 8C108 12 118 34 104 52C88 72 34 72 20 52C10 36 26 14 58 10" /></svg></p><svg class="film" viewBox="-6 -6 612 412" aria-hidden="true"><path d="M0 0H600V50H0zM0 350H600V400H0z" fill="#38383d"/><path d="${hatch}" stroke="#17171a" stroke-width="2.4" opacity=".55"/><path d="${holes}" fill="#fff"/><path class="zig" pathLength="1" d="${zig}"/><path d="${box(2,1,596,398,3)}${box(10,54,580,292,4)}${box(12,52,576,296,5)}" stroke="#1c1c20" stroke-width="2.6"/></svg><p class="say"></p></div><p class="m"><span>0%</span></p>`;
+ L.innerHTML=`<div class="fr"><p class="no"><span>1</span><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M20 44C10 14 48 4 74 8C108 12 118 34 104 52C88 72 34 72 20 52C10 36 26 14 58 10" /></svg></p><svg class="film" viewBox="-6 -6 612 412" aria-hidden="true"><path d="M0 0H600V50H0zM0 350H600V400H0z" fill="#38383d"/><path d="${hatch}" stroke="#17171a" stroke-width="2.4" opacity=".55"/><path d="${holes}" fill="#fff"/><path class="zig" pathLength="1" d="${zig}"/><path d="${box(2,1,596,398,3)}${box(10,54,580,292,4)}${box(12,52,576,296,5)}" stroke="#1c1c20" stroke-width="2.6"/></svg><p class="say"></p></div><p class="m"><span>0%</span></p>${snd.on?'<p class="m hear"><i>'+(matchMedia('(pointer:coarse)').matches?'tap':'click')+' for sound</i><b>sound on</b></p>':''}`;
  const zg=L.querySelector('.zig'),no=L.querySelector('.no span'),say=L.querySelector('.say'),pc=L.querySelector('.m span'),lines=['finding the roll','sharpening the pencils','developing the pictures','looking for no. 25'];
  document.fonts.load('40px "Reenie Beanie"').catch(()=>{}).then(()=>L.classList.add('ready'));setTimeout(()=>L.classList.add('ready'),1500);
  let got=0,p=0,line=-1,over=false;const lean=navigator.connection&&navigator.connection.saveData?16:PRE.length;
