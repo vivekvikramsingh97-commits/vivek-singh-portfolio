@@ -14,12 +14,6 @@ const DESIGN={
   ["Cells you can move around","Bags, shirts and posts share the same cells, in a new order."]],
  n:["the photo breaks the grid, the type doesn’t","a flower cut from the logo","two e’s, mirrored","two loud colours carry across the hall","the same cells, stacked for a phone"],
  w:["one cell at a time, printed big","the grid and the portrait, on a back"]},
-"clubhouse":{color:["#f7d94a","#1d1a15","#a63208","#b23a12","#fbf2c9"],tip:"the string is the layout",
- lede:"Two tin cans and a string explain a social audio app without a word.",
- t:[["Draw a lot, keep it small","Birds, rockets, an ice lolly. I wanted a shape anyone could name in a second."],
-  ["A mark with two versions","Flat yellow for light backgrounds, a thin outline for dark."],
-  ["The string leads your eye","A dashed line runs from face to face and ends at the headline."]],
- n:["small circles, same story","nice, but it says dessert","this one explains itself","flat fill, bold outline","the string leads to the headline","round crops, so faces read from far"]},
 "spectrum":{color:["#b3262f","#fff","#ffdcd7","#b3262f","#f3e8e5"],tip:"one letter, a whole system",hero:"x_sp_stationery",
  lede:"A plain, scientific identity for a lab supplier. The U is a striped test tube.",
  t:[["One letter does the work","Only the U changes. Crop it, tilt it or scale it up, and you have the whole language."],
@@ -131,16 +125,15 @@ const DESIGN={
   ["A layout they already know","Everything lands in one list that works like a chat app."],
   ["Yellow, on purpose",null]],
  n:["yellow and white, very little else","our toughest critic sets the bar","setup happens once","then one list, like a chat app"]},
-"ce-agent":{color:["#a63a18","#fff4ea","#ffd9bb","#b8340c","#f1e9e1"],tip:"private, so I drew it",drop:["For"],
+"ce-agent":{color:["#a63a18","#fff4ea","#ffd9bb","#b8340c","#f1e9e1"],
  lede:"An AI agent for Microsoft that drafts a deal plan from a chat, then lets the seller argue with it.",
- t:[["Suggestions look like suggestions","Nothing in the deal changes until the seller presses Apply."],
-  ["The chat moves with the work",null]],
- n:["the plan gets the top of the page","the chat sits right beside it","dashed means it’s only a suggestion","one Apply button, at the very end"]},
-"mdm-copilot":{color:["#34322f","#f6efe7","#ff9a6b","#b8340c","#ecebe8"],tip:"this one’s in pencil too",drop:["For"],
+ t:[["",""],["",""],["",""]],
+ n:["the draft plan, ready to argue with","it starts with a plain question","one link to the deal","the plan gets the page","the chat comes along","what the agent proposed","the result, straight away","compare plans here"]},
+"mdm-copilot":{color:["#34322f","#f6efe7","#ff9a6b","#b8340c","#ecebe8"],
  lede:"A Copilot for Microsoft that sorts a renewal seller’s day into three columns, and never changes a quote by itself.",
- t:[["Three columns, not thirty pings",null],
-  ["Help opens beside, not on top","Help opens next to the quote, so the price stays in view."]],
- n:["the middle column is where to start","later stays on the right","the table they know stays below","the reason comes first","the price stays in view"]}
+ t:[["",""],["",""],["",""]],
+ n:["the middle column is where to start","when something fails, it says so","this needs you today","the reason comes first","sources, one click away"],
+ w:["what changed, and why","who owns it, and when it starts"]}
 };
 PROJECTS.find(p=>p.id=='pop-the-bubble').s[0].c=[0,0,1,.985];
 for(const p of PROJECTS){const d=DESIGN[p.id],t=[...d.t],n=[...d.n],w=[...(d.w||[])];const ux=p.g=='product';if(ux)p.brief=BRIEF[p.id];p.lede=d.lede;p.color=d.color;if(d.drop&&!ux)p.meta=p.meta.filter(m=>!d.drop.includes(m[0]));TIPS[p.id]=d.tip;

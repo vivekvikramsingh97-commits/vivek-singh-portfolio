@@ -84,27 +84,32 @@ const PROJECTS=[
  NUM(['32','app screens, light and dark'],['37','launch campaign pieces'],['21','colour tokens per theme'])],
  ask:'Starting from nothing but a feeling?'},
 
-{id:'ce-agent',g:'product',name:'CE Agent',line:'An AI that drafts, and never decides',ac:'#d3102c',cover:{sk:'ce1'},
+{id:'ce-agent',g:'product',name:'CE Agent',line:'An AI that drafts, and never decides',ac:'#d3102c',cover:['ms_ce-hero'],
  h:'A deal plan that starts with a {question}',
  lede:'Planning a big renewal used to mean digging through scattered files and old notes. For Microsoft, I designed an AI agent that drafts the plan from a chat, then lets the seller argue with it.',
  meta:[['Role','Product designer, sole design owner'],['Client','Microsoft, on contract'],['For','Commercial executives'],['When','Early 2025']],
- note:'The real screens are private, so here is the idea in pencil.',
- s:[K('ce1','A pencil sketch of a chat on the left leading to a deal page on the right',[[.93,.3,'the draft plan, ready to argue with'],[.93,.72,'the chat comes along']]),
- T('It can draft. It can’t decide.','Every number the agent suggests shows where it came from. Nothing in the deal changes until the seller presses Apply. That costs one extra click, and it keeps the decision with a person.'),
- K('ce2','A pencil sketch of sliders, a chart and an Apply button',[[.4,.28,'what the agent suggested'],[.9,.87,'the most important button']]),
- T('One conversation, all the way','The question starts where sellers already talk. The plan opens on the deal itself, with the chat beside it, so nobody has to start again.'),
+ s:[F('ms_ce-hero','A deal page on a large monitor, with a renewal plan written by Copilot above charts',[[.765,.265,'the draft plan, ready to argue with']]),
+ T('One conversation, all the way','Sellers already talk in Teams, so the question starts there. The plan opens on the deal itself, with the same chat beside it, so nobody has to start again.'),
+ F('ms_ce-teams','A sales chat in Teams answering a question about a deal, with a link to open it',[[.7,.27,'a plain question'],[.44,.76,'one link to the deal']]),
+ F('ms_ce-deal','The deal page with the plan summary, charts and the sales chat docked on the right',[[.775,.25,'the plan gets the page'],[.93,.7,'the chat comes along']]),
+ T('It can draft. It can’t decide.','Every number the agent suggests is marked as a suggestion. Sellers move the sliders and watch the result change. Nothing in the deal changes until they apply it.'),
+ F('ms_ce-sim','Sliders for discounts and growth beside a chart of expected and projected use',[[.215,.36,'what the agent proposed'],[.875,.27,'the result, straight away']]),
+ T('See every part before you agree','Workloads, services and prices sit in one table. Versions of the plan can be compared before one is chosen.'),
+ F('ms_ce-parts','A table of the parts in a deal with yearly costs, and a tab to compare plans',[[.19,.29,'compare plans here']]),
  NUM(['20','options explored'],['0','changes made without the seller’s say'])],
  ask:'Want AI that knows its place?'},
 
-{id:'mdm-copilot',g:'product',name:'MDM Copilot',line:'A helper that knows when to stay quiet',ac:'#2f55e6',cover:{sk:'mdm1'},
+{id:'mdm-copilot',g:'product',name:'MDM Copilot',line:'A helper that knows when to stay quiet',ac:'#2f55e6',cover:['ms_mdm-hero'],
  h:'A helper that knows when to stay {quiet}',
  lede:'Renewal sellers kept track of every deal by hand, and often found problems late. For Microsoft, I designed a Copilot that sorts their day, explains each alert, and never changes a quote by itself.',
  meta:[['Role','Product designer, sole design owner'],['Client','Microsoft, on contract'],['For','Renewal sellers'],['When','Dec 2024 to Jan 2025']],
- note:'The real screens are private, so here is the idea in pencil.',
- s:[K('mdm1','A pencil sketch of a page with three columns named updates, now and upcoming',[[.6,.22,'start here'],[.93,.34,'this can wait'],[.93,.8,'the page they already open']]),
+ s:[F('ms_mdm-hero','The Quotes page on a large monitor with a Copilot panel in three columns',[[.6,.35,'start here']]),
  T('Three piles, not thirty pings','Alerts wait in one panel, on the page sellers already open. Updates, Now and Upcoming. They look when they have a moment, instead of being interrupted in the middle of something.'),
- T('Always say why','Each alert explains itself in plain words. Help for a single quote opens right beside it. The seller has the last word on every change.'),
- K('mdm2','A pencil sketch of a quote with a helper drawer open beside it',[[.93,.3,'always says why'],[.588,.855,'the price stays in view']]),
+ F('ms_mdm-dash','The Copilot panel sorted into Updates, Now and Upcoming, above the list of quotes',[[.335,.6,'when something fails, it says so'],[.665,.39,'this needs you today']]),
+ T('Always say why','Each alert explains itself in plain words, with its sources. One View button opens the reasons, and any change happens inside the quote.'),
+ TW(['ms_mdm-prop','A card listing which customers are less likely to renew, with reasons and links','what changed, and why'],['ms_mdm-opp','A card listing new renewal opportunities with dates and owners','who owns it, and when it starts']),
+ T('Help inside the quote','Open a quote and a short summary shows the risks, the chances to grow and where each came from. The price stays in view.'),
+ F('ms_mdm-drawer','A quote page with a Copilot summary of risks, growth and sources',[[.64,.55,'the reason comes first'],[.42,.845,'sources, one click away']]),
  NUM(['2 months','from first questions to handover'],['7','scenarios designed'],['0','edits made without the seller'])],
  ask:'Have users who are tired of being pinged?'},
 
@@ -216,20 +221,6 @@ const PROJECTS=[
  TW(['x_de_totes','Two tote bags, one printed green and one with the flower','for carrying more tote bags'],['de-tee.jpg','The back of a white T-shirt with the grid and portrait','the grid, on a person']),
  F('x_de_social','Three phones showing Deerupt posts',[[.815,.4,'get ten toes down']],{c:[.1,.03,.9,.95]})],
  ask:'Have an event people should remember?'},
-
-{id:'clubhouse',g:'brand',name:'Speak Volumes!',line:'A tin-can phone for a talking app',ac:'#c93a17',cover:['x_cl_laptop'],
- h:'Remember talking through a tin {can?}',
- lede:'Two cans, one string, and you could tell anyone anything. I borrowed that feeling for a social audio app, where the whole point is to talk and be heard.',
- meta:[['Type','Self-initiated concept'],['Role','Brand designer']],note:'Not affiliated with Clubhouse.',
- s:[F('x_cl_laptop','A laptop showing a person listening to a yellow tin can',[[.76,.63,'friends, on the other end']]),
- T('It started as doodles','Waves, birds, rockets, even an ice lolly. I drew whatever sounded like talking until the cans turned up.'),
- F('x_cl_explore','Rough icon ideas drawn in black on yellow',[[.79,.67,'the ice lolly'],[.86,.57,'and there it is']]),
- T('Then it clicked','A can is friendly, a bit silly, and everyone knows what it does. Two of them and a string make the mark.'),
- F('x_cl_logo','The tin can logo on beige, yellow, orange and dark green',[[.8,.2,'hello? can you hear me?']]),
- T('Everyone gets a say','The string runs from picture to picture, so somebody is always on the other end.'),
- F('x_cl_shelter','A bus shelter where a camel talks into a can',[[.8,.55,'even the camel']]),
- F('x_cl_billboard','A billboard of people talking through cans',[[.83,.52,'no whispering']])],
- ask:'Have a brand that should be heard?'},
 
 {id:'spectrum',g:'brand',name:'Spectrum',line:'A test tube hiding in a name',ac:'#c8102e',cover:['x_sp_stationery'],
  h:'Evolution, not {revolution}',
@@ -355,7 +346,7 @@ const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Gr
 const PLACES=[['India','Rumi Darwaza, Lucknow','home','','#1f3fb8','#f6b63c'],['United States','Brooklyn Bridge','Microsoft and Hackett','ce-agent','#a8330e','#f2b9a0'],['UAE','Sheikh Zayed Mosque','Squirrel, Abu Dhabi','squirrel','#14614a','#f1c75b'],['Mexico','Chichén Itzá','Ranbhoomi, on sale','ranbhoomi','#7d2358','#f39a5b'],['France','Eiffel Tower','an award in Paris','ranbhoomi','#26304f','#ee8d7c']];
 /* the Pricing page. to show an amount on a card, write it in "price", for example price:'From $800'. leave it as '' to show no amount */
 const PRICE={h:'What it {costs}',lede:'It depends on the size of the idea. Tell me what you need, and I’ll send one clear price before we start.',
- cards:[{t:'One small thing',how:'One fixed price',price:'',d:'A logo, a poster, a landing page or a few screens.',like:['clubhouse','Speak Volumes!']},
+ cards:[{t:'One small thing',how:'One fixed price',price:'',d:'A logo, a poster, a landing page or a few screens.',like:['aciar','the food posters']},
   {t:'A whole project',how:'Fixed price, in stages',price:'',d:'A brand, a product or a game, from first idea to handover.',like:['remindful','Remindful']},
   {t:'A longer run',how:'A monthly rate',price:'',d:'I work as part of your team while the product grows.',like:['zbrain','ZBrain']}],
  moves:[['How much there is','Five screens cost less than fifty.'],['How soon','A rush means moving other work.'],['How clear it is','A fuzzy idea needs some thinking first.'],['Who’s involved','More people to agree means more rounds.']],
@@ -379,5 +370,5 @@ cipherstar:['Fake emails look real, and people miss the warnings they already ge
 loom:['Everyone writes AI prompts. Few people know what makes a good one.','Designed a score that explains itself, with better versions to learn from.','A concept with two ways in: a quiet page, and a panel beside your chat.'],
 chaperone:['Clinic front desks juggle calls, WhatsApp, email and paper, all at once.','Put conversations, bookings and payments into one simple inbox.','A mobile concept, designed around the person least at ease with a phone.']};
 /* the order everything appears in, on the reel, in the list and under "Next" */
-const ORDER='pepsi deerupt clubhouse spectrum uvvis ranbhoomi apocalyptica pop-the-bubble vidhi aciar subtleties-of-crime squirrel zbrain remindful xplr crestos loom cipherstar watchtower-onboarding advanced-hunting chaperone ce-agent mdm-copilot'.split(' ');
+const ORDER='spectrum uvvis deerupt pepsi ranbhoomi apocalyptica pop-the-bubble vidhi aciar subtleties-of-crime squirrel zbrain remindful xplr crestos loom cipherstar watchtower-onboarding advanced-hunting chaperone ce-agent mdm-copilot'.split(' ');
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));

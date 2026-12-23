@@ -100,7 +100,7 @@ function chapter(x,m){
  return o+tail}
 /* every ending points at what comes next */
 const ARROW='<svg class="arr" viewBox="0 0 240 62" aria-hidden="true"><path pathLength="1" d="M4 38C44 16 96 14 116 32C130 47 108 58 104 42C100 24 150 26 232 32"/><path pathLength="1" d="M206 10L235 32L209 55"/></svg>';
-const onward=(href,label,name,note,shot,tone)=>`<section class="s ${tone} nxt"><a class="r" href="${href}">${HR}<div class="rail"><p class="m">${label}</p><h2 class="T">${name}</h2>${ARROW}<p class="n">${note}</p></div><div class="hp px">${shot}</div>${LINE}</a></section>`;
+const onward=(href,label,name,note,shot,tone)=>`<section class="s ${tone} nxt"><a class="r" href="${href}">${HR}<div class="rail"><p class="m">${label}</p><h2 class="T">${name}</h2>${ARROW}${note?`<p class="n">${note}</p>`:''}</div><div class="hp px">${shot}</div>${LINE}</a></section>`;
 const still1=q=>q.cover.sk?sketch(q.cover.sk):`<img src="${src(shot(q))}" alt="" loading="lazy" decoding="async">`;
 /* ---- a UX case study: the short version first, then numbered chapters in one calm column, with a list that keeps your place ---- */
 const logo=(n,t,k='')=>`<img class="lg-${n} ${k}" src="img/logo-${n}.webp" alt="${t}">`;
@@ -125,14 +125,14 @@ function project(p){
  <dl class="r facts m">${HR}${p.meta.map(([k,v],i)=>`<div class="c${i?'':' f0'}"><dt class="dim">${k}</dt><dd>${v}</dd></div>`).join('').replace(/(<div class="c f0">.*?<\/div>)([\s\S]*)/,(_,a,b)=>a+`<div class="cols k${p.meta.length-1}">${b}</div>`)}${LINE}</dl></section>
 <section class="s ${band} say ov"><div class="r"><div class="rail"><p class="m">${SQ}Overview</p>${FROM[p.id]?logo(...FROM[p.id],'cl'):''}${p.note?`<p class="${nda?'n':'m dim'} nb">${p.note}</p>`:''}</div><div class="c"><p class="L">${p.lede}</p>${p.brief?`<dl class="brief">${['The problem','What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.brief[i]}</dd></div>`).join('')}</dl>`:''}</div>${LINE}</div></section>
 ${out}
-${onward('#/'+q.id,`Next project, ${PROJECTS.indexOf(q)+1}/${N}`,q.name,TIPS[q.id],still1(q),p.dark?'coal':'sand')}`}
+${onward('#/'+q.id,`Next project, ${PROJECTS.indexOf(q)+1}/${N}`,q.name,'',still1(q),p.dark?'coal':'sand')}`}
 
 /* ---- the Work page. pictures slide sideways, the list on the left opens as you go ---- */
 const kept0=[];const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const work=()=>`<h1 class="sr">Things I’ve made</h1><p class="sr" id="now" aria-live="polite"></p><section id="reel" aria-label="All projects, one at a time"><div class="s sand" id="st">
  ${bar('work')}<div class="ruler" role="group" aria-label="All projects">${PROJECTS.map((p,i)=>`<button data-go="${i}" title="${p.name}" aria-label="${p.name}"${i&&PROJECTS[i-1].g!=p.g?' class="gap"':''}></button>`).join('')}</div>
  ${sky()}<nav class="c cats" aria-label="Kinds of work">${GROUPS.map(([k,t])=>`<div class="gp" data-g="${k}"><button data-cat="${k}">${t}</button><ul><div>${PROJECTS.map((p,i)=>p.g==k?`<li><button data-go="${i}">${p.name}</button></li>`:'').join('')}</div></ul></div>`).join('')}</nav>
- <div class="win">${PROJECTS.map(p=>`<a class="it" href="#/${p.id}" tabindex="-1" draggable="false"><div class="px">${p.cover.sk?sketch(p.cover.sk):`<img data-src="${src(shot(p))}" alt="" decoding="async" draggable="false">`}</div><div class="cp"><span class="up">${p.name}</span><span class="sub">${p.line}<u class="m">Look inside</u></span></div></a>`).join('')}</div>
+ <div class="win">${PROJECTS.map(p=>`<a class="it" href="#/${p.id}" tabindex="-1" draggable="false"><div class="px">${p.cover.sk?sketch(p.cover.sk):`<img data-src="${src(shot(p))}" alt="" decoding="async" draggable="false">`}</div><div class="cp"><span class="up">${p.name}</span><u class="m tap">Look inside</u></div></a>`).join('')}</div>
  ${V(1)}<p class="c n note" aria-hidden="true"></p><div class="wire" aria-hidden="true"></div><p class="c m cnt"><span class="num"></span><span class="cue">Scroll</span></p></div></section>`;
 const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>[...e.querySelectorAll(s)];
  let live=false,o=null,at=0,p=0,rest=0,touch=0,tick=0,last=0,idle=0,nt=0,notch=null,W=[];const kept=[];
@@ -140,18 +140,18 @@ const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>
  const measure=()=>{const b=document.createElement('div');b.style.cssText='position:absolute;visibility:hidden;font-size:100px';b.innerHTML=PROJECTS.map(x=>`<span class="up" style="position:absolute">${x.name}</span>`).join('');document.body.append(b);W=[...b.children].map(e=>e.offsetWidth);b.remove()};
  const load=i=>qa('#st [data-src]').forEach(e=>{const k=o.it.indexOf(e.closest('.it'));if(Math.abs(k-i)<4){e.src=e.dataset.src;e.removeAttribute('data-src')}});
  function layout(){const st=$('st');if(!st)return;measure();$('reel').style.height=end()+st.offsetHeight+'px';const b=st.querySelector('.win'),m=phone(),w=b.clientWidth*(m?.88:.84);o={it:qa('.it',b),im:qa('.it .px>*',b),cp:qa('.it .cp',b),w,st};
-  o.it.forEach((e,i)=>{e.style.width=w+'px';e.querySelector('.up').style.fontSize=Math.min(m?42:cl(innerWidth*.061,40,100),(m?w-30:w*.555)/W[i]*100)+'px'});
+  o.it.forEach((e,i)=>{e.style.width=w+'px';e.querySelector('.up').style.fontSize=Math.min(m?42:cl(innerWidth*.061,40,100),(m?w-30:w*.86)/W[i]*100)+'px'});
   sd=11;qa('.ruler button').forEach(e=>e.innerHTML=`<i><svg width="1" height="22" viewBox="0 0 1 22" fill="none" stroke="currentColor" stroke-linecap="round"><path d="${line(j(1),0,j(1),22,.7)}" stroke-width="2"/></svg></i>`);draw();active(at,1)}
  const draw=()=>o.it.forEach((e,i)=>{const d=i-p,on=d>-1.02&&d<1.3;e.hidden=!on;if(on){e.style.transform=`translate3d(${d*(o.w+14)}px,0,0)`;if(!still){o.im[i].style.transform=`translate3d(${(-d*5).toFixed(2)}%,0,0) scale(1.1)`;o.cp[i].style.transform=`translate3d(${(d*46).toFixed(1)}px,0,0)`}}});
  /* the note, its line, and the piece of sky that is left over for the birds */
  function extras(){if(!o||!live)return;const n=o.st.querySelector('.note'),w=o.st.querySelector('.wire'),S=o.st.getBoundingClientRect(),air=o.st.querySelector('.sky'),q=o.st.querySelector('.cats'),c={bottom:q.getBoundingClientRect().top+parseFloat(getComputedStyle(q).paddingTop)+qa('.gp>button',q).reduce((v,e)=>v+e.offsetHeight,0)+q.querySelector('.open ul>div').scrollHeight},cnt=o.st.querySelector('.cnt').getBoundingClientRect();
-  n.textContent=TIPS[PROJECTS[at].id];if(phone())return;const r=document.createRange();r.selectNodeContents(n);const a=r.getBoundingClientRect(),b=o.st.querySelector('.win').getBoundingClientRect(),fits=c.bottom<a.top-10;
+  if(phone())return;const r=document.createRange();r.selectNodeContents(n);const a=r.getBoundingClientRect(),b=o.st.querySelector('.win').getBoundingClientRect(),fits=c.bottom<a.top-10;
   const top=c.bottom-S.top+14,bot=(fits?a.top:cnt.top)-S.top-16;air.style.top=top+'px';air.style.height=Math.max(0,bot-top)+'px';air.style.opacity=bot-top<64?0:'';
   if(!fits)return;const x1=a.right-S.left+9,y1=a.top-S.top+15,x2=b.left-S.left+26,y2=y1-16;w.innerHTML=x2-x1<16?'':`<svg width="1" height="1" fill="none" stroke="currentColor" stroke-linecap="round"><path pathLength="1" d="M${f1(x1)} ${f1(y1)}Q${f1((x1+x2)/2)} ${f1(y1-15)} ${f1(x2)} ${f1(y2)}a6.5 6.5 0 1 1 -1.6 6.6" stroke-width="2.2"/></svg>`;n.offsetWidth;n.classList.add('on');w.classList.add('on')}
  function active(i,force){if(i==at&&!force)return;at=i;const x=PROJECTS[i];
   qa('#st .gp').forEach(e=>{const on=e.dataset.g==x.g;e.classList.toggle('open',on);e.firstElementChild.setAttribute('aria-current',on)});qa('#st li button').forEach(e=>e.setAttribute('aria-current',e.dataset.go==i));
   qa('.ruler button').forEach((e,k)=>e.classList.toggle('act',k==i));o.it.forEach((e,k)=>{e.classList.toggle('act',k==i);e.tabIndex=k==i?0:-1});
-  o.st.querySelector('.num').textContent=`${i+1}/${N}`;o.st.querySelector('.cue').style.opacity=i?0:1;$('now').textContent=x.name+'. '+x.line;load(i);
+  o.st.querySelector('.num').textContent=`${i+1}/${N}`;o.st.querySelector('.cue').style.opacity=i?0:1;$('now').textContent=x.name;load(i);
   o.st.querySelector('.note').classList.remove('on');o.st.querySelector('.wire').classList.remove('on');clearTimeout(nt);nt=setTimeout(extras,still?0:500)}
  function frame(t){tick=0;if(!live||!o)return;const dt=cl(t-last,0,120);last=t;const g=still?Math.round(target()):target();p=cl(p+(g-p)*(still?1:1-Math.exp(-dt/135)),0,N-1);if(Math.abs(g-p)<.0006)p=g;draw();active(Math.round(p));const k=Math.floor(p*9);if(k!=notch){if(notch!=null)snd.play('tick',.8);notch=k}if(p!=g)tick=requestAnimationFrame(frame)}
  const wake=()=>{if(live&&!tick){last=performance.now();tick=requestAnimationFrame(frame)}};
@@ -186,7 +186,7 @@ ${part('white','Where I’ve worked',`<ul class="jobs">${A.jobs.map(([y,w,r])=>`
 <section class="s sand say pad"><div class="top"><h2 class="t">Good company</h2><p>People and places I’ve designed for.</p></div>${wall()}</section>
 <section class="s white say pad"><div class="top"><h2 class="t">Stamps so far</h2><p>Five countries, one desk in Lucknow.</p></div><ul class="stamps">${PLACES.map(stamp).join('')}</ul></section>
 <section class="s sand say pad"><div class="top"><h2 class="t">${O[0]}</h2><p>${O[1]}</p></div><ul class="snaps">${O[2].map(([f,alt,t])=>`<li><img src="img/about-${f}.webp" alt="${alt}" loading="lazy" decoding="async"><p class="n">${t}</p></li>`).join('')}</ul></section>
-${onward('#/work','Next','See the work',`all ${N}, one after the other`,still1(PROJECTS[0]),'white')}`};
+${onward('#/work','Next','See the work','',still1(PROJECTS[0]),'white')}`};
 const pricing=()=>{const P=PRICE;
  return`<section class="s sand pr hero">${bar('pricing')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}Pricing</p><h1 class="T">${W(P.h)}</h1></div><div class="c"><p class="L">${P.lede}</p><a class="btn" href="#/hello">Ask for a price</a></div>${LINE}</div></section>
 <section class="s white say pad"><div class="top"><h2 class="t">Three ways to work</h2></div><ul class="cards">${P.cards.map(c=>`<li><div class="fr" aria-hidden="true"></div><h3 class="t2">${c.t}</h3><p>${c.d}</p><p class="amt">${c.price?`<b>${c.price}</b>`:''}<span class="m">${c.how}</span></p><a class="m lnk" href="#/${c.like[0]}">Like ${c.like[1]}</a></li>`).join('')}</ul></section>
@@ -230,6 +230,16 @@ function foot(){
  $('cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(HELLO.mail);b.textContent='Copied'}catch{getSelection().selectAllChildren($('ma'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy email',2200)}}
 $('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close</button></div><nav aria-label="Menu">${[['','Start'],...NAV].map(([k,t])=>`<a class="T" href="#/${k}">${t}</a>`).join('')}</nav><p class="n">pick a door</p>`;
 foot();$('birds').innerHTML=bird(1)+bird(2);
+
+/* over a picture you can open, the pointer turns into a crayon scribble that says so */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('cur');let x=0,y=0,cx=0,cy=0,on=false,run=0;sd=23;
+ let d='';for(let i=0;i<=15;i++){const t=i/15,a=Math.sqrt(1-Math.pow(t*2-1,2))*36+3;d+=(i?'L':'M')+f1(12+t*136+(i%2?5:-5)+j(2))+' '+f1(48+(i%2?a:-a)+j(3))}
+ c.innerHTML=`<svg viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="${d}" stroke-width="13"/></svg><span>look inside</span>`;
+ const step=()=>{const k=still?1:.24;cx+=(x-cx)*k;cy+=(y-cy)*k;c.style.transform=`translate3d(${f1(cx)}px,${f1(cy)}px,0)`;run=on||Math.abs(x-cx)+Math.abs(y-cy)>.5?requestAnimationFrame(step):0};
+ const see=t=>{const v=!!(t&&t.closest&&t.closest('.it.act,.pic,.nxt .hp'))&&!document.querySelector('dialog[open]');if(v==on)return;on=v;c.classList.toggle('on',v);if(v){cx=x;cy=y;if(!run)run=requestAnimationFrame(step)}};
+ addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;x=e.clientX;y=e.clientY;see(e.target)},{passive:true});
+ let wait=0;const again=()=>{if(!wait)wait=setTimeout(()=>{wait=0;see(document.elementFromPoint(x,y))},90)};
+ addEventListener('scroll',again,{passive:true});addEventListener('hashchange',()=>{see(null);setTimeout(again,900)});document.documentElement.addEventListener('pointerleave',()=>see(null))}
 
 /* every project page wears its own colours, footer included */
 const paintIn=p=>{for(const e of[$('page'),$('foot')]){e.classList.toggle('themed',!!p);['tb','tf','ta','tl','tt'].forEach((k,i)=>p&&p.color[i]?e.style.setProperty('--'+k,p.color[i]):e.style.removeProperty('--'+k))}};
