@@ -16,26 +16,26 @@ const ragged=(w,h,k)=>{const D=max(9,w*.042);let d='';const e=()=>R()*D*1.25-D*.
 const boxed=(w,h)=>{const s=(o,v)=>{const q=(x1,y1,x2,y2)=>`M${n1(x1+j(3))} ${n1(y1+j(3))}Q${n1((x1+x2)/2+j(5))} ${n1((y1+y2)/2+j(5))} ${n1(x2+j(3))} ${n1(y2+j(3))}`;return q(o-v,o,w-o+v*1.5,o)+q(w-o,o-v,w-o,h-o+v)+q(w-o+v,h-o,o-v*1.4,h-o)+q(o,h-o+v,o,o-v)};return`<svg viewBox="0 0 ${n1(w)} ${n1(h)}" fill="none" stroke="#fff" stroke-linecap="round" aria-hidden="true"><path d="${s(3,7)}" stroke-width="2.4"/><path d="${s(-1.5,3)}" stroke-width="1.3" opacity=".7"/></svg>`};
 '''+js[b:]
 # the first screen: a wide quote on top, the roll standing two thirds across, a hello beside it
-r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;m=W<700;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));hq=m?(H<745?26:33):big?min((W-2*pad)/17.6,H*.08):min(W*.05,50);const qb=70+1.92*hq;")
-r("let W,H,fw,","let big,pad,hq,W,H,fw,")
-r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-138-qb)/1.2/1.32,W*.25,470):min(H*(m?(H<745?.245:.29):.36),W*(m?.8:.44)/1.5,400)")
-r("y0=H*(m?.52:.585);","y0=big?qb+16+.642*T+max(0,H-138-qb-1.2*T)/2:H*(m?.5:.55);")
+r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;m=W<700;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));lo=m&&H<745;hq=m?(lo?23:28):big?min(W*.033,H*.06,64):min(W*.043,40);qt=m?(lo?66:84):big?max(84,H*.115):104;const qb=qt+2.04*hq+36;")
+r("let W,H,fw,","let big,lo,qt,pad,hq,W,H,fw,")
+r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-qb-152)/1.2/1.32,W*.25,470):min(H*(m?(lo?.235:.27):.34),W*(m?.76:.44)/1.5,400)")
+r("y0=H*(m?.52:.585);","y0=big?H-88-.6*T-max(0,H-152-qb-1.2*T)*.45:H*(m?.535:.56);")
 r("x0=(m?-cw*.45:max(W*.032,18))+cw","x0=(m?-cw*.45:pad+6)+cw")
 r("s0=(m?.36:.95)*st+R0;\n anc=.5+(st/2+g/2)/W;","anc=.5+(st/2+g/2)/W;s0=big?anc*W-x0:(m?.36:.95)*st+R0;")
-r("const hq=m?33:min(W*.038,H*.06,50),mk=marks.length;","const X0=x0+s0,ix=big?X0+R0*1.75:pad;")
-r('left:${m?18:max(W*.032,18)}px;top:${m?72:min(72,H*.092)}px;width:${m?W-36:min(W*.62,hq*15.2)}px','left:${pad}px;top:${m?72:70}px;width:${big?hq*17.6:W-2*pad}px')
-r('and to feel.”<cite>from The Secret Life of Walter Mitty</cite></h1>`',"and to feel.”${big?'':'<cite>from The Secret Life of Walter Mitty</cite>'}</h1>${big?`<cite class=\"first on\" style=\"right:auto;left:${min(ix,W-pad-192)}px;top:${W-pad-ix<192?qb+1:qb-54}px\">from The Secret Life<br>of Walter Mitty</cite>`:''}<div class=\"first on hey\" style=\"left:${big?mid(1)-fw/2+4:pad}px;width:${big?W-pad-mid(1)+fw/2:m?W*.6:min(W-2*pad,430)}px;top:${y0+T/2+A+(big?12:m?22:118)}px\"><p>I’m Vivek, a designer from Lucknow.</p></div>`")
-r('<text x="${x}" y="${up(x)-12}"','<text x="${i==1&&big?x-fw*.36:x}" y="${up(x)-12}"')
-a=js.index('+`<div class="hand on" id="hint"');b=js.index("+note(mid(2)-fw*.36",a)
-js=js[:a]+'+`<button class="hand on" id="hint" style="left:${big?ix+(W-pad-ix)*.18:m?W*.68:W*.66}px;top:${big?y0-T*.2:y0+T/2+A+16}px">scroll<svg viewBox="0 0 120 84" aria-hidden="true"><path d="M3 50C16 16 52 12 58 40C62 64 38 66 40 44C43 22 84 30 114 38M92 59L116 39L95 16"/></svg></button>`\n  '+js[b:]
-r("$('ask').style.top=(y0+T/2+A+(m?24:14))+'px';","$('hint').onclick=()=>slide(scrollY+st);{const o=$('offer').style,x=anc*W+W*.03+18;o.left=(big?x:pad)+'px';o.width=(big?W-pad-x:min(W-2*pad,520))+'px';o.top=(big?y0:y0+T/2+A+(m?48:64))+'px'};{const a=$('ask').style;a.left=pad+'px';a.right=m?pad+'px':'auto';a.top=(big?min(66,y0-T/2-A-118):m?(H<745?54:62):84)+'px'};")
-r("if(f!==cap){","if(big&&s<s0+st*.22)f=0;if(f!==cap){")
-r("$('hint').classList.toggle('on',s<s0+st*.35);","$('hint').classList.toggle('on',s<s0+st*.35);document.querySelectorAll('.first').forEach(e=>e.classList.toggle('on',s<s0+st*.22));")
+r("const hq=m?33:min(W*.038,H*.06,50),mk=marks.length;","")
+# the quote, the hello and the nudge sit still on top, while the film runs underneath
+a=js.index("+`<h1 style");c=js.index("+(m?note(mid(8)-fw*.44");js=js[:a]+js[c:]
+r(";\n $('ask').style.top=",""";
+ $('fix').innerHTML=`<h1 class="first on" style="left:${pad}px;top:${qt}px;width:${big?hq*17.6:W-2*pad}px;font-size:${hq}px">“To see behind walls, draw closer, to find each other, and to feel.”<cite>from The Secret Life of Walter Mitty</cite></h1><div class="first on hey" style="left:${pad}px;width:${m?W-2*pad:620}px;top:${y0+T/2+A+(big?30:m?26:40)}px"><p>I’m Vivek, a designer from Lucknow.</p></div><button class="hand on" id="hint" style="${m?'left':'right'}:${pad}px;top:${y0+T/2+A+(big?20:m?68:32)}px"><span>scroll</span><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M3 50C16 16 52 12 58 40C62 64 38 66 40 44C43 22 84 30 114 38M92 59L116 39L95 16"/></svg></button>`;
+ $('ask').style.top=""")
+r("$('ask').style.top=(y0+T/2+A+(m?24:14))+'px';","$('hint').onclick=()=>slide(scrollY+st);{const o=$('offer').style,x=anc*W+W*.03+18;o.left=(big?x:pad)+'px';o.width=(big?W-pad-x:min(W-2*pad,520))+'px';o.top=(big?y0:y0+T/2+A+(m?48:64))+'px'};{const a=$('ask').style;a.left=pad+'px';a.right=m?pad+'px':'auto';a.top=(big?qt:lo?58:m?66:96)+'px'};")
+r("if(Math.abs(mid(i)-at_)<st*.52&&X>mid(i)+fw*.3)f=i","if(i==0||X>mid(i)+fw*.36)f=i");r("$('c'+i).classList.toggle('on',i==f)","$('p'+i).tabIndex=i==f?0:-1")
+r("$('hint').classList.toggle('on',s<s0+st*.35);","{const open=s>S-st*.12,w=s<s0+st*.5?'scroll':s<S-st*1.6?'keep scrolling':'nearly there',h=$('hint');h.classList.toggle('on',!open);if(h.firstChild.textContent!=w)h.firstChild.textContent=w;document.querySelectorAll('.first').forEach(e=>e.classList.toggle('on',!open))}")
 a=js.index("const c=mid(i),q=()=>");b=js.index("caps+=`<div class=\"cap\"")
 js=js[:a]+'''const c=mid(i),mk=ragged(Math.round(fw),Math.round(fh),i);
-  pics+=`<a class="pic" id="p${i}" href="#/${p[3]}" tabindex="-1" aria-hidden="true" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i style='-webkit-mask:${mk};mask:${mk}'><img src="bw/${p[0]}.jpg" alt=""><img src="roll/${p[0]}.jpg" alt=""></i>${boxed(fw,fh)}</a>`;
+  pics+=`<a class="pic" id="p${i}" href="#/${p[3]}" tabindex="-1" aria-label="${p[1]}: ${p[2]}" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i style='-webkit-mask:${mk};mask:${mk}'><img src="bw/${p[0]}.jpg" alt=""><img src="roll/${p[0]}.jpg" alt=""></i>${boxed(fw,fh)}</a>`;
   '''+js[b:]
-r('caps+=`<div class="cap" id="c${i}"','caps+=`<a class="cap" id="c${i}" href="#/${p[3]}"');r('<b>${p[1]}</b>${p[2]}</div>`})','<b>${p[1]}</b>${p[2]}<u>Look inside</u></a>`})')
+a=js.index('caps+=`<div class="cap"');c=js.index('`})',a);js=js[:a]+'})'+js[c+3:]
 r("requestAnimationFrame(tick)}\nfunction paint","if(live)requestAnimationFrame(tick)}\nfunction paint")
 a=js.index("$('work').onclick=");b=js.index("/* grab the roll");js=js[:a]+js[b:]
 r("const go=y=>scrollTo","const slide=y=>scrollTo");r("e.preventDefault();go(scrollY","e.preventDefault();slide(scrollY")
@@ -49,7 +49,7 @@ a=js.index("function paint(");b=js.index("const slide=",a);js=js[:a]+'''$('row')
 '''+js[b:]
 r("blank();\nreturn","\nreturn");r("if(picked>=0)paint(picked,1);","");r(",picked=-1;",";");r("const kinds=['product','brand','world','story'];","")
 # the question sits above, on the right. the note about no. 25 sits below
-a=js.index("+(m?note(mid(8)-fw*.44");b=js.index("\n",a);js=js[:a]+"+note(mid(8)-fw*(m?.4:.36),y0+T/2+(m?12:16),'we never found no. 25',blue,-3,mid(8)-fw*.1)"+js[b:]
+a=js.index("+(m?note(mid(8)-fw*.44");b=js.index("\n",a);js=js[:a]+"+note(mid(8)-fw*(m?.4:.36),y0+T/2+(m?12:16),'we never found no. 25',blue,-3,x0+S-st*.12)"+js[b:]
 # the label on the can asks the visitor something, and the roll pulls out slowly the first time
 a=js.index('font-size="${cw*.42}"');b=js.index('</g>`',a);js=js[:a]+'font-size="${cw*(m?.235:.4)}" fill="#1c1c20"><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.485}">got an</text><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.6}">idea?</text>'+js[b:]
 r("max(0,scrollY));","max(0,scrollY));let ease=95;");r(",200)/95)",",200)/ease)")
@@ -80,6 +80,7 @@ html=f'''<!DOCTYPE html>
  <header class="bar"><a href="#/"><b>Vivek Singh</b></a><nav><a href="#/work">Work</a><a href="#/about">About</a><a href="#/pricing">Pricing</a><a href="#/hello">Say hello</a><span id="sndhome"></span><button class="mn" data-menu aria-haspopup="dialog">Menu</button></nav></header>
  <div id="world"></div>
  <svg id="roll" aria-hidden="true"></svg><div id="grab"></div>
+ <div id="fix"></div>
  <section id="ask"><h2>What are you bringing?</h2><div class="row" id="row"></div></section>
  <section id="offer" aria-label="What I do" inert><p>I help startups turn a fuzzy idea into a brand, a game or a product. Open for freelance, worldwide.</p><div class="row"><a class="go" href="#/work">See all the work {AR}</a><a href="#/pricing">Work with me</a></div><p class="m ln"><a href="#/ranbhoomi">DNA Paris winner</a><a href="#/squirrel">80K+ kids on Squirrel</a></p></section>
 </main></div>
@@ -96,6 +97,7 @@ const DIM={json.dumps(dim)};
 const PRE={json.dumps(PRE)};
 {pages.split('/* ---- printer')[0].split("let sd=5;")[0]}
 {open('src/sound.js').read()}
+{open('src/stamps.js').read()}
 {opening}
 $('sndhome').outerHTML=snd.button();
 {pages.replace("const $=i=>document.getElementById(i);","",1)}

@@ -352,7 +352,7 @@ const ABOUT={h:'I like a good {puzzle}',
 /* logos sit in img/ as logo-name.webp, one dark shape on a clear background. [file, name, project page, size] */
 const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Group','zbrain',1.4],['squirrel','Squirrel','squirrel',.95],['sutradhar','Sutradhar','ranbhoomi',.86],['ongc','ONGC','',.62],['maharashtra-police','Maharashtra Police','',.76],['dk','DK','',.6],['fable','Fable','',.84],['hum','Hum','',.58],['nai','The Nai and Company','',.5]];
 /* countries, drawn as passport stamps. [country, what happened there, project page, ink, shape] */
-const PLACES=[['India','home','','#2447d8','round'],['United States','Microsoft and Hackett','ce-agent','#b8340c','box'],['UAE','Squirrel, Abu Dhabi','squirrel','#1f7a52','oval'],['Mexico','Ranbhoomi, on sale','ranbhoomi','#8a2f62','cut'],['France','an award in Paris','ranbhoomi','#1c1c20','round']];
+const PLACES=[['India','Rumi Darwaza, Lucknow','home','','#1f3fb8','#f6b63c'],['United States','Brooklyn Bridge','Microsoft and Hackett','ce-agent','#a8330e','#f2b9a0'],['UAE','Sheikh Zayed Mosque','Squirrel, Abu Dhabi','squirrel','#14614a','#f1c75b'],['Mexico','Chichén Itzá','Ranbhoomi, on sale','ranbhoomi','#7d2358','#f39a5b'],['France','Eiffel Tower','an award in Paris','ranbhoomi','#26304f','#ee8d7c']];
 /* the Pricing page. to show an amount on a card, write it in "price", for example price:'From $800'. leave it as '' to show no amount */
 const PRICE={h:'What it {costs}',lede:'It depends on the size of the idea. Tell me what you need, and I’ll send one clear price before we start.',
  cards:[{t:'One small thing',how:'One fixed price',price:'',d:'A logo, a poster, a landing page or a few screens.',like:['clubhouse','Speak Volumes!']},
@@ -362,7 +362,7 @@ const PRICE={h:'What it {costs}',lede:'It depends on the size of the idea. Tell 
  steps:[['We talk','You tell me the problem. I ask a lot of questions.'],['I draw','You see rough ideas early, while they’re cheap to change.'],['We make it','The good one, finished and handed over.']],
  know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Where I am','Lucknow, on India time. It overlaps with mornings in Europe.'],['Small budget?','Share the number. I’ll tell you what fits.']]};
 const PRAISE=[['Ranbhoomi Kurukshetra Board game is the easiest way to introduce Mahabharata to kids.','Renu Bisht, verified Amazon buyer']];
-const HELLO={h:'Say {hello}',lede:'A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
+const HELLO={h:'Say {hello}',lede:'A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',behance:'https://www.behance.net/vivekvikramsingh',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
  kinds:[['A brand','brand'],['A world','world'],['A story','story'],['A product','product'],['Not sure yet','']]};
 /* the short version at the top of every UX case study: the problem, what I did, how it turned out */
 const BRIEF={

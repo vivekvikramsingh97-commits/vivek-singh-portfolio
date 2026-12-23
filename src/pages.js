@@ -178,12 +178,7 @@ const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>
 /* ---- about, hello ---- */
 const part=(tone,h,x,k='')=>`<section class="s ${tone} say ${k}"><div class="r"><div class="rail"><h2 class="t">${h}</h2></div><div class="c">${x}</div>${LINE}</div></section>`;
 const list3=l=>`<div class="its k${l.length>3?2:3}">${l.map(([t,d])=>`<div><h3 class="h3">${t}</h3><p>${d}</p></div>`).join('')}</div>`;
-/* a passport stamp, inked a little unevenly */
-const stamp=([c,d,id,ink,sh],i)=>{sd=31+i*17;const w=240,h=sh=='round'?240:sh=='cut'?170:sh=='oval'?176:158;
- const ring=(o,v)=>{if(sh=='box'||sh=='cut'){const k=sh=='cut'?26-o*.3:0,p=[[o+k,o],[w-o-k,o],[w-o,o+k],[w-o,h-o-k],[w-o-k,h-o],[o+k,h-o],[o,h-o-k],[o,o+k]].filter((_,n)=>k||n%2==0),q=k?p:[[o,o],[w-o,o],[w-o,h-o],[o,h-o]];return q.map((a,n)=>line(...a,...q[(n+1)%q.length],v)).join('')}
-  let e='';for(let t=0;t<=40;t++){const a=t/40*6.32-1;e+=(t?'L':'M')+f1(w/2+(w/2-o)*Math.cos(a)+j(v*.6))+' '+f1(h/2+(h/2-o)*Math.sin(a)+j(v*.6))}return e};
- const y=h/2,big=c.length>9?26:40,T=id?'a':'div';
- return`<li><${T} class="stamp" ${id?`href="#/${id}"`:''} style="color:${ink};rotate:${[-5,3,-3,5,-7][i%5]}deg"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${c}: ${d}"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${ring(6,1.6)}" stroke-width="3.4"/><path d="${ring(14,1.2)}" stroke-width="1.3"/><path d="${line(38,y+16,w-38,y+15,1.4)}" stroke-width="1.6"/></g><g fill="currentColor" text-anchor="middle"><text x="${w/2}" y="${y+4}" style="font-size:${big}px" letter-spacing="-1" class="sc">${c.toUpperCase()}</text><text x="${w/2}" y="${y+42}" font-size="25" class="sn">${d}</text></g></svg></${T}></li>`};
+const stamp=([c,at_,d,id,ink,ac],i)=>{const T=id?'a':'div';return`<li><${T} class="stamp" ${id?`href="#/${id}"`:''} style="--ik:${ink};--ac:${ac};--rt:${[-2.2,1.4,-1,2,-1.6][i%5]}deg">${STAMPS(c,at_,i)}<span class="n">${d}</span></${T}></li>`};
 const wall=()=>`<ul class="wall">${CLIENTS.map(([f,n,id,z])=>`<li>${id?`<a href="#/${id}" style="--z:${z}">`:`<span style="--z:${z}">`}${logo(f,n)}${id?'</a>':'</span>'}</li>`).join('')}<li class="you"><a href="#/hello"><span class="n">this one’s empty on purpose</span><span class="m">Yours?</span></a></li></ul>`;
 const about=()=>{const A=ABOUT,O=A.off;
  return`<section class="s sand ab hero">${bar('about')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}About</p><h1 class="T">${W(A.h)}</h1>${sky()}<p class="n">${A.note}</p></div><div class="a2"><div class="c"><p class="L">${A.lede}</p><p class="bio">${A.bio}</p></div><div class="hp"><img src="img/about-tea.webp" alt="Vivek seen from behind, walking into misty tea gardens"></div></div>${LINE}</div></section>
@@ -201,7 +196,7 @@ ${part('sand','Good to know',list3(P.know))}
 <section class="s white say pad"><div class="top"><h2 class="t">You’d be in good company</h2></div>${wall()}</section>
 ${PRAISE.map(([q,by])=>`<section class="s sand say"><div class="r"><div class="rail"><p class="m">${SQ}Kind words</p></div><blockquote class="c"><p class="L">“${q}”</p><p class="m dim">${by}</p></blockquote>${LINE}</div></section>`).join('')}`};
 let kind='';
-const hello=()=>`<section class="s sand he hero">${bar('hello')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}Write to me</p><h1 class="T">${W(HELLO.h)}</h1>${sky()}<div class="alt"><p class="n">or skip the form</p><p><a class="lnk" href="mailto:${HELLO.mail}" target="_blank" rel="noopener">${HELLO.mail}</a></p><p><a class="lnk" href="${HELLO.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
+const hello=()=>`<section class="s sand he hero">${bar('hello')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}Write to me</p><h1 class="T">${W(HELLO.h)}</h1>${sky()}<div class="alt"><p class="n">or skip the form</p><p><a class="lnk" href="mailto:${HELLO.mail}" target="_blank" rel="noopener">${HELLO.mail}</a></p><p><a class="lnk" href="${HELLO.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p><p><a class="lnk" href="${HELLO.behance}" target="_blank" rel="noopener">Behance</a></p></div></div>
  <div class="c form"><p class="L">${HELLO.lede}</p><p class="m" id="kl">What is it?</p><div class="kinds" role="group" aria-labelledby="kl">${HELLO.kinds.map(([t,k])=>`<button data-kind="${t}" aria-pressed="${kind===k}">${t}</button>`).join('')}</div>
  <textarea id="msg" aria-label="Your message" placeholder="So, I have this idea…"></textarea><a class="btn" id="send" target="_blank" rel="noopener">Open it in your email</a></div>${LINE}</div></section>`;
 function wireHello(){const up=()=>{const k=document.querySelector('[data-kind][aria-pressed=true]');$('send').href=`mailto:${HELLO.mail}?subject=${encodeURIComponent('Hello, Vivek'+(k?'. '+k.dataset.kind:''))}&body=${encodeURIComponent($('msg').value)}`};
@@ -215,7 +210,7 @@ const ruled=root=>{root.querySelectorAll('.v').forEach(e=>{const h=e.offsetHeigh
  root.querySelectorAll('.sq').forEach(e=>{let d='';for(let x=0;x<=14;x+=2.3)d+=`${d?'L':'M'}${f1(x+j(.6))} ${f1(j(1))}L${f1(x+1+j(.6))} ${f1(13+j(1))}`;e.innerHTML=`<svg viewBox="0 0 15 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`});
  root.querySelectorAll('.fr').forEach(e=>{const w=e.offsetWidth,h=e.offsetHeight;e.innerHTML=pen(w,h,rule(-3,1,w+4,0)+rule(w,-4,w-1,h+3)+rule(w+3,h,-4,h-1)+rule(0,h+4,1,-3))});
  root.querySelectorAll('.fill').forEach(e=>{const w=e.offsetWidth,h=e.offsetHeight;let d='';for(let y=3;y<h-1;y+=6.2)d+=`${d?'L':'M'}${f1(1+R()*13)} ${f1(y+j(1.6))}L${f1(w-1-R()*15)} ${f1(y+3+j(1.6))}`;e.innerHTML=pen(w,h,`<path d="${d}" stroke-width="7.6"/>`)})};
-let lw=0;const dress=()=>{sd=5;ruled($('page'));ruled($('foot'));lw=innerWidth};
+let lw=0;const dress=()=>{sd=5;ruled($('page'));lw=innerWidth};
 /* motion: things arrive once, as they come into view. a chapter's note changes with the picture in front of you */
 const come=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');come.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'});
 /* the list beside a case study follows the chapter you are reading */
@@ -224,14 +219,13 @@ const watch=()=>{document.querySelectorAll('#page .pc,#page .nt,#page .say,#page
  /* fetch this page's pictures ahead of you, once the first one is in */
  const el=$('page').firstElementChild;setTimeout(()=>{if(el&&el.isConnected)$('page').querySelectorAll('img[loading]').forEach(i=>i.loading='eager')},900)};
 
-/* ---- the footer, coloured in by hand ---- */
-function foot(){sd=11;let d='';for(let x=-4;x<1610;x+=5.2){const w=Math.sin(x/90)*7+Math.sin(x/37)*4;d+=`${d?'L':'M'}${f1(x+j(2))} ${f1(26+w+j(17))}L${f1(x+2.6+j(1.5))} 74`}
- const A=(h,t)=>`<li><a href="${h}"${h[0]=='#'?'':' target="_blank" rel="noopener"'}>${t}</a></li>`;
- $('foot').innerHTML=`<svg class="edge" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>
-<div class="r f1"><div class="rail"><h2 class="T" id="ask2"></h2></div><div class="c ml"><a class="ma" href="mailto:${HELLO.mail}" target="_blank" rel="noopener" id="ma">${HELLO.mail}</a><div class="acts"><a class="btn" href="#/hello" id="fh">Say hello</a><button class="btn" id="cp">Copy email</button></div></div>${LINE}</div>
-<div class="r f3 m">${HR}<div class="rail"><p>Vivek Vikram Singh<br>Designer, Lucknow, India</p><p class="n" id="mood"></p></div><div class="cols k3"><nav class="c" aria-label="Pages"><ul>${A('#/','Start')}${NAV.map(([k,t])=>A('#/'+k,t)).join('')}</ul></nav><nav class="c" aria-label="Work"><ul>${GROUPS.map(g=>A('#/work/'+g[0],g[1])).join('')}</ul></nav><nav class="c" aria-label="Elsewhere"><ul>${A(HELLO.linkedin,'LinkedIn')}${A('mailto:'+HELLO.mail,'Email')}</ul></nav></div>${LINE}</div>
-<div class="r f4 m">${HR}<span class="rail">© ${new Date().getFullYear()}</span><button class="c" id="up">Back to top</button></div>`;
- const time=()=>{const n=new Date,h=+n.toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false})%24;$('mood').textContent=h<6?'asleep, hopefully':h<10?'first chai':h<13?'drawing something':h<15?'lunch, then ideas':h<19?'second chai':h<23?'watching a film':'one more scene'};time();setInterval(time,20000);
+/* ---- the footer: one question, one address, three short lists ---- */
+function foot(){
+ const A=(h,t)=>`<li><a href="${h}"${h[0]=='#'?'':' target="_blank" rel="noopener"'}>${t}</a></li>`,C=(h,l)=>`<nav aria-label="${h}"><h3 class="m">${h}</h3><ul>${l}</ul></nav>`;
+ $('foot').innerHTML=`<div class="foot-t"><h2 class="T" id="ask2"></h2><div class="acts"><a class="btn" href="#/hello" id="fh">Say hello</a><button class="btn" id="cp">Copy email</button></div></div>
+<div class="foot-l"><div class="foot-m"><a class="ma" href="mailto:${HELLO.mail}" target="_blank" rel="noopener" id="ma">${HELLO.mail}</a><p>Vivek Vikram Singh<br>Designer, Lucknow, India</p></div>${C('Pages',A('#/','Start')+NAV.map(([k,t])=>A('#/'+k,t)).join(''))}${C('Work',GROUPS.map(g=>A('#/work/'+g[0],g[1])).join(''))}${C('Elsewhere',A(HELLO.behance,'Behance')+A(HELLO.linkedin,'LinkedIn')+A('mailto:'+HELLO.mail,'Email'))}</div>
+<div class="foot-b m"><span>© ${new Date().getFullYear()}</span><span id="mood"></span><button id="up">Back to top</button></div>`;
+ const time=()=>{const n=new Date,h=+n.toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false})%24;$('mood').textContent='In Lucknow: '+(h<6?'asleep, hopefully':h<10?'first chai':h<13?'drawing something':h<15?'lunch, then ideas':h<19?'second chai':h<23?'watching a film':'one more scene')};time();setInterval(time,20000);
  $('up').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
  $('cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(HELLO.mail);b.textContent='Copied'}catch{getSelection().selectAllChildren($('ma'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy email',2200)}}
 $('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close</button></div><nav aria-label="Menu">${[['','Start'],...NAV].map(([k,t])=>`<a class="T" href="#/${k}">${t}</a>`).join('')}</nav><p class="n">pick a door</p>`;
@@ -246,7 +240,7 @@ function show(r,back,into){
  if(here!==null)spot[here]=scrollY;here=r;if(r=='about/hire')r=here='pricing';const[a,b]=r.split('/'),p=PROJECTS.find(x=>x.id==a),home=!p&&!['work','about','pricing','hello'].includes(a);
  $('track').hidden=!home;$('page').hidden=home;$('birds').hidden=!home;OPEN.on(home);document.body.className=home?'home':'inside';$('ask2').innerHTML=U(p?p.ask:'Got something in {mind}?');$('fh').href='#/hello'+(p?'/'+p.g:'');$('foot').hidden=home||a=='hello';paintIn(p);
  document.title=(p?p.name+' | ':a=='pricing'?'Pricing | ':a=='about'?'About | ':'')+'Vivek Singh';
- if(!home){if(a=='hello')kind=b===undefined?null:b;$('page').innerHTML=p?project(p):a=='work'?work():a=='about'?about():a=='pricing'?pricing():hello();if(a=='hello')wireHello();reel.on(a=='work');dress();if(a=='work'){reel.layout();reel.wire()}$('page').className=(p?'themed ':'')+(back?'':into?'go enter':'go');watch()}else{$('page').innerHTML='';reel.on(false);ruled($('foot'))}
+ if(!home){if(a=='hello')kind=b===undefined?null:b;$('page').innerHTML=p?project(p):a=='work'?work():a=='about'?about():a=='pricing'?pricing():hello();if(a=='hello')wireHello();reel.on(a=='work');dress();if(a=='work'){reel.layout();reel.wire()}$('page').className=(p?'themed ':'')+(back?'':into?'go enter':'go');watch()}else{$('page').innerHTML='';reel.on(false)}
  scrollTo(0,back||home?spot[r]||0:0);if(a=='work')reel.snap(!back&&b?reel.first(b):null);
 }
 /* the picture you picked travels into the page it belongs to, and back again */
