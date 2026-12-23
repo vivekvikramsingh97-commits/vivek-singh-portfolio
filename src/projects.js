@@ -13,7 +13,7 @@ const GROUPS=[
 /* small headings inside a long list: the project each one starts at */
 const SUBS={zbrain:'AI',squirrel:'Apps and platforms'};
 /* the handwritten line you see when a frame gets bigger on the Work page */
-const TIPS={zbrain:'it has an off switch',xplr:'less guessing, more building',squirrel:'very good with money, this one','remindful':'one tap, then back to your tea','ce-agent':'you still have the last word','mdm-copilot':'it knows when to hush',crestos:'nothing goes live without you','advanced-hunting':'yes, there’s a tiny knight',cipherstar:'read that link twice','watchtower-onboarding':'three small steps',loom:'be nice to the robots',chaperone:'for people who prefer paper',pepsi:'please do not shake',deerupt:'mind the grid',clubhouse:'hello? can you hear me?',spectrum:'look at the U',uvvis:'count them, if you like',ranbhoomi:'pick a side',apocalyptica:'one of them is lying',vidhi:'law, but you can read it','pop-the-bubble':'you know this song',aciar:'best seen after lunch','subtleties-of-crime':'ten weeks of listening'};
+const TIPS={zbrain:'it has an off switch',xplr:'less guessing, more building',squirrel:'very good with money, this one','remindful':'one tap, then back to your tea','ce-agent':'you still have the last word','mdm-copilot':'it knows when to hush',crestos:'nothing goes live without you','advanced-hunting':'yes, there’s a tiny knight',cipherstar:'read that link twice','watchtower-onboarding':'three small steps',loom:'be nice to the robots',chaperone:'for people who prefer paper','rise-up-baby':'please do not shake',deerupt:'mind the grid',clubhouse:'hello? can you hear me?',spectrum:'look at the U',uvvis:'count them, if you like',ranbhoomi:'pick a side',apocalyptica:'one of them is lying',vidhi:'law, but you can read it','pop-the-bubble':'you know this song',aciar:'best seen after lunch','subtleties-of-crime':'ten weeks of listening'};
 
 const PROJECTS=[
 /* ---------------- products ---------------- */
@@ -196,7 +196,7 @@ const PROJECTS=[
  ask:'Designing for people who hate software?'},
 
 /* ---------------- brands ---------------- */
-{id:'pepsi',g:'brand',name:'Rise Up Baby!',line:'A can concept with too much energy',ac:'#d3102c',cover:['x_pp_cans'],
+{id:'rise-up-baby',g:'brand',name:'Rise Up Baby!',line:'A can concept with too much energy',ac:'#d3102c',cover:['x_pp_cans'],
  h:'Three ideas walk into a {can}',
  lede:'What if Pepsi made a can with Ranveer Singh? Nobody asked me, so I had a go. Three styles went onto the can. One came out.',
  meta:[['Type','Self-initiated concept'],['Role','Concept, illustration, packaging']],note:'Not affiliated with Pepsi or Ranveer Singh.',
@@ -389,5 +389,5 @@ const RESULTS=[
  ['The Nai and Company','Its own product range, branded and kept consistent, right through to the space.',''],
  ['Vidhi','Crucial legal data, told with clarity through charts and stories.','vidhi']];
 /* the order everything appears in, on the reel, in the list and under "Next" */
-const ORDER='uvvis spectrum deerupt pepsi pop-the-bubble vidhi aciar subtleties-of-crime ranbhoomi apocalyptica zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting'.split(' ');
+const ORDER='uvvis spectrum deerupt rise-up-baby pop-the-bubble vidhi aciar subtleties-of-crime ranbhoomi apocalyptica zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting'.split(' ');
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));

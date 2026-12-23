@@ -1,4 +1,4 @@
-"""Builds index.html from the files in src/. Run from the repo root: python3 src/build.py (needs node)."""
+"""Builds index.html, and one page for every address, from the files in src/. Run from the repo root: python3 src/build.py (needs node)."""
 import re,json,os,subprocess
 O=open('src/opening.html').read();js=O[O.index('<script>')+8:O.index('</script>')].strip()
 def r(a,b,n=1):
@@ -6,7 +6,7 @@ def r(a,b,n=1):
     assert js.count(a)==n,(js.count(a),a[:70]);js=js.replace(a,b)
 # the opening, kept as it was, with sketched frames that lead somewhere
 js=js[1:].rstrip()[:-1]
-a=js.index("const P=[[");b=js.index("const D={");js=js[:a]+'''const P=[['ranbhoomi','ranbhoomi'],['squirrel','squirrel'],['bubble','pop-the-bubble'],['pepsi','pepsi'],['apocalyptica','apocalyptica'],['deerupt','deerupt'],['zbrain','zbrain'],['vidhi','vidhi']].map(([f,id])=>{const p=PROJECTS.find(x=>x.id==id);return[f,p.name,p.line,id]});
+a=js.index("const P=[[");b=js.index("const D={");js=js[:a]+'''const P=[['ranbhoomi','ranbhoomi'],['squirrel','squirrel'],['bubble','pop-the-bubble'],['pepsi','rise-up-baby'],['apocalyptica','apocalyptica'],['deerupt','deerupt'],['zbrain','zbrain'],['vidhi','vidhi']].map(([f,id])=>{const p=PROJECTS.find(x=>x.id==id);return[f,p.name,p.line,id]});
 '''+js[b:]
 # the first screen: a wide quote on top, the roll standing two thirds across, a hello beside it
 r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;ls=W<1000&&H<480&&W>H;m=W<700&&!ls;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));lo=m&&H<745;hq=m?(lo?min(30,(W-2*pad)/14.4):min(36,(W-2*pad)/11)):big?min(W*.033,H*.06,64):ls?min(26,H*.064):min(W*.043,40);qt=ls?54:m?(lo?66:76):big?max(84,H*.115):104;const qb=qt+(m&&!lo?3.06:2.04)*hq+36,foot=H-(lo?186:196),head=lo?196:230;")
@@ -26,7 +26,7 @@ r("if(Math.abs(mid(i)-at_)<st*.52&&X>mid(i)+fw*.3)f=i","if(i==0||X>mid(i)+fw*.36
 r("$('hint').classList.toggle('on',s<s0+st*.35);","{const open=s>S-st*.12,w=big||s<s0+st*.5?'scroll':s<S-st*1.6?'keep scrolling':'nearly there',h=$('hint');h.classList.toggle('on',!open);if(h.firstChild.textContent!=w)h.firstChild.textContent=w;document.querySelectorAll('.first').forEach(e=>e.classList.toggle('on',!open))}")
 a=js.index("const c=mid(i),q=()=>");b=js.index("caps+=`<div class=\"cap\"")
 js=js[:a]+'''const c=mid(i);
-  pics+=`<a class="pic" id="p${i}" href="#/${p[3]}" tabindex="-1" aria-label="${p[1]}, look inside" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i><img src="bw/${p[0]}.jpg" alt=""><img src="roll/${p[0]}.jpg" alt=""></i></a>`;
+  pics+=`<a class="pic" id="p${i}" href="${LK}${p[3]}" tabindex="-1" aria-label="${p[1]}, look inside" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i><img src="${IM}bw/${p[0]}.jpg" alt=""><img src="${IM}roll/${p[0]}.jpg" alt=""></i></a>`;
   '''+js[b:]
 a=js.index('caps+=`<div class="cap"');c=js.index('`})',a);js=js[:a]+'})'+js[c+3:]
 r("requestAnimationFrame(tick)}\nfunction paint","if(live)requestAnimationFrame(tick)}\nfunction paint")
@@ -53,6 +53,8 @@ r("\nreturn{on(v)","\nreturn{pull(){if(live&&!still&&scrollY<4){cur=R0*.7;ease=4
 r("function draw(s,rock=0){","let notch=null,wasDone=false;\nfunction draw(s,rock=0){const nk=Math.floor(s/(fw/7));if(nk!==notch){if(notch!=null)snd.play('tick');notch=nk}")
 r("$('ask').classList.toggle('on',done);","if(done&&!wasDone)snd.play('stop');wasDone=done;$('ask').classList.toggle('on',done);")
 opening='const OPEN=(()=>{\n'+js.strip()+'\n})();'
+# the site's address. change http to https here once the padlock works, then build again
+SITE='http://makewithvivek.com'
 P=subprocess.run(['node','src/words.js'],capture_output=True,text=True,check=True).stdout;pages=open('src/pages.js').read();css=open('src/site.css').read()
 # picture sizes, by file name. add a line to sizes.json when you add a picture to img/
 dim=json.load(open('src/sizes.json'))
@@ -66,7 +68,7 @@ html=f'''<!DOCTYPE html>
 <meta name="claude:search" content="Vivek Singh's full design portfolio site, a working prototype. It opens on a pencil-drawn film roll that unrolls as you scroll and ends on an empty frame 25. Each of the 22 projects has its own page, led by large pictures of the work: AI products, brands, board and card games, books, posters and research. Includes a work list, an about page and a say hello page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Vivek Singh is a designer from Lucknow who turns fuzzy ideas into brands, games and products. Winner of DNA Paris 2024. Open for freelance, worldwide.">
-<link rel="canonical" href="http://makewithvivek.com/">
+<link rel="canonical" href="{SITE}/">
 <meta name="theme-color" content="#f1e9e1">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="meta/icon-32.png?v=2" sizes="32x32" type="image/png">
@@ -75,30 +77,31 @@ html=f'''<!DOCTYPE html>
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vivek Singh">
-<meta property="og:url" content="http://makewithvivek.com/">
+<meta property="og:url" content="{SITE}/">
 <meta property="og:title" content="Vivek Singh | Brand, game and product designer">
 <meta property="og:description" content="I turn fuzzy ideas into brands, games and products. Open for freelance, worldwide.">
-<meta property="og:image" content="http://makewithvivek.com/meta/card.jpg?v=3">
+<meta property="og:image" content="{SITE}/meta/card.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A hand-drawn roll of film with two projects by Vivek Singh. I turn fuzzy ideas into brands, games and products.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://makewithvivek.com/meta/card.jpg?v=3">
+<meta name="twitter:image" content="{SITE}/meta/card.jpg?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&family=DM+Mono&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
 {css}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wax" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" result="d"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 5.3" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>
+<noscript><style>#load{{display:none!important}}</style></noscript>
 <div id="load" role="status" aria-label="Loading the site"></div>
 <div id="track" hidden><main id="stage">
- <header class="bar"><a href="#/"><b>Vivek Singh</b></a><nav><a href="#/work">Work</a><a href="#/about">About</a><a href="#/pricing">Pricing</a><a href="#/hello">Say hello</a><span id="sndhome"></span><button class="mn" data-menu aria-haspopup="dialog">Menu</button></nav></header>
+ <header class="bar"><a href="/"><b>Vivek Singh</b></a><nav><a href="/work">Work</a><a href="/about">About</a><a href="/pricing">Pricing</a><a href="/hello">Say hello</a><span id="sndhome"></span><button class="mn" data-menu aria-haspopup="dialog">Menu</button></nav></header>
  <div id="world"></div>
  <svg id="roll" aria-hidden="true"></svg><div id="grab"></div>
  <div id="fix"></div>
  <section id="ask"><h2>What are you bringing?</h2><div class="row" id="row"></div></section>
- <section id="offer" aria-label="What I do" inert><p>I’m free for new projects from January, for clients anywhere. Let’s talk.</p><div class="row"><a class="go" href="#/work">See all the work {AR}</a></div></section>
+ <section id="offer" aria-label="What I do" inert><p>I’m free for new projects from January, for clients anywhere. Let’s talk.</p><div class="row"><a class="go" href="/work">See all the work {AR}</a></div></section>
 </main></div>
 <main id="page" hidden></main>
 <footer id="foot"></footer>
@@ -125,3 +128,33 @@ $('sndhome').outerHTML=snd.button();
 '''
 open('index.html','w').write(html)
 print('built index.html,',len(PRE),'pictures')
+
+# ---- one real page for every address, so each can be found, shared and opened on its own ----
+import hashlib,html as H
+a,b=html.rindex('<script>')+8,html.rindex('</script>');app=html[a:b].strip()+'\n';open('app.js','w').write(app)
+v=hashlib.sha256(app.encode()).hexdigest()[:10]
+R=json.loads(subprocess.run(['node','src/prerender.js'],capture_output=True,text=True,check=True).stdout)
+esc=lambda s:H.escape(s,quote=True)
+def one(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:80]);return s.replace(a,b)
+def ld(d):return '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org',**d},ensure_ascii=False).replace('<','\\u003c')+'</script>\n'
+ME={'@type':'Person','name':'Vivek Singh','url':SITE+'/','jobTitle':'Brand, game and product designer','sameAs':R['me']}
+shell=html[:a-8]+f'<script src="/app.js?v={v}"></script>'+html[b+9:]
+T0='Vivek Singh | Brand, game and product designer';D0=re.search('<meta name="description" content="([^"]*)">',html)[1];D1=re.search('<meta property="og:description" content="([^"]*)">',html)[1];IA=re.search('<meta property="og:image:alt" content="([^"]*)">',html)[1]
+for g in R['pages']:
+    u=SITE+'/'+g['id'];t,d=esc(g['title']),esc(g['desc']);s=shell
+    s=one(s,'<title>'+T0,'<title>'+t);s=one(s,'property="og:title" content="'+T0,'property="og:title" content="'+t)
+    s=one(s,f'content="{D0}"',f'content="{d}"');s=one(s,f'content="{D1}"',f'content="{d}"')
+    s=one(s,f'<link rel="canonical" href="{SITE}/">',f'<link rel="canonical" href="{u}">');s=one(s,f'property="og:url" content="{SITE}/"',f'property="og:url" content="{u}"')
+    s=re.sub('<meta name="claude:search"[^>]*>\n','',s);s=re.sub('href="(favicon|meta/|site\\.web)',r'href="/\1',s)
+    card=f"meta/share/{g['id']}.jpg"
+    if os.path.exists(card):s=s.replace(SITE+'/meta/card.jpg?v=3',SITE+'/'+card);s=one(s,IA,esc(g['name']+' by Vivek Singh'))
+    if g.get('name'):s=one(s,'<style>\n',ld({'@type':'CreativeWork','name':g['name'],'headline':g['title'],'description':g['desc'],'url':u,'genre':g['kind'],'image':SITE+'/'+(card if os.path.exists(card) else 'meta/card.jpg'),'creator':ME})+'<style>\n')
+    s=one(s,'<main id="page" hidden></main>','<main id="page">'+g['html']+'</main>')
+    open(g['id']+'.html','w').write(s)
+open('index.html','w').write(one(html,'<style>\n',ld(ME)+'<style>\n'))
+urls=['']+[g['id'] for g in R['pages']]
+open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}/{u}</loc></url>\n' for u in urls)+'</urlset>\n')
+# lists like /work/game are views inside /work, so search engines skip them
+open('robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /work/\nDisallow: /hello/\nSitemap: {SITE}/sitemap.xml\n')
+print(len(R['pages']),'pages with their own address')

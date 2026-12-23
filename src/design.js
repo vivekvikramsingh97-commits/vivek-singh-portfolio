@@ -1,6 +1,6 @@
 /* The design story of each project. color: block, text on it, accent on it, accent on light, pale tint. t: text blocks (null text drops the block), n: margin notes, w: captions under pairs, all in page order. tip: the note on the Work page. */
 const DESIGN={
-"pepsi":{color:["#1b4db3","#fff","#ffd84a","#c0271d","#dfe9f6"],tip:"no front, no back",
+"rise-up-baby":{color:["#1b4db3","#fff","#ffd84a","#c0271d","#dfe9f6"],tip:"no front, no back",
  lede:"One can, three illustration styles, and artwork loose enough to wrap a hoodie.",
  t:[["Three styles, one can","Pop art stayed in its frames. Street art fought with the lettering."],
   ["Let the figures wrap around","Grunge won. The figures run right round, so the can has no front."],

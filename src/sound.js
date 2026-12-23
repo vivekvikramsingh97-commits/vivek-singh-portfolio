@@ -25,7 +25,7 @@ const snd=(()=>{let c=null,out,hiss,on=true,last=0,before=false;try{on=localStor
   /* if nothing could be heard yet, the speaker turns sound on. it only mutes what was playing */
   if(b){on=!before;try{localStorage.snd=on?'on':'off'}catch{}mark();if(on){wake();play('tap')}return}
   const a=e.target.closest('a,button');if(!a||a.closest('#row'))return;const h=a.getAttribute('href')||'';
-  play(a.dataset.zoom||h.startsWith('#/')&&PROJECTS.some(p=>p.id==h.slice(2))?'shutter':'tap')},true);
+  play(a.dataset.zoom||h.startsWith(LK)&&PROJECTS.some(p=>p.id==h.slice(LK.length))?'shutter':'tap')},true);
  const play=(k,v)=>{if(ready())V[k](v);else if(on&&c&&k!='tick'&&k!='roll'&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))c.resume().then(()=>V[k](v)).catch(()=>{})};
  const button=()=>`<button class="snd" aria-label="Sound" aria-pressed="${on}"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 10C6 9 8 10 10 9L17 3C18 9 17 17 17.500 23L10 17C8 16 5 17 3 16z"/><path class="w" d="M22 9C24 11 24 15 22 17M26 5C31 9 31 17 26 21"/><path class="x" d="M22 9L31 18M31 8L22 18"/></svg></button>`;
  wake(); /* some browsers allow it straight away */
