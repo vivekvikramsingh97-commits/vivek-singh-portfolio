@@ -391,13 +391,16 @@ const snd=(()=>{let c=null,out,hiss,on=true,last=0,before=false;try{on=localStor
  const env=(t,v,a,d)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);g.connect(out);return g};
  const noise=(t,v,f,q,a,d,type='bandpass')=>{const s=c.createBufferSource(),b=c.createBiquadFilter();s.buffer=hiss;b.type=type;b.frequency.value=f;b.Q.value=q;s.connect(b).connect(env(t,v,a,d));s.start(t,Math.random()*.5,a+d+.02)};
  const knock=(t,v,f1,f2,d)=>{const o=c.createOscillator();o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(env(t,v,.002,d));o.start(t);o.stop(t+d+.02)};
+ const tone=(t,v,f,d)=>{const s=c.createOscillator();s.frequency.value=f;s.connect(env(t,v,.004,d));s.start(t);s.stop(t+d+.03)};
  const V={
-  tick(v=1){const n=performance.now();if(n-last<34)return;last=n;const t=c.currentTime;noise(t,.62*v,2300+Math.random()*900,1.5,.001,.034);knock(t,.24*v,260,140,.045)},
-  /* the Work page: one soft brush of film per project */
-  roll(){const n=performance.now();if(n-last<70)return;last=n;const t=c.currentTime;noise(t,.085,1250+Math.random()*250,.8,.006,.05);knock(t,.045,190,120,.05)},
+  /* scrolling: a small warm wooden tock. one steady note, no hiss and no falling pitch */
+  tick(){const n=performance.now();if(n-last<60)return;last=n;const t=c.currentTime,f=587*(1+(Math.random()-.5)*.03);tone(t,.075,f,.055);tone(t,.02,f*2.76,.022)},
+  /* the Work page: the same tock, lower and rounder, once per project */
+  roll(){const n=performance.now();if(n-last<90)return;last=n;const t=c.currentTime;tone(t,.07,440,.085);tone(t,.014,440*2.76,.03)},
   tap(){const t=c.currentTime;noise(t,.3,1500,.8,.001,.03);knock(t,.26,430,230,.05)},
   shutter(){const t=c.currentTime;noise(t,.5,3200,1.2,.001,.03);knock(t,.24,300,130,.05);noise(t+.085,.4,2100,1.2,.001,.045);knock(t+.085,.2,220,100,.06)},
-  stop(){const t=c.currentTime;knock(t,.42,150,62,.13);noise(t,.3,900,.8,.001,.05)},
+  /* fully open: two soft notes, like a tiny doorbell */
+  stop(){const t=c.currentTime;tone(t,.08,523,.2);tone(t+.09,.08,784,.32)},
   scribble(){const t=c.currentTime;for(let i=0;i<9;i++)noise(t+i*.092+Math.random()*.012,.26+Math.random()*.1,(i%2?2300:3100)+Math.random()*500,.9,.022,.062)}};
  const mark=()=>{document.querySelectorAll('.snd').forEach(b=>b.setAttribute('aria-pressed',on));document.documentElement.classList.toggle('heard',!!ready())};
  ['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>{before=ready();wake()},true));['pointerup','click'].forEach(e=>addEventListener(e,wake,true));
