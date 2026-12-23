@@ -7,13 +7,6 @@ def r(a,b,n=1):
 # the opening, kept as it was, with sketched frames that lead somewhere
 js=js[1:].rstrip()[:-1]
 a=js.index("const P=[[");b=js.index("const D={");js=js[:a]+'''const P=[['ranbhoomi','ranbhoomi'],['squirrel','squirrel'],['bubble','pop-the-bubble'],['pepsi','pepsi'],['apocalyptica','apocalyptica'],['deerupt','deerupt'],['zbrain','zbrain'],['vidhi','vidhi']].map(([f,id])=>{const p=PROJECTS.find(x=>x.id==id);return[f,p.name,p.line,id]});
-/* the picture is coloured in by hand, so its edges stay ragged */
-const ragged=(w,h,k)=>{const D=max(9,w*.042);let d='';const e=()=>R()*D*1.25-D*.15;
- if(k%2)for(let x=2;x<w-1;x+=3.4)d+=`M${n1(x+j(1.5)+2)} ${n1(e())}L${n1(x+j(1.5)-1)} ${n1(h-e())}`;else for(let y=2;y<h-1;y+=3.4)d+=`M${n1(e())} ${n1(y+j(1.5)+1.5)}L${n1(w-e())} ${n1(y+j(1.5)-1)}`;
- for(let i=0;i<5;i++){const y=k%2?0:R()<.5?D*.4:h-D*.4;if(!(k%2))d+=`M${n1(D+R()*w*.2)} ${n1(y+j(2))}L${n1(w-D-R()*w*.3)} ${n1(y+j(4))}`}
- return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect x="${D}" y="${D}" width="${w-2*D}" height="${h-2*D}"/><path d="${d}" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/></svg>`)}") 0 0/100% 100% no-repeat`};
-/* and boxed in twice with a quick white pencil */
-const boxed=(w,h)=>{const s=(o,v)=>{const q=(x1,y1,x2,y2)=>`M${n1(x1+j(3))} ${n1(y1+j(3))}Q${n1((x1+x2)/2+j(5))} ${n1((y1+y2)/2+j(5))} ${n1(x2+j(3))} ${n1(y2+j(3))}`;return q(o-v,o,w-o+v*1.5,o)+q(w-o,o-v,w-o,h-o+v)+q(w-o+v,h-o,o-v*1.4,h-o)+q(o,h-o+v,o,o-v)};return`<svg viewBox="0 0 ${n1(w)} ${n1(h)}" fill="none" stroke="#fff" stroke-linecap="round" aria-hidden="true"><path d="${s(3,7)}" stroke-width="2.4"/><path d="${s(-1.5,3)}" stroke-width="1.3" opacity=".7"/></svg>`};
 '''+js[b:]
 # the first screen: a wide quote on top, the roll standing two thirds across, a hello beside it
 r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;ls=W<1000&&H<480&&W>H;m=W<700&&!ls;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));lo=m&&H<745;hq=m?(lo?min(30,(W-2*pad)/14.4):min(36,(W-2*pad)/11)):big?min(W*.033,H*.06,64):ls?min(26,H*.064):min(W*.043,40);qt=ls?54:m?(lo?66:76):big?max(84,H*.115):104;const qb=qt+(m&&!lo?3.06:2.04)*hq+36,foot=H-(lo?164:172),head=lo?196:230;")
@@ -32,8 +25,8 @@ r("$('ask').style.top=(y0+T/2+A+(m?24:14))+'px';","$('hint').onclick=()=>slide(s
 r("if(Math.abs(mid(i)-at_)<st*.52&&X>mid(i)+fw*.3)f=i","if(i==0||X>mid(i)+fw*.36)f=i");r("$('c'+i).classList.toggle('on',i==f)","$('p'+i).tabIndex=i==f?0:-1")
 r("$('hint').classList.toggle('on',s<s0+st*.35);","{const open=s>S-st*.12,w=big||s<s0+st*.5?'scroll':s<S-st*1.6?'keep scrolling':'nearly there',h=$('hint');h.classList.toggle('on',!open);if(h.firstChild.textContent!=w)h.firstChild.textContent=w;document.querySelectorAll('.first').forEach(e=>e.classList.toggle('on',!open))}")
 a=js.index("const c=mid(i),q=()=>");b=js.index("caps+=`<div class=\"cap\"")
-js=js[:a]+'''const c=mid(i),mk=ragged(Math.round(fw),Math.round(fh),i);
-  pics+=`<a class="pic" id="p${i}" href="#/${p[3]}" tabindex="-1" aria-label="${p[1]}, look inside" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i style='-webkit-mask:${mk};mask:${mk}'><img src="bw/${p[0]}.jpg" alt=""><img src="roll/${p[0]}.jpg" alt=""></i>${boxed(fw,fh)}</a>`;
+js=js[:a]+'''const c=mid(i);
+  pics+=`<a class="pic" id="p${i}" href="#/${p[3]}" tabindex="-1" aria-label="${p[1]}, look inside" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i><img src="bw/${p[0]}.jpg" alt=""><img src="roll/${p[0]}.jpg" alt=""></i></a>`;
   '''+js[b:]
 a=js.index('caps+=`<div class="cap"');c=js.index('`})',a);js=js[:a]+'})'+js[c+3:]
 r("requestAnimationFrame(tick)}\nfunction paint","if(live)requestAnimationFrame(tick)}\nfunction paint")

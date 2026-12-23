@@ -222,15 +222,13 @@ const watch=()=>{document.querySelectorAll('#page .pc,#page .nt,#page .say,#page
  /* fetch this page's pictures ahead of you, once the first one is in */
  const el=$('page').firstElementChild;setTimeout(()=>{if(el&&el.isConnected)$('page').querySelectorAll('img[loading]').forEach(i=>i.loading='eager')},900)};
 
-/* ---- the footer: one question, one address, three short lists ---- */
+/* ---- the footer: one question, one address, one line of links ---- */
 function foot(){
- const A=(h,t)=>`<li><a href="${h}"${h[0]=='#'?'':' target="_blank" rel="noopener"'}>${t}</a></li>`,C=(h,l)=>`<nav aria-label="${h}"><h3 class="m">${h}</h3><ul>${l}</ul></nav>`;
- $('foot').innerHTML=`<div class="foot-t"><h2 class="T" id="ask2"></h2><div class="acts"><a class="btn" href="#/hello" id="fh">Say hello</a><button class="btn" id="cp">Copy email</button></div></div>
-<div class="foot-l"><div class="foot-m"><a class="ma" href="mailto:${HELLO.mail}" target="_blank" rel="noopener" id="ma">${HELLO.mail}</a><p>Vivek Vikram Singh<br>Designer, Lucknow, India</p></div>${C('Pages',A('#/','Start')+NAV.map(([k,t])=>A('#/'+k,t)).join(''))}${C('Work',GROUPS.map(g=>A('#/work/'+g[0],g[1])).join(''))}${C('Elsewhere',A(HELLO.behance,'Behance')+A(HELLO.linkedin,'LinkedIn')+A('mailto:'+HELLO.mail,'Email'))}</div>
-<div class="foot-b m"><span>© ${new Date().getFullYear()}</span><span id="mood"></span><button id="up">Back to top</button></div>`;
- const time=()=>{const n=new Date,h=+n.toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false})%24;$('mood').textContent='In Lucknow: '+(h<6?'asleep, hopefully':h<10?'first chai':h<13?'drawing something':h<15?'lunch, then ideas':h<19?'second chai':h<23?'watching a film':'one more scene')};time();setInterval(time,20000);
+ const A=(h,t)=>`<a href="${h}"${h[0]=='#'?'':' target="_blank" rel="noopener"'}>${t}</a>`;
+ $('foot').innerHTML=`<div class="foot-t"><h2 class="T" id="ask2"></h2><div class="acts"><a class="btn" href="#/hello" id="fh">Say hello</a><a class="ma" href="mailto:${HELLO.mail}" target="_blank" rel="noopener" id="ma">${HELLO.mail}</a><button class="m" id="cp">Copy</button></div></div>
+<div class="foot-b m"><span>© ${new Date().getFullYear()} Vivek Singh</span><nav aria-label="Footer">${NAV.slice(0,3).map(([k,t])=>A('#/'+k,t)).join('')}${A(HELLO.behance,'Behance')}${A(HELLO.linkedin,'LinkedIn')}</nav><button id="up">Back to top</button></div>`;
  $('up').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
- $('cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(HELLO.mail);b.textContent='Copied'}catch{getSelection().selectAllChildren($('ma'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy email',2200)}}
+ $('cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(HELLO.mail);b.textContent='Copied'}catch{getSelection().selectAllChildren($('ma'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2200)}}
 $('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close</button></div><nav aria-label="Menu">${[['','Start'],...NAV].map(([k,t])=>`<a class="T" href="#/${k}">${t}</a>`).join('')}</nav><p class="n">pick a door</p>`;
 foot();$('birds').innerHTML=bird(1)+bird(2);
 

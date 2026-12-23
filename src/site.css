@@ -27,9 +27,9 @@ p,h1,h2,h3,dl,dd,figure,ol,ul,blockquote{margin:0;padding:0}ul,ol{list-style:non
 #world{position:absolute;inset:0 auto 0 0;will-change:transform}
 #world>svg,#roll{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .pic{will-change:transform;position:absolute;pointer-events:none;-webkit-user-drag:none}
-.pic i{position:absolute;inset:0;overflow:hidden}.pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:.55;transition:opacity .4s}
+.pic i{position:absolute;inset:0;overflow:hidden}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
-.pic img+img{opacity:0;transition:opacity .7s}.on.pic img+img,.on.pic svg{opacity:1}.on.pic{pointer-events:auto}
+.pic img+img{opacity:0;transition:opacity .7s}.on.pic img+img{opacity:1}.on.pic{pointer-events:auto}
 .cap{position:absolute;line-height:1.3;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s,transform .45s,visibility 0s .45s}
 .cap b{display:block;font-weight:300;font-size:clamp(23px,2.1vw,32px);line-height:1;letter-spacing:-.05em;text-transform:uppercase;margin-bottom:5px}
 .cap u{display:block;margin-top:7px;font:400 13px/1.45 "DM Mono",ui-monospace,monospace;text-transform:uppercase;text-underline-offset:5px;text-decoration-thickness:1.5px}.cap:hover u,.pic:hover~.x{text-decoration-thickness:3px}
@@ -158,9 +158,9 @@ textarea{display:block;width:100%;min-height:190px;padding:16px 18px;margin:26px
 #track:not([hidden])~#foot{margin-top:clamp(50px,6vw,96px)}
 #foot{position:relative;z-index:2;--bg:#1f2f6e;--fg:#fff4ea;--hot:#ffc79f;--ac:#ffc79f;--ink:#fff4ea;background:var(--bg);color:var(--fg)}
 .edge{position:absolute;left:0;bottom:calc(100% - 5px);width:100%;height:clamp(26px,3.2vw,48px);color:#1f2f6e;pointer-events:none}
-.foot-t{padding:var(--sec) var(--in);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:var(--mid) var(--gap)}.foot-t .T{max-width:13em;font-size:clamp(38px,5.4vw,104px);text-wrap:balance}.foot-t .un,.foot-t svg{display:none}.acts{display:flex;gap:10px;flex-wrap:wrap}.btn:hover{background:var(--fg);color:var(--bg)}
-.foot-l{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(3,minmax(0,.8fr));gap:var(--mid) var(--gap);margin:0 var(--in);padding-block:var(--mid) var(--sec);border-top:1px solid color-mix(in srgb,var(--fg) 34%,transparent)}.foot-m{display:flex;flex-direction:column;justify-content:space-between;gap:var(--mid)}.ma{font-size:clamp(18px,1.75vw,31px);letter-spacing:-.03em;line-height:1.2;overflow-wrap:anywhere}.foot-l h3{opacity:.72;margin-bottom:14px}.foot-l li a{display:inline-block;padding:4px 0}
-.foot-b{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;margin:0 var(--in);padding-block:10px;border-top:1px solid color-mix(in srgb,var(--fg) 34%,transparent)}.foot-b button{min-height:44px}#foot :is(li a,.ma,.foot-b button):hover{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+.foot-t{padding:var(--sec) var(--in);display:grid;gap:var(--mid)}.foot-t .T{max-width:13em;font-size:clamp(38px,5.4vw,104px);text-wrap:balance}.foot-t .un,.foot-t svg{display:none}.btn:hover{background:var(--fg);color:var(--bg)}
+.acts{display:flex;align-items:center;gap:14px clamp(18px,2vw,34px);flex-wrap:wrap}.ma{font-size:max(min(18px,5vw),min(1.75vw,31px));letter-spacing:-.03em;line-height:1.2;overflow-wrap:anywhere}#cp{min-height:44px;opacity:.72}#foot #fh{background:var(--fg);color:var(--bg);border-color:var(--fg)}#foot #fh:hover{background:none;color:var(--fg)}
+.foot-b{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px;margin:0 var(--in);padding-block:14px;border-top:1px solid color-mix(in srgb,var(--fg) 30%,transparent)}.foot-b nav{display:flex;gap:clamp(18px,2.4vw,44px)}.foot-b nav a{display:flex;align-items:center;min-height:44px}.foot-b button{min-height:44px;justify-self:end}#foot :is(nav a,.ma,button):hover{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1.5px;opacity:1}
 /* ---------------- motion ---------------- */
 .w{display:inline-block;overflow:clip;padding:.04em .08em .26em;margin:-.04em -.08em -.26em}.w>span{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
@@ -228,7 +228,7 @@ dialog img{display:block;width:max(100%,1100px);height:auto;margin:auto}dialog b
  .nxt .rail{padding-bottom:20px}.nxt .sky{height:60px;flex:none;margin-block:4px}.nxt .hp{height:60vw}
  .a2{display:flex;flex-direction:column}.a2>.c{padding-block:0 32px;gap:18px}.ab .hp{height:100vw}
  .he .r{min-height:0}.form{padding-block:4px var(--sec);order:1}.he .rail .alt{order:2}
- .foot-l{grid-template-columns:repeat(3,auto);justify-content:space-between}.foot-m{grid-column:1/-1}.foot-t{padding-bottom:var(--mid)}.foot-b{flex-wrap:wrap}.T.lo{font-size:35px}
+ .foot-b{grid-template-columns:1fr auto}.foot-b nav{grid-column:1/-1;grid-row:1;flex-wrap:wrap;gap:0 24px}.T.lo{font-size:35px}
  #st{--tb:128px;grid-template-rows:66px 44px 34px minmax(0,1fr) var(--tb)}#st .wire,#st .note{display:none}#st .sky{left:46%;width:54%;top:auto;bottom:4px;height:42px;opacity:.5;z-index:2}#st:has(.drop) .ruler{visibility:hidden}
  .cats{grid-row:2;grid-column:1/-1;display:flex;justify-content:space-between;font-size:22px;margin-top:0;padding-top:2px;z-index:6}.cats>div>button{min-height:42px}.cats ul{display:none}
  .cats.drop .gp.open ul{display:block;position:absolute;left:0;right:0;top:100%;height:calc(100svh - 110px);overflow:auto;background:var(--bg);padding:8px var(--in) 30px;font-size:19px}.cats.drop li button{padding:10px 0;font-size:19px;width:100%}
@@ -333,3 +333,6 @@ h1 cite{font-size:clamp(22px,1.9vw,36px)!important}
 @media(max-width:760px){.gr{aspect-ratio:auto;flex-direction:column}.gc{flex:none}.gal .pc{flex:none;aspect-ratio:var(--a)}.gc.st{flex-direction:row}.gc.st .pc{flex:var(--a) 1 0;aspect-ratio:auto}.gc.st{aspect-ratio:var(--s)}.cs{padding:var(--sec) var(--in)}.r.one>.c{padding-top:var(--sec)!important}}
 /* the closed list of categories needs air */
 @media(min-width:761px){.gp+.gp{margin-top:.34em}}
+
+/* the roll's pictures: straight edges and a thin white border, like a print */
+.pic{outline:2px solid #fff;outline-offset:-1px}
