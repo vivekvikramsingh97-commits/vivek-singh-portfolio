@@ -274,7 +274,11 @@ show(parse());
  let got=0,p=0,line=-1,over=false;const lean=navigator.connection&&navigator.connection.saveData?16:PRE.length;
  PRE.slice(0,lean).forEach(u=>{const i=new Image;i.onload=i.onerror=()=>got++;i.src=u;kept0.push(i)});
  const least=seen?700:3400,most=12000;
- const open=()=>{if(over)return;over=true;say.textContent='come on in';say.style.animation='none';say.offsetWidth;say.style.animation='';setTimeout(()=>{root.classList.remove('loading');under.forEach(e=>e.inert=false);OPEN.pull();L.classList.add('out');setTimeout(()=>L.remove(),700)},seen?150:650)};
+ const write=t=>{say.textContent=t;say.style.animation='none';say.offsetWidth;say.style.animation=''};
+ /* one click lets the sound play, so the door waits a moment for it. scrolling, or just waiting, opens it too */
+ const open=()=>{if(over)return;over=true;if(seen||!snd.on||snd.live){write('come on in');enter();return}
+  write((matchMedia('(pointer:coarse)').matches?'tap':'click')+' to come in');let gone=false;const evs=['click','keydown','wheel','touchmove'],inn=()=>{if(gone)return;gone=true;clearTimeout(wait);evs.forEach(e=>removeEventListener(e,inn));seen=1;enter()},wait=setTimeout(inn,6000);evs.forEach(e=>addEventListener(e,inn,{passive:true}))};
+ const enter=()=>{setTimeout(()=>{root.classList.remove('loading');under.forEach(e=>e.inert=false);OPEN.pull();L.classList.add('out');setTimeout(()=>L.remove(),700)},seen?150:650)};
  const step=()=>{const t=performance.now()-T0,want=t>most?1:Math.min(got/lean,t/least);p+=(want-p)*.16;if(want==1&&p>.985)p=1;
   zg.style.strokeDashoffset=1-p;no.textContent=1+Math.floor(p*23);pc.textContent=Math.round(p*100)+'%';
   const l=Math.min(3,Math.floor(p*4.7));if(l!=line&&p<1){line=l;say.textContent=lines[l];say.style.animation='none';say.offsetWidth;say.style.animation=''}

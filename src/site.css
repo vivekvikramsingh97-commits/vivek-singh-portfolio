@@ -232,3 +232,4 @@ html.loading{overflow:hidden}
 @media(max-width:760px){.bar nav{gap:8px}.snd{width:32px;margin-right:-6px}#stage .bar nav a{padding:0 5px}}
 @media(max-width:372px){.bar b{white-space:nowrap;font-size:14px}.bar nav{gap:3px!important}#stage .bar nav a,.inside .bar nav a{padding:0 4px;font-size:11.5px;letter-spacing:-.02em;white-space:nowrap}.snd{width:27px}.snd svg{width:22px}h1 cite{font-size:min(26px,6.6vw)!important}}
 .bar nav a{white-space:nowrap;flex:none}@media(min-width:761px) and (max-width:900px){.inside .bar nav{gap:14px}}
+#load{cursor:pointer}
