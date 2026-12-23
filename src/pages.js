@@ -53,7 +53,7 @@ function sketch(name){
 /* ---- pictures ---- */
 const pins=x=>{const c=x.c||[0,0,1,1];return x.notes.map(n=>[(n[0]-c[0])/(c[2]-c[0]),(n[1]-c[1])/(c[3]-c[1]),n[2]]).sort((a,b)=>a[1]-b[1])};
 const dots=x=>pins(x).map((n,i,l)=>`<b class="pin" style="left:${f1(n[0]*100)}%;top:${f1(n[1]*100)}%">${l.length>1?i+1:''}</b>`).join('');
-const list=x=>`<ol class="n pl">${pins(x).map((n,i,l)=>`<li>${l.length>1?`<i>${i+1}.</i>`:'<i class="o"></i>'}<span>${n[2]}</span></li>`).join('')}</ol>`;
+const list=x=>!x.notes.length?'':`<ol class="n pl">${pins(x).map((n,i,l)=>`<li>${l.length>1?`<i>${i+1}.</i>`:'<i class="o"></i>'}<span>${n[2]}</span></li>`).join('')}</ol>`;
 const art=(x,{zoom=1,ar,pos='50% 50%',lazy=1,pin=0}={})=>{const P=pin?dots(x):'';
  if(x.sk)return`<div class="im"><div class="cr sk" role="img" aria-label="${esc(x.alt||'')}" style="aspect-ratio:${ar||'12/7'}">${sketch(x.sk)}</div>${P}</div>`;
  const[w,h]=DIM[x.n],c=x.c||[0,0,1,1],cw=c[2]-c[0],ch=c[3]-c[1],T=zoom?'button':'div',at=`src="${src(x.n)}" alt="${esc(x.alt||'')}"${lazy?' loading="lazy"':''} decoding="async"`;
@@ -77,17 +77,17 @@ const MX=(cells,at)=>`<div class="mx">${cells}${at?`<i class="v" style="left:${a
 const cell=(from,to,cls,x)=>`<div class="${cls}" style="grid-column:${from}/${to+1}">${x}</div>`;
 const pic=(x,from,to,own=1)=>cell(from,to,'pc'+(own?' own':''),art(x,{pin:1})+list(x));
 const nt=(x,from,to)=>cell(from,to,'nt',list(x));
-const words=(x,from,to,note)=>cell(from,to,'tx',`<div><h2 class="t">${x.h}</h2><p>${x.p}</p></div>${note?`<div class="nt">${list(note)}</div>`:''}`);
-const across=x=>`<div class="r ax"><div class="rail"><h2 class="t">${x.h}</h2></div><p class="c">${x.p}</p></div>`;
+const words=(x,from,to,note)=>cell(from,to,'tx',`<div><h2 class="t">${x.h}</h2>${x.p?`<p>${x.p}</p>`:''}</div>${note&&note.notes.length?`<div class="nt">${list(note)}</div>`:''}`);
+const across=x=>`<div class="r ax"><div class="rail"><h2 class="t">${x.h}</h2></div>${x.p?`<p class="c">${x.p}</p>`:''}</div>`;
 function pair(x,m){
  const a=x.l.map(y=>DIM[y[0]][0]/DIM[y[0]][1]),mean=(a[0]+a[1])/2,even=mean>2.4||mean<1.2,w=even?[6,6]:m.flip++%2?[5,7]:[7,5];
- return MX(x.l.map((y,i)=>cell(i?w[0]+1:1,i?12:w[0],'pc',`<figure>${art({n:y[0],alt:y[1]},{ar:(even?mean:w[i]==5?1.48:2.11).toFixed(3)})}<figcaption class="n">${y[2]}</figcaption></figure>`)).join(''))}
+ return MX(x.l.map((y,i)=>cell(i?w[0]+1:1,i?12:w[0],'pc',`<figure>${art({n:y[0],alt:y[1]},{ar:(even?mean:w[i]==5?1.48:2.11).toFixed(3)})}${y[2]?`<figcaption class="n">${y[2]}</figcaption>`:''}</figure>`)).join(''))}
 /* pictures lead. the big ones run edge to edge, unless the file is too small to stay sharp */
 const wide=y=>!y.sk&&ratio(y)>=1.5&&DIM[y.n][0]*(y.c?y.c[2]-y.c[0]:1)>=1350;
 const full=(y,own=1)=>`<div class="full">${MX(pic(y,1,12,own))}</div>`;
 /* a picture takes eight columns and its words the other four, swapping sides each time */
 const side=(x,y,m)=>{const L=m.last!='L';m.last=L?'L':'R';return L?MX(pic(y,1,8,0)+words(x,9,12,y)):MX(words(x,1,4,y)+pic(y,5,12,0))};
-const solo=(y,m)=>{if(wide(y)||ratio(y)>2.6)return full(y);const L=m.last!='L';m.last=L?'L':'R';return L?MX(pic(y,1,8,0)+nt(y,9,12)):MX(nt(y,1,4)+pic(y,5,12,0))};
+const solo=(y,m)=>{if(wide(y)||ratio(y)>2.6)return full(y);if(!y.notes.length)return ratio(y)>=1.3?MX(pic(y,1,12)):MX(pic(y,3,10));const L=m.last!='L';m.last=L?'L':'R';return L?MX(pic(y,1,8,0)+nt(y,9,12)):MX(nt(y,1,4)+pic(y,5,12,0))};
 const lead=(x,y,m)=>{const a=ratio(y);
  if(a>2.6||wide(y)&&m.one++%2==0)return across(x)+full(y);
  if(a<1.25)return m.flip++%2?MX(pic(y,1,7,0)+words(x,9,12,y)):MX(words(x,1,4,y)+pic(y,6,12,0));
@@ -189,9 +189,9 @@ ${part('white','Where I’ve worked',`<ul class="jobs">${A.jobs.map(([y,w,r])=>`
 ${onward('#/work','Next','See the work','',still1(PROJECTS[0]),'white')}`};
 const pricing=()=>{const P=PRICE;
  return`<section class="s sand pr hero">${bar('pricing')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}Pricing</p><h1 class="T">${W(P.h)}</h1></div><div class="c"><p class="L">${P.lede}</p><a class="btn" href="#/hello">Ask for a price</a></div>${LINE}</div></section>
-<section class="s white say pad"><div class="top"><h2 class="t">Three ways to work</h2></div><ul class="cards">${P.cards.map(c=>`<li><div class="fr" aria-hidden="true"></div><h3 class="t2">${c.t}</h3><p>${c.d}</p><p class="amt">${c.price?`<b>${c.price}</b>`:''}<span class="m">${c.how}</span></p><a class="m lnk" href="#/${c.like[0]}">Like ${c.like[1]}</a></li>`).join('')}</ul></section>
-${part('sand','What moves the price',list3(P.moves))}
-${part('white','How it goes',list3(P.steps))}
+<section class="s white say pad"><div class="top"><h2 class="t">What a project can hold</h2></div><ul class="scopes">${P.scopes.map(c=>{const p=PROJECTS.find(x=>x.id==c.like);return`<li><a href="#/${p?p.id:'hello'}"><div class="st"><h3 class="T">${c.t}</h3><p>${c.d}</p></div><ul class="in">${c.has.map(t=>`<li>${t}</li>`).join('')}</ul><div class="sh">${p?`<div class="px">${still1(p)}</div><span class="m lnk">See ${p.name}</span>`:`<div class="px mt"><div class="fr" aria-hidden="true"></div><span class="n">yours goes here</span></div><span class="m lnk">Tell me about it</span>`}</div></a></li>`}).join('')}</ul></section>
+${part('sand','How we get to a price',list3(P.steps))}
+${part('white','What moves the price',list3(P.moves))}
 ${part('sand','Good to know',list3(P.know))}
 <section class="s white say pad"><div class="top"><h2 class="t">You’d be in good company</h2></div>${wall()}</section>
 ${PRAISE.map(([q,by])=>`<section class="s sand say"><div class="r"><div class="rail"><p class="m">${SQ}Kind words</p></div><blockquote class="c"><p class="L">“${q}”</p><p class="m dim">${by}</p></blockquote>${LINE}</div></section>`).join('')}`};
@@ -297,7 +297,7 @@ show(parse());
  let holes='',hatch='',zig='';for(let k=0;k<11;k++)holes+=box(14+k*53,13,30,24,2)+box(14+k*53,363,30,24,2);
  for(let x=3;x<598;x+=6)hatch+=`M${f1(x+j(3))} ${f1(j(4))}l${f1(j(4))} ${f1(50+j(4))}M${f1(x+j(3))} ${f1(350+j(4))}l${f1(j(4))} ${f1(50+j(4))}`;
  for(let x=24,k=0;x<690;x+=8.5+R()*4,k++){const y=k%2?66+R()*12:324+R()*12,X=x-(k%2?0:92);zig+=(k?'L':'M')+f1(Math.min(576+j(6),Math.max(24+j(6),X)))+' '+f1(y)}
- L.innerHTML=`<div class="fr"><p class="no"><span>1</span><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M20 44C10 14 48 4 74 8C108 12 118 34 104 52C88 72 34 72 20 52C10 36 26 14 58 10" /></svg></p><svg class="film" viewBox="-6 -6 612 412" aria-hidden="true"><path d="M0 0H600V50H0zM0 350H600V400H0z" fill="#38383d"/><path d="${hatch}" stroke="#17171a" stroke-width="2.4" opacity=".55"/><path d="${holes}" fill="#fff"/><path class="zig" pathLength="1" d="${zig}"/><path d="${box(2,1,596,398,3)}${box(10,54,580,292,4)}${box(12,52,576,296,5)}" stroke="#1c1c20" stroke-width="2.6"/></svg><p class="say"></p></div><p class="m"><span>0%</span></p>${snd.on?'<p class="m hear"><i>'+(matchMedia('(pointer:coarse)').matches?'tap':'click')+' for sound</i><b>sound on</b></p>':''}`;
+ L.innerHTML=`<div class="fr"><p class="no"><span>1</span><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M20 44C10 14 48 4 74 8C108 12 118 34 104 52C88 72 34 72 20 52C10 36 26 14 58 10" /></svg></p><svg class="film" viewBox="-6 -6 612 412" aria-hidden="true"><path d="M0 0H600V50H0zM0 350H600V400H0z" fill="#38383d"/><path d="${hatch}" stroke="#17171a" stroke-width="2.4" opacity=".55"/><path d="${holes}" fill="#f1e9e1"/><path class="zig" pathLength="1" d="${zig}"/><path d="${box(2,1,596,398,3)}${box(10,54,580,292,4)}${box(12,52,576,296,5)}" stroke="#1c1c20" stroke-width="2.6"/></svg><p class="say"></p></div><p class="m"><span>0%</span></p>${snd.on?'<p class="m hear"><i>'+(matchMedia('(pointer:coarse)').matches?'tap':'click')+' for sound</i><b>sound on</b></p>':''}`;
  const zg=L.querySelector('.zig'),no=L.querySelector('.no span'),say=L.querySelector('.say'),pc=L.querySelector('.m span'),lines=['finding the roll','sharpening the pencils','developing the pictures','looking for no. 25'];
  document.fonts.load('40px "Reenie Beanie"').catch(()=>{}).then(()=>L.classList.add('ready'));setTimeout(()=>L.classList.add('ready'),1500);
  let got=0,p=0,line=-1,over=false;const lean=navigator.connection&&navigator.connection.saveData?16:PRE.length;

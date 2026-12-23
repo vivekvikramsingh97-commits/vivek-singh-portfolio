@@ -246,7 +246,7 @@ const PROJECTS=[
  F('x_uv_dots-blue','A photograph of gloved hands made of small blue dots',[[.78,.4,'a photo, one dot at a time'],[.95,.62,'and a pattern for the quiet corners']]),
  T('Tiny, or everywhere','The same dots work on a pin, a letter or a wall. Nothing needs explaining, it just looks like them.'),
  TW(['x_uv_badge','A hand holding a small blue pin badge','small enough to lose'],['x_uv_letterhead','A letter with a dotted pattern along the bottom','a letter, on its best behaviour'])],
- ask:'Have a small idea that could go far?'},
+ ask:'Have an idea that could go far?'},
 
 /* ---------------- worlds ---------------- */
 {id:'ranbhoomi',g:'brand',name:'Ranbhoomi',line:'The Mahabharata, on a table',ac:'#c9421f',cover:['img_26-277'],
@@ -344,14 +344,15 @@ const ABOUT={h:'I like a good {puzzle}',
 const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Group','zbrain',1.4],['squirrel','Squirrel','squirrel',.95],['sutradhar','Sutradhar','ranbhoomi',.86],['ongc','ONGC','',.62],['maharashtra-police','Maharashtra Police','',.76],['dk','DK','',.6],['fable','Fable','',.84],['hum','Hum','',.58],['nai','The Nai and Company','',.5]];
 /* countries, drawn as passport stamps. [country, what happened there, project page, ink, shape] */
 const PLACES=[['India','Rumi Darwaza, Lucknow','home','','#1f3fb8','#f6b63c'],['United States','Brooklyn Bridge','Microsoft and Hackett','ce-agent','#a8330e','#f2b9a0'],['UAE','Sheikh Zayed Mosque','Squirrel, Abu Dhabi','squirrel','#14614a','#f1c75b'],['Mexico','Chichén Itzá','Ranbhoomi, on sale','ranbhoomi','#7d2358','#f39a5b'],['France','Eiffel Tower','an award in Paris','ranbhoomi','#26304f','#ee8d7c']];
-/* the Pricing page. to show an amount on a card, write it in "price", for example price:'From $800'. leave it as '' to show no amount */
-const PRICE={h:'What it {costs}',lede:'It depends on the size of the idea. Tell me what you need, and I’ll send one clear price before we start.',
- cards:[{t:'One small thing',how:'One fixed price',price:'',d:'A logo, a poster, a landing page or a few screens.',like:['aciar','the food posters']},
-  {t:'A whole project',how:'Fixed price, in stages',price:'',d:'A brand, a product or a game, from first idea to handover.',like:['remindful','Remindful']},
-  {t:'A longer run',how:'A monthly rate',price:'',d:'I work as part of your team while the product grows.',like:['zbrain','ZBrain']}],
- moves:[['How much there is','Five screens cost less than fifty.'],['How soon','A rush means moving other work.'],['How clear it is','A fuzzy idea needs some thinking first.'],['Who’s involved','More people to agree means more rounds.']],
- steps:[['We talk','You tell me the problem. I ask a lot of questions.'],['I draw','You see rough ideas early, while they’re cheap to change.'],['We make it','The good one, finished and handed over.']],
- know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Where I am','Lucknow, on India time. It overlaps with mornings in Europe.'],['Small budget?','Share the number. I’ll tell you what fits.']]};
+/* the Pricing page. every project is scoped on its own, so there are no fixed packages. like: the project shown beside it, or '' for the empty frame */
+const PRICE={h:'Every project gets its own {price}',lede:'I take on whole projects: a brand, a product, a game. No two are the same size, so we scope yours together, and you see one clear price before we start.',
+ scopes:[{t:'A brand',d:'From the first idea to everything it’s printed on.',has:['Logo and identity','Stationery and signage','Campaigns','Brochures and packaging'],like:'spectrum'},
+  {t:'A product',d:'From a fuzzy problem to screens a team can build.',has:['Research and product thinking','User flows and screens','Design system','Handover to engineers'],like:'zbrain'},
+  {t:'A game or a book',d:'A whole world, drawn, written and made to be held.',has:['Art direction','Boards, cards and rule books','Covers and page layouts','Box and packaging'],like:'ranbhoomi'},
+  {t:'Something else',d:'A bit of each, or something that has no name yet.',has:['We work out the pieces together'],like:''}],
+ steps:[['We talk','You tell me the problem. I ask a lot of questions.'],['We scope it','I write down what’s included, what isn’t and how long it takes.'],['You get one price','Fixed, and split into stages. Nothing starts until you’re happy with it.'],['We make it','You see rough ideas early, then the good one, finished and handed over.']],
+ moves:[['How much there is','More pieces to design means more time.'],['How soon','A rush means moving other work.'],['How clear it is','A fuzzy idea needs some thinking first.'],['Who’s involved','More people to agree means more rounds.']],
+ know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Staying on','I can also join your team by the month while the product grows.'],['Where I am','Lucknow, on India time. It overlaps with mornings in Europe.'],['Got a budget?','Share the number early, and we’ll shape the scope around it.']]};
 const PRAISE=[['Ranbhoomi Kurukshetra Board game is the easiest way to introduce Mahabharata to kids.','Renu Bisht, verified Amazon buyer']];
 const HELLO={h:'Say {hello}',lede:'A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',behance:'https://www.behance.net/vivekvikramsingh',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
  kinds:[['A brand','brand'],['A game','game'],['A story','story'],['A product','product'],['Not sure yet','']]};

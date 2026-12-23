@@ -50,6 +50,8 @@ a=js.index("function paint(");b=js.index("const slide=",a);js=js[:a]+'''$('row')
 r("blank();\nreturn","\nreturn");r("if(picked>=0)paint(picked,1);","");r(",picked=-1;",";");r("const kinds=['product','brand','world','story'];","")
 # the question sits above, on the right. the note about no. 25 sits below
 a=js.index("+(m?note(mid(8)-fw*.44");b=js.index("\n",a);js=js[:a]+"+note(mid(8)-fw*(m?.4:.36),y0+T/2+(m?12:16),'we never found no. 25',blue,-3,x0+S-st*.12)"+js[b:]
+# the page behind the film is beige, so its holes are too
+js=js.replace('<path d="${h}" fill="#fff"/>','<path d="${h}" fill="#f1e9e1"/>').replace('ry="${ry}" fill="#fff"','ry="${ry}" fill="#f1e9e1"').replace('stroke="#c9c9ce"','stroke="#c4bab0"')
 # the label on the can asks the visitor something, and the roll pulls out slowly the first time
 a=js.index('font-size="${cw*.42}"');b=js.index('</g>`',a);js=js[:a]+'font-size="${cw*(m?.235:.4)}" fill="#1c1c20"><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.485}">got an</text><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.6}">idea?</text>'+js[b:]
 r("max(0,scrollY));","max(0,scrollY));let ease=95;");r(",200)/95)",",200)/ease)")
@@ -68,7 +70,7 @@ html=f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Vivek Singh</title>
-<meta name="claude:search" content="Vivek Singh's full design portfolio site, a working prototype. It opens on a pencil-drawn film roll that unrolls as you scroll and ends on an empty frame 25. Each of the 22 projects has its own page with handwritten notes in the margins pointing at details in the work: AI products, brands, board and card games, books, posters and research. Includes a work list, an about page and a say hello page.">
+<meta name="claude:search" content="Vivek Singh's full design portfolio site, a working prototype. It opens on a pencil-drawn film roll that unrolls as you scroll and ends on an empty frame 25. Each of the 22 projects has its own page, led by large pictures of the work: AI products, brands, board and card games, books, posters and research. Includes a work list, an about page and a say hello page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&family=DM+Mono&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>

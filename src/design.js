@@ -140,6 +140,8 @@ for(const p of PROJECTS){const d=DESIGN[p.id],t=[...d.t],n=[...d.n],w=[...(d.w||
  for(const x of p.s){if(x.k=='t'){const s=t.shift();if(!ux)[x.h,x.p]=s}else if(x.k=='f')x.notes.forEach(a=>{a[2]=n.shift()});else if(x.k=='w')x.l.forEach(a=>{a[2]=w.shift()})}
  if(t.length||n.length||w.length||p.s.some(x=>x.k=='t'&&!x.h||x.k=='f'&&x.notes.some(a=>!a[2])||x.k=='w'&&x.l.some(a=>!a[2])))throw Error('text does not line up: '+p.id+JSON.stringify([t,n,w]));
  p.s=p.s.filter(x=>x.k!='t'||x.p);
+ /* brands and stories explain themselves: a heading and the pictures, no notes, captions or extra lines. remove this to bring them back */
+ if(!ux)for(const x of p.s){if(x.k=='t')x.p='';if(x.k=='f')x.notes=[];if(x.k=='w')x.l.forEach(a=>{a[2]=''})}
  if(d.end){const i=p.s.findIndex(x=>x.n==d.end),[e]=p.s.splice(i,1),k=p.s.findIndex(x=>x.k=='n');p.s.splice(k<0?p.s.length:k,0,e)}
  if(d.hero){const i=p.s.findIndex(x=>x.n==d.hero);p.s.unshift(...p.s.splice(i,1))}
  /* a picture never comes before the words about it */
