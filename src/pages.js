@@ -239,8 +239,6 @@ function foot(){
  $('up').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
  $('cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(HELLO.mail);b.textContent='Copied'}catch{getSelection().selectAllChildren($('ma'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2200)}}
 $('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close</button></div><nav aria-label="Menu">${[['','Start'],...NAV].map(([k,t])=>`<a class="T" href="#/${k}">${t}</a>`).join('')}</nav><p class="n">pick a door</p>`;
-/* ---- six projects for someone in a hurry, right under the roll ---- */
-$('picks').innerHTML=`<div class="top"><h2 class="T" id="pkh">Short on time? Start here</h2><a class="lnk" href="#/work/grid">See all ${N} projects</a></div><ul>${PICKS.map(([id,t])=>{const p=PROJECTS.find(x=>x.id==id);return`<li><a href="#/${id}"><div class="px">${still1(p)}</div><h3 class="t">${p.name}</h3><p>${t}</p></a></li>`}).join('')}</ul>`;
 foot();$('birds').innerHTML=bird(1)+bird(2);
 
 /* over a picture you can open, two small words sit next to the pointer */
@@ -258,7 +256,7 @@ const spot={};let here=null;
 const parse=()=>location.hash.replace(/^#\/?/,'');
 function show(r,back,into){
  if(here!==null)spot[here]=scrollY;here=r;if(r=='about/hire')r=here='pricing';const[a,b]=r.split('/'),all=r=='work/grid',p=PROJECTS.find(x=>x.id==a),home=!p&&!['work','about','pricing','hello'].includes(a);
- $('track').hidden=$('picks').hidden=!home;$('page').hidden=home;$('birds').hidden=!home;OPEN.on(home);document.body.className=home?'home':'inside';$('ask2').innerHTML=U(p?p.ask:'Got something in {mind}?');$('fh').href='#/hello'+(p?'/'+p.g:'');$('foot').hidden=a=='hello';paintIn(p);
+ $('track').hidden=!home;$('page').hidden=home;$('birds').hidden=!home;OPEN.on(home);document.body.className=home?'home':'inside';$('ask2').innerHTML=U(p?p.ask:'Got something in {mind}?');$('fh').href='#/hello'+(p?'/'+p.g:'');$('foot').hidden=a=='hello';paintIn(p);
  document.title=home?'Vivek Singh | Brand, game and product designer':(p?p.name:{work:'Work',about:'About',pricing:'Pricing',hello:'Say hello'}[a])+' | Vivek Singh';
  if(!home){if(a=='hello')kind=b===undefined?null:b;$('page').innerHTML=p?project(p):all?grid():a=='work'?work():a=='about'?about():a=='pricing'?pricing():hello();if(a=='hello')wireHello();reel.on(a=='work'&&!all);dress();if(all)wireGrid();else if(a=='work'){reel.layout();reel.wire()}$('page').className=(p?'themed ':'')+(back?'':into?'go enter':'go');watch()}else{$('page').innerHTML='';reel.on(false)}
  scrollTo(0,back||home?spot[r]||0:0);if(a=='work'&&!all)reel.snap(!back&&b?reel.first(b):null,back);
@@ -303,7 +301,7 @@ addEventListener('resize',()=>{if(innerWidth!=lw&&here&&!$('page').hidden){dress
 document.fonts.ready.then(()=>{if(!$('page').hidden){dress();if(here.startsWith('work')){reel.refit()}}});
 show(parse());
 /* ---- before anything: every picture is fetched while a pencil shades in one frame ---- */
-(()=>{const L=$('load'),root=document.documentElement,under=['track','picks','page','foot'].map($),T0=performance.now();let seen=0;try{seen=sessionStorage.seen;sessionStorage.seen=1}catch{}
+(()=>{const L=$('load'),root=document.documentElement,under=['track','page','foot'].map($),T0=performance.now();let seen=0;try{seen=sessionStorage.seen;sessionStorage.seen=1}catch{}
  root.classList.add('loading');under.forEach(e=>e.inert=true);sd=11;
  const box=(x,y,w,h,v)=>`M${f1(x+j(v))} ${f1(y+j(v))}L${f1(x+w+j(v))} ${f1(y+j(v))}L${f1(x+w+j(v))} ${f1(y+h+j(v))}L${f1(x+j(v))} ${f1(y+h+j(v))}z`;
  let holes='',hatch='',zig='';for(let k=0;k<11;k++)holes+=box(14+k*53,13,30,24,2)+box(14+k*53,363,30,24,2);

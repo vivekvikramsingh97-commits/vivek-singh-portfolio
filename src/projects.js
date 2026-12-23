@@ -12,14 +12,6 @@ const GROUPS=[
  ['product','Product Design','AI tools, apps and platforms.','Product']];
 /* small headings inside a long list: the project each one starts at */
 const SUBS={zbrain:'AI',squirrel:'Apps and platforms'};
-/* the six shown first, under the roll: project, and one true thing about it */
-const PICKS=[
- ['ranbhoomi','Won at DNA Paris 2024. Sold on Amazon, and shipped to Australia and Mexico.'],
- ['zbrain','An AI agent platform with 17 public releases. Three stages became products of their own.'],
- ['spectrum','A complete brand for a lab company, now in its spaces and on its devices.'],
- ['squirrel','A money app for a platform used by 80,000+ children in about 100 schools.'],
- ['vidhi','Three volumes of legal data, told clearly in charts and stories.'],
- ['ce-agent','An AI agent for Microsoft sellers, from chat to quote in 6 weeks.']];
 /* the handwritten line you see when a frame gets bigger on the Work page */
 const TIPS={zbrain:'it has an off switch',xplr:'less guessing, more building',squirrel:'very good with money, this one','remindful':'one tap, then back to your tea','ce-agent':'you still have the last word','mdm-copilot':'it knows when to hush',crestos:'nothing goes live without you','advanced-hunting':'yes, there’s a tiny knight',cipherstar:'read that link twice','watchtower-onboarding':'three small steps',loom:'be nice to the robots',chaperone:'for people who prefer paper',pepsi:'please do not shake',deerupt:'mind the grid',clubhouse:'hello? can you hear me?',spectrum:'look at the U',uvvis:'count them, if you like',ranbhoomi:'pick a side',apocalyptica:'one of them is lying',vidhi:'law, but you can read it','pop-the-bubble':'you know this song',aciar:'best seen after lunch','subtleties-of-crime':'ten weeks of listening'};
 

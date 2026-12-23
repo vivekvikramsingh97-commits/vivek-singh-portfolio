@@ -336,15 +336,12 @@ h1 cite{font-size:clamp(22px,1.9vw,36px)!important}
 
 /* the roll's pictures: straight edges and a thin white border, like a print */
 .pic{outline:2px solid #fff;outline-offset:-1px}
-/* ---- the first screen says what I do, and six picks follow the roll ---- */
+/* ---- the first screen says what I do ---- */
 .hey p:first-child{font-size:clamp(18px,1.8vw,32px);letter-spacing:-.025em}
 @media(min-width:1000px){.hey{display:block}.hey .cray{margin-top:5px;font-size:clamp(19px,1.75vw,34px)}}
 @media(min-width:700px) and (max-width:999px) and (max-height:479px){.hey{display:block}.hey p:first-child{font-size:17px}.hey .cray{margin-top:2px;font-size:19px}}
 @media(max-width:699px){.hey p:first-child{font-size:min(18px,4.7vw)}}
-#picks{position:relative;z-index:2;background:#fbfaf8;padding:var(--sec) var(--in)}#picks .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 30px;margin-bottom:var(--mid)}#picks .T{font-size:clamp(30px,3.5vw,68px)}
-#picks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--mid) clamp(14px,1.6vw,30px)}#picks li a{display:block}#picks .px{aspect-ratio:3/2;overflow:hidden}#picks .px img{transition:scale .9s cubic-bezier(.2,.75,.2,1)}#picks a:is(:hover,:focus-visible) .px img{scale:1.03}
-#picks .t{margin-top:16px;font-size:clamp(20px,1.7vw,30px)}#picks li p{margin-top:5px;max-width:27em;text-wrap:pretty}#track:not([hidden])~#foot{margin-top:0}
-@media(max-width:900px){#picks ul{grid-template-columns:1fr 1fr}}@media(max-width:600px){#picks ul{grid-template-columns:1fr}}
+#track:not([hidden])~#foot{margin-top:0}
 .tg{display:flex;align-items:center;gap:14px;flex:none}.tg u{margin:0}.ck{border:1px solid currentColor;padding:2px 7px;font-size:11px;white-space:nowrap}
 /* ---- the Work page, all at once. the list stays put on the left, the pictures move ---- */
 .vw{display:flex;z-index:5;background:var(--bg);border:1.4px solid var(--fg)}.vw a{display:grid;place-items:center;width:42px;height:38px;color:var(--fg);transition:background .2s,color .2s}.vw svg{width:24px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.vw a[aria-current]{background:var(--fg);color:var(--bg)}.vw a:not([aria-current]):hover{color:var(--hot)}
