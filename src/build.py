@@ -16,19 +16,19 @@ const ragged=(w,h,k)=>{const D=max(9,w*.042);let d='';const e=()=>R()*D*1.25-D*.
 const boxed=(w,h)=>{const s=(o,v)=>{const q=(x1,y1,x2,y2)=>`M${n1(x1+j(3))} ${n1(y1+j(3))}Q${n1((x1+x2)/2+j(5))} ${n1((y1+y2)/2+j(5))} ${n1(x2+j(3))} ${n1(y2+j(3))}`;return q(o-v,o,w-o+v*1.5,o)+q(w-o,o-v,w-o,h-o+v)+q(w-o+v,h-o,o-v*1.4,h-o)+q(o,h-o+v,o,o-v)};return`<svg viewBox="0 0 ${n1(w)} ${n1(h)}" fill="none" stroke="#fff" stroke-linecap="round" aria-hidden="true"><path d="${s(3,7)}" stroke-width="2.4"/><path d="${s(-1.5,3)}" stroke-width="1.3" opacity=".7"/></svg>`};
 '''+js[b:]
 # the first screen: a wide quote on top, the roll standing two thirds across, a hello beside it
-r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;m=W<700;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));lo=m&&H<745;hq=m?(lo?23:28):big?min(W*.033,H*.06,64):min(W*.043,40);qt=m?(lo?66:84):big?max(84,H*.115):104;const qb=qt+2.04*hq+36;")
-r("let W,H,fw,","let big,lo,qt,pad,hq,W,H,fw,")
-r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-qb-158)/1.2/1.32,W*.25,470):m?min(H*(lo?.235:.27),W*.76/1.5,400):max(120,min((H-qb-279)/1.584,W*.44/1.5,400))")
-r("y0=H*(m?.52:.585);","y0=big?H-90-.6*T-max(0,H-154-qb-1.2*T)*.2:m?H*.535:qb+64+.6*T+max(0,H-qb-279-1.2*T)*.5;")
+r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;ls=W<1000&&H<480&&W>H;m=W<700&&!ls;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));lo=m&&H<745;hq=m?(lo?min(30,(W-2*pad)/14.4):min(36,(W-2*pad)/11)):big?min(W*.033,H*.06,64):ls?min(26,H*.064):min(W*.043,40);qt=ls?54:m?(lo?66:76):big?max(84,H*.115):104;const qb=qt+(m&&!lo?3.06:2.04)*hq+36,foot=H-(lo?164:172),head=lo?196:230;")
+r("let W,H,fw,","let big,lo,ls,qt,pad,hq,W,H,fw,")
+r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-qb-158)/1.2/1.32,W*.25,470):m?max(96,min((foot-22-head)/1.584,W*.55,400)):ls?max(84,(H-206)/1.584):max(120,min((H-qb-279)/1.584,W*.44/1.5,400))")
+r("y0=H*(m?.52:.585);","y0=big?H-90-.6*T-max(0,H-154-qb-1.2*T)*.2:m?max((qb+foot)/2-6,head+.6*T):ls?H-68-.6*T:qb+64+.6*T+max(0,H-qb-279-1.2*T)*.5;")
 r("x0=(m?-cw*.45:max(W*.032,18))+cw","x0=(m?-cw*.45:pad+6)+cw")
 r("s0=(m?.36:.95)*st+R0;\n anc=.5+(st/2+g/2)/W;","anc=.5+(st/2+g/2)/W;s0=big?anc*W-x0:(m?.36:.95)*st+R0;")
 r("const hq=m?33:min(W*.038,H*.06,50),mk=marks.length;","")
 # the quote, the hello and the nudge sit still on top, while the film runs underneath
 a=js.index("+`<h1 style");c=js.index("+(m?note(mid(8)-fw*.44");js=js[:a]+js[c:]
 r(";\n $('ask').style.top=",""";
- $('fix').innerHTML=`<h1 class="first on" style="left:${pad}px;top:${qt}px;width:${big?hq*17.6:W-2*pad}px;font-size:${hq}px">“To see behind walls, draw closer, to find each other, and to feel.”<cite>from The Secret Life of Walter Mitty</cite></h1><div class="first on hey" style="left:${pad}px;width:${big?W-2*pad:m?W-2*pad:620}px;top:${y0+T/2+A+(big?30:m?26:40)}px"><p>I’m Vivek, a designer from Lucknow,</p><p class="cray">winner of DNA Paris 2024, with 20+ clients from Microsoft to Hackett to DK.</p></div><button class="hand on" id="hint" style="${big?`left:${W*.82}px;width:${W*.18-pad}px;top:${y0}px`:`${m?'left':'right'}:${pad}px;top:${y0+T/2+A+(m?124:32)}px`}"><span>scroll</span><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M3 50C16 16 52 12 58 40C62 64 38 66 40 44C43 22 84 30 114 38M92 59L116 39L95 16"/></svg></button>`;
+ $('fix').innerHTML=`<h1 class="first on" style="left:${pad}px;top:${qt}px;width:${big?hq*17.6:W-2*pad}px;font-size:${hq}px">“To see behind walls, draw closer, to find each other, and to feel.”<cite>from The Secret Life of Walter Mitty</cite></h1><div class="first on hey" style="left:${pad}px;width:${big||m||ls?W-2*pad:620}px;top:${ls?H-46:m?foot:y0+T/2+A+(big?30:40)}px"><p>I’m Vivek, a designer from Lucknow,</p><p class="cray">winner of DNA Paris 2024, with 20+ clients from Microsoft to Hackett to DK.</p></div><button class="hand on" id="hint" style="${big?`left:${W*.82}px;width:${W*.18-pad}px;top:${y0}px`:`${m?'left':'right'}:${pad}px;top:${ls?qt+30:m?H-(lo?62:68):y0+T/2+A+32}px`}"><span>scroll</span><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M3 50C16 16 52 12 58 40C62 64 38 66 40 44C43 22 84 30 114 38M92 59L116 39L95 16"/></svg></button>`;
  $('ask').style.top=""")
-r("$('ask').style.top=(y0+T/2+A+(m?24:14))+'px';","$('hint').onclick=()=>slide(scrollY+st);{const o=$('offer').style,x=anc*W+W*.03+18;o.left=(big?x:pad)+'px';o.width=(big?W-pad-x:min(W-2*pad,520))+'px';o.top=(big?y0:y0+T/2+A+(m?48:64))+'px'};{const a=$('ask').style;a.left=pad+'px';a.right=m?pad+'px':'auto';a.top=(big?qt:lo?58:m?66:96)+'px'};")
+r("$('ask').style.top=(y0+T/2+A+(m?24:14))+'px';","$('hint').onclick=()=>slide(scrollY+st);{const o=$('offer').style,x=anc*W+W*.03+18;o.left=(big?x:pad)+'px';o.width=(big?W-pad-x:ls?W-2*pad:min(W-2*pad,520))+'px';o.top=(big?y0:ls?H-54:y0+T/2+A+(m?46:64))+'px'};{const a=$('ask').style;a.left=pad+'px';a.right=m?pad+'px':'auto';a.top=(big||ls?qt:lo?58:m?66:96)+'px'};")
 r("if(Math.abs(mid(i)-at_)<st*.52&&X>mid(i)+fw*.3)f=i","if(i==0||X>mid(i)+fw*.36)f=i");r("$('c'+i).classList.toggle('on',i==f)","$('p'+i).tabIndex=i==f?0:-1")
 r("$('hint').classList.toggle('on',s<s0+st*.35);","{const open=s>S-st*.12,w=big||s<s0+st*.5?'scroll':s<S-st*1.6?'keep scrolling':'nearly there',h=$('hint');h.classList.toggle('on',!open);if(h.firstChild.textContent!=w)h.firstChild.textContent=w;document.querySelectorAll('.first').forEach(e=>e.classList.toggle('on',!open))}")
 a=js.index("const c=mid(i),q=()=>");b=js.index("caps+=`<div class=\"cap\"")
@@ -49,7 +49,7 @@ a=js.index("function paint(");b=js.index("const slide=",a);js=js[:a]+'''$('row')
 '''+js[b:]
 r("blank();\nreturn","\nreturn");r("if(picked>=0)paint(picked,1);","");r(",picked=-1;",";");r("const kinds=['product','brand','world','story'];","")
 # the question sits above, on the right. the note about no. 25 sits below
-a=js.index("+(m?note(mid(8)-fw*.44");b=js.index("\n",a);js=js[:a]+"+note(mid(8)-fw*(m?.4:.36),y0+T/2+(m?12:16),'we never found no. 25',blue,-3,x0+S-st*.12)"+js[b:]
+a=js.index("+(m?note(mid(8)-fw*.44");b=js.index("\n",a);js=js[:a]+"+(ls?'':note(mid(8)-fw*(m?.4:.36),y0+T/2+(m?12:16),'we never found no. 25',blue,-3,x0+S-st*.12))"+js[b:]
 # the page behind the film is beige, so its holes are too
 js=js.replace('<path d="${h}" fill="#fff"/>','<path d="${h}" fill="#f1e9e1"/>').replace('ry="${ry}" fill="#fff"','ry="${ry}" fill="#f1e9e1"').replace('stroke="#c9c9ce"','stroke="#c4bab0"')
 # the label on the can asks the visitor something, and the roll pulls out slowly the first time
@@ -69,9 +69,26 @@ html=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Vivek Singh</title>
+<title>Vivek Singh | Brand, game and product designer</title>
 <meta name="claude:search" content="Vivek Singh's full design portfolio site, a working prototype. It opens on a pencil-drawn film roll that unrolls as you scroll and ends on an empty frame 25. Each of the 22 projects has its own page, led by large pictures of the work: AI products, brands, board and card games, books, posters and research. Includes a work list, an about page and a say hello page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vivek Singh is a designer from Lucknow who turns fuzzy ideas into brands, games and products. Winner of DNA Paris 2024. Open for freelance, worldwide.">
+<link rel="canonical" href="https://makewithvivek.com/">
+<meta name="theme-color" content="#f1e9e1">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="meta/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="meta/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vivek Singh">
+<meta property="og:url" content="https://makewithvivek.com/">
+<meta property="og:title" content="Vivek Singh | Brand, game and product designer">
+<meta property="og:description" content="I turn fuzzy ideas into brands, games and products. Open for freelance, worldwide.">
+<meta property="og:image" content="https://makewithvivek.com/meta/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A strip of film with four projects by Vivek Singh, and a note that says got an idea?">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&family=DM+Mono&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
 {css}</style>

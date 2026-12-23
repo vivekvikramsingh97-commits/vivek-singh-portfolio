@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://makewithvivek.com/sitemap.xml

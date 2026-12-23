@@ -139,10 +139,10 @@ const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>
  const first=k=>Math.max(0,PROJECTS.findIndex(x=>x.g==k)),step=()=>Math.max(300,innerHeight*.5),end=()=>(N-1)*step(),target=()=>cl(scrollY/step(),0,N-1),phone=()=>innerWidth<=760;
  const measure=()=>{const b=document.createElement('div');b.style.cssText='position:absolute;visibility:hidden;font-size:100px';b.innerHTML=PROJECTS.map(x=>`<span class="up" style="position:absolute">${x.name}</span>`).join('');document.body.append(b);W=[...b.children].map(e=>e.offsetWidth);b.remove()};
  const load=i=>qa('#st [data-src]').forEach(e=>{const k=o.it.indexOf(e.closest('.it'));if(Math.abs(k-i)<4){e.src=e.dataset.src;e.removeAttribute('data-src')}});
- function layout(){const st=$('st');if(!st)return;measure();$('reel').style.height=end()+st.offsetHeight+'px';const b=st.querySelector('.win'),m=phone(),w=b.clientWidth*(m?.88:.84);o={it:qa('.it',b),im:qa('.it .px>*',b),cp:qa('.it .cp',b),w,st};
-  o.it.forEach((e,i)=>{e.style.width=w+'px';e.querySelector('.up').style.fontSize=Math.min(m?42:cl(innerWidth*.061,40,100),(m?w-30:w*.86)/W[i]*100)+'px'});
+ function layout(){const st=$('st');if(!st)return;measure();const b=st.querySelector('.win'),m=phone(),w=m?Math.min(b.clientWidth*.76,(b.clientHeight-112)*.8,440):b.clientWidth*.84;$('reel').style.height=m?'auto':end()+st.offsetHeight+'px';o={it:qa('.it',b),im:qa('.it .px>*',b),cp:qa('.it .cp',b),w,st,b,m};b.style.paddingInline=m?(b.clientWidth-w)/2+'px':'';if(m){for(const e of[...o.it,...o.im,...o.cp]){e.style.transform='';e.hidden=false}}else b.scrollLeft=0;
+  o.it.forEach((e,i)=>{e.style.width=w+'px';e.querySelector('.up').style.fontSize=Math.min(m?42:cl(innerWidth*.061,40,100),(m?w:w*.86)/W[i]*100)+'px'});
   sd=11;qa('.ruler button').forEach(e=>e.innerHTML=`<i><svg width="1" height="22" viewBox="0 0 1 22" fill="none" stroke="currentColor" stroke-linecap="round"><path d="${line(j(1),0,j(1),22,.7)}" stroke-width="2"/></svg></i>`);draw();active(at,1)}
- const draw=()=>o.it.forEach((e,i)=>{const d=i-p,on=d>-1.02&&d<1.3;e.hidden=!on;if(on){e.style.transform=`translate3d(${d*(o.w+14)}px,0,0)`;if(!still){o.im[i].style.transform=`translate3d(${(-d*5).toFixed(2)}%,0,0) scale(1.1)`;o.cp[i].style.transform=`translate3d(${(d*46).toFixed(1)}px,0,0)`}}});
+ const draw=()=>o.m||o.it.forEach((e,i)=>{const d=i-p,on=d>-1.02&&d<1.3;e.hidden=!on;if(on){e.style.transform=`translate3d(${d*(o.w+14)}px,0,0)`;if(!still){o.im[i].style.transform=`translate3d(${(-d*5).toFixed(2)}%,0,0) scale(1.1)`;o.cp[i].style.transform=`translate3d(${(d*46).toFixed(1)}px,0,0)`}}});
  /* the note, its line, and the piece of sky that is left over for the birds */
  function extras(){if(!o||!live)return;const n=o.st.querySelector('.note'),w=o.st.querySelector('.wire'),S=o.st.getBoundingClientRect(),air=o.st.querySelector('.sky'),q=o.st.querySelector('.cats'),c={bottom:q.getBoundingClientRect().top+parseFloat(getComputedStyle(q).paddingTop)+qa('.gp>button',q).reduce((v,e)=>v+e.offsetHeight,0)+q.querySelector('.open ul>div').scrollHeight},cnt=o.st.querySelector('.cnt').getBoundingClientRect();
   if(phone())return;const r=document.createRange();r.selectNodeContents(n);const a=r.getBoundingClientRect(),b=o.st.querySelector('.win').getBoundingClientRect(),fits=c.bottom<a.top-10;
@@ -153,18 +153,21 @@ const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>
   qa('.ruler button').forEach((e,k)=>e.classList.toggle('act',k==i));o.it.forEach((e,k)=>{e.classList.toggle('act',k==i);e.tabIndex=k==i?0:-1});
   o.st.querySelector('.num').textContent=`${i+1}/${N}`;o.st.querySelector('.cue').style.opacity=i?0:1;$('now').textContent=x.name;load(i);
   o.st.querySelector('.note').classList.remove('on');o.st.querySelector('.wire').classList.remove('on');clearTimeout(nt);nt=setTimeout(extras,still?0:500)}
- function frame(t){tick=0;if(!live||!o)return;const dt=cl(t-last,0,120);last=t;const g=still?Math.round(target()):target();p=cl(p+(g-p)*(still?1:1-Math.exp(-dt/135)),0,N-1);if(Math.abs(g-p)<.0006)p=g;draw();active(Math.round(p));const k=Math.floor(p*9);if(k!=notch){if(notch!=null)snd.play('tick',.8);notch=k}if(p!=g)tick=requestAnimationFrame(frame)}
- const wake=()=>{if(live&&!tick){last=performance.now();tick=requestAnimationFrame(frame)}};
+ function frame(t){tick=0;if(!live||!o||o.m)return;const dt=cl(t-last,0,120);last=t;const g=still?Math.round(target()):target();p=cl(p+(g-p)*(still?1:1-Math.exp(-dt/135)),0,N-1);if(Math.abs(g-p)<.0006)p=g;draw();active(Math.round(p));const k=Math.floor(p*9);if(k!=notch){if(notch!=null)snd.play('tick',.8);notch=k}if(p!=g)tick=requestAnimationFrame(frame)}
+ const wake=()=>{if(live&&o&&!o.m&&!tick){last=performance.now();tick=requestAnimationFrame(frame)}};
  /* it always comes to rest on a project. past the last one, the page scrolls on to the footer */
- const settle=()=>{if(!live||!o||touch)return;if(scrollY>end()+2){rest=N-1;return}const y=scrollY/step(),d=y-rest;rest=cl(Math.abs(d)<.12?rest:d>0?Math.ceil(y-.12):Math.floor(y+.12),0,N-1);if(Math.abs(rest*step()-scrollY)>1)scrollTo(0,rest*step())};
- const seek=i=>{rest=cl(i,0,N-1);if(Math.abs(rest-p)>3)p=rest-Math.sign(rest-p)*2.4;scrollTo(0,rest*step());wake()};
+ const settle=()=>{if(!live||!o||o.m||touch)return;if(scrollY>end()+2){rest=N-1;return}const y=scrollY/step(),d=y-rest;rest=cl(Math.abs(d)<.12?rest:d>0?Math.ceil(y-.12):Math.floor(y+.12),0,N-1);if(Math.abs(rest*step()-scrollY)>1)scrollTo(0,rest*step())};
+ const slide=(i,soft)=>o.b.scrollTo({left:i*(o.w+14),behavior:soft&&!still?'smooth':'instant'});
+ const seek=i=>{rest=cl(i,0,N-1);if(o&&o.m){slide(rest,Math.abs(rest-at)<4);return}if(Math.abs(rest-p)>3)p=rest-Math.sign(rest-p)*2.4;scrollTo(0,rest*step());wake()};
  const later=()=>{clearTimeout(idle);idle=setTimeout(settle,130)};
  addEventListener('scroll',()=>{if(live){wake();later()}},{passive:true});
  let tx=0,ty=0;addEventListener('touchstart',e=>{touch=1;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
- addEventListener('touchend',e=>{touch=0;if(!live)return;const t=e.changedTouches[0],x=t.clientX-tx,y=t.clientY-ty;if(e.target.closest('.win')&&Math.abs(x)>44&&Math.abs(x)>Math.abs(y)*1.4)seek(rest+(x<0?1:-1));else later()},{passive:true});addEventListener('touchcancel',()=>{touch=0;later()},{passive:true});
+ addEventListener('touchend',e=>{touch=0;if(!live||!o||o.m)return;const t=e.changedTouches[0],x=t.clientX-tx,y=t.clientY-ty;if(e.target.closest('.win')&&Math.abs(x)>44&&Math.abs(x)>Math.abs(y)*1.4)seek(rest+(x<0?1:-1));else later()},{passive:true});addEventListener('touchcancel',()=>{touch=0;later()},{passive:true});
  addEventListener('keydown',e=>{if(!live||e.metaKey||e.ctrlKey||e.altKey||scrollY>end()+2)return;const k=e.key,b=e.target.closest?.('button,a'),d={ArrowDown:1,ArrowRight:1,PageDown:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[k]||(k==' '&&!b?(e.shiftKey?-1:1):0);
   if(k=='Home'){e.preventDefault();seek(0)}else if(d&&!(d>0&&rest==N-1&&k!='ArrowRight')){e.preventDefault();seek(rest+d)}});
- function wire(){const st=$('st'),cats=st.querySelector('.cats');st.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX)}},{passive:false});
+ function wire(){const st=$('st'),cats=st.querySelector('.cats');
+  st.querySelector('.win').addEventListener('scroll',()=>{if(!live||!o||!o.m)return;const q=o.b.scrollLeft/(o.w+14),i=cl(Math.round(q),0,N-1),k=Math.floor(q*5);if(k!=notch){if(notch!=null)snd.play('tick',.8);notch=k}if(i!=at){rest=i;active(i)}},{passive:true});
+  st.addEventListener('wheel',e=>{if(!o.m&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX)}},{passive:false});
   st.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-cat]'),c=e.target.closest('.it');
    if(b){const cat=b.dataset.cat,i=cat?first(cat):+b.dataset.go;
     if(cat&&phone()){const same=cats.classList.contains('drop')&&PROJECTS[at].g==cat;cats.classList.toggle('drop',!same);if(PROJECTS[rest].g!=cat)seek(i);return}
@@ -173,7 +176,7 @@ const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>
    if(c&&!c.classList.contains('act')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();e.stopPropagation();seek(o.it.indexOf(c))}});
   /* fetch the rest quietly, one by one, so jumps don't wait */
   if(!kept.length)(async()=>{for(const x of PROJECTS)if(!x.cover.sk){const i=new Image;kept.push(i);i.src=src(shot(x));await i.decode().catch(()=>{})}})()}
- return{first,seek,layout,wire,snap(i){if(!o)return;if(i!=null){rest=cl(i,0,N-1);scrollTo(0,rest*step())}p=target();rest=Math.round(p);draw();active(Math.round(p),1)},refit(){const k=scrollY>end()+2?-1:rest;layout();if(k>=0)this.snap(k)},on(v){live=v;if(!v){o=null;clearTimeout(nt);clearTimeout(idle)}}}})();
+ return{first,seek,layout,wire,snap(i,back){if(!o)return;if(o.m){rest=cl(i??(back?at:0),0,N-1);slide(rest);active(rest,1);return}if(i!=null){rest=cl(i,0,N-1);scrollTo(0,rest*step())}p=target();rest=Math.round(p);draw();active(Math.round(p),1)},refit(){const k=!o.m&&scrollY>end()+2?-1:rest;layout();if(k>=0)this.snap(k)},on(v){live=v;if(!v){o=null;clearTimeout(nt);clearTimeout(idle)}}}})();
 
 /* ---- about, hello ---- */
 const part=(tone,h,x,k='')=>`<section class="s ${tone} say ${k}"><div class="r"><div class="rail"><h2 class="t">${h}</h2></div><div class="c">${x}</div>${LINE}</div></section>`;
@@ -247,9 +250,9 @@ const parse=()=>location.hash.replace(/^#\/?/,'');
 function show(r,back,into){
  if(here!==null)spot[here]=scrollY;here=r;if(r=='about/hire')r=here='pricing';const[a,b]=r.split('/'),p=PROJECTS.find(x=>x.id==a),home=!p&&!['work','about','pricing','hello'].includes(a);
  $('track').hidden=!home;$('page').hidden=home;$('birds').hidden=!home;OPEN.on(home);document.body.className=home?'home':'inside';$('ask2').innerHTML=U(p?p.ask:'Got something in {mind}?');$('fh').href='#/hello'+(p?'/'+p.g:'');$('foot').hidden=home||a=='hello';paintIn(p);
- document.title=(p?p.name+' | ':a=='pricing'?'Pricing | ':a=='about'?'About | ':'')+'Vivek Singh';
+ document.title=home?'Vivek Singh | Brand, game and product designer':(p?p.name:{work:'Work',about:'About',pricing:'Pricing',hello:'Say hello'}[a])+' | Vivek Singh';
  if(!home){if(a=='hello')kind=b===undefined?null:b;$('page').innerHTML=p?project(p):a=='work'?work():a=='about'?about():a=='pricing'?pricing():hello();if(a=='hello')wireHello();reel.on(a=='work');dress();if(a=='work'){reel.layout();reel.wire()}$('page').className=(p?'themed ':'')+(back?'':into?'go enter':'go');watch()}else{$('page').innerHTML='';reel.on(false)}
- scrollTo(0,back||home?spot[r]||0:0);if(a=='work')reel.snap(!back&&b?reel.first(b):null);
+ scrollTo(0,back||home?spot[r]||0:0);if(a=='work')reel.snap(!back&&b?reel.first(b):null,back);
 }
 /* the picture you picked travels into the page it belongs to, and back again */
 let hopping=0;
@@ -297,7 +300,7 @@ show(parse());
  let holes='',hatch='',zig='';for(let k=0;k<11;k++)holes+=box(14+k*53,13,30,24,2)+box(14+k*53,363,30,24,2);
  for(let x=3;x<598;x+=6)hatch+=`M${f1(x+j(3))} ${f1(j(4))}l${f1(j(4))} ${f1(50+j(4))}M${f1(x+j(3))} ${f1(350+j(4))}l${f1(j(4))} ${f1(50+j(4))}`;
  for(let x=24,k=0;x<690;x+=8.5+R()*4,k++){const y=k%2?66+R()*12:324+R()*12,X=x-(k%2?0:92);zig+=(k?'L':'M')+f1(Math.min(576+j(6),Math.max(24+j(6),X)))+' '+f1(y)}
- L.innerHTML=`<div class="fr"><p class="no"><span>1</span><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M20 44C10 14 48 4 74 8C108 12 118 34 104 52C88 72 34 72 20 52C10 36 26 14 58 10" /></svg></p><svg class="film" viewBox="-6 -6 612 412" aria-hidden="true"><path d="M0 0H600V50H0zM0 350H600V400H0z" fill="#38383d"/><path d="${hatch}" stroke="#17171a" stroke-width="2.4" opacity=".55"/><path d="${holes}" fill="#f1e9e1"/><path class="zig" pathLength="1" d="${zig}"/><path d="${box(2,1,596,398,3)}${box(10,54,580,292,4)}${box(12,52,576,296,5)}" stroke="#1c1c20" stroke-width="2.6"/></svg><p class="say"></p></div><p class="m"><span>0%</span></p>${snd.on?'<p class="m hear"><i>'+(matchMedia('(pointer:coarse)').matches?'tap':'click')+' for sound</i><b>sound on</b></p>':''}`;
+ L.innerHTML=`<div class="lf"><p class="no"><span>1</span><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M20 44C10 14 48 4 74 8C108 12 118 34 104 52C88 72 34 72 20 52C10 36 26 14 58 10" /></svg></p><svg class="film" viewBox="-6 -6 612 412" aria-hidden="true"><path d="M0 0H600V50H0zM0 350H600V400H0z" fill="#38383d"/><path d="${hatch}" stroke="#17171a" stroke-width="2.4" opacity=".55"/><path d="${holes}" fill="#f1e9e1"/><path class="zig" pathLength="1" d="${zig}"/><path d="${box(2,1,596,398,3)}${box(10,54,580,292,4)}${box(12,52,576,296,5)}" stroke="#1c1c20" stroke-width="2.6"/></svg><p class="say"></p></div><p class="m"><span>0%</span></p>`;
  const zg=L.querySelector('.zig'),no=L.querySelector('.no span'),say=L.querySelector('.say'),pc=L.querySelector('.m span'),lines=['finding the roll','sharpening the pencils','developing the pictures','looking for no. 25'];
  document.fonts.load('40px "Reenie Beanie"').catch(()=>{}).then(()=>L.classList.add('ready'));setTimeout(()=>L.classList.add('ready'),1500);
  let got=0,p=0,line=-1,over=false;const lean=navigator.connection&&navigator.connection.saveData?16:PRE.length;
@@ -305,8 +308,8 @@ show(parse());
  const least=seen?700:3400,most=12000;
  const write=t=>{say.textContent=t;say.style.animation='none';say.offsetWidth;say.style.animation=''};
  /* one click lets the sound play, so the door waits a moment for it. scrolling, or just waiting, opens it too */
- const open=()=>{if(over)return;over=true;if(seen||!snd.on||snd.live){write('come on in');enter();return}
-  write((matchMedia('(pointer:coarse)').matches?'tap':'click')+' to come in');let gone=false;const evs=['click','keydown','wheel','touchmove'],inn=()=>{if(gone)return;gone=true;clearTimeout(wait);evs.forEach(e=>removeEventListener(e,inn));seen=1;enter()},wait=setTimeout(inn,6000);evs.forEach(e=>addEventListener(e,inn,{passive:true}))};
+ const open=()=>{if(over)return;over=true;if(!snd.on||snd.live){write('come on in');enter();return}
+  write((matchMedia('(pointer:coarse)').matches?'tap':'click')+' to come in');let gone=false;const evs=['pointerup','click','keydown','wheel'],inn=e=>{if(gone)return;gone=true;if(e&&e.type!='wheel')snd.play('shutter');clearTimeout(wait);evs.forEach(e=>removeEventListener(e,inn));seen=1;enter()},wait=setTimeout(inn,12000);evs.forEach(e=>addEventListener(e,inn,{passive:true}))};
  const enter=()=>{setTimeout(()=>{root.classList.remove('loading');under.forEach(e=>e.inert=false);OPEN.pull();L.classList.add('out');setTimeout(()=>L.remove(),700)},seen?150:650)};
  const step=()=>{const t=performance.now()-T0,want=t>most?1:Math.min(got/lean,t/least);p+=(want-p)*.16;if(want==1&&p>.985)p=1;
   zg.style.strokeDashoffset=1-p;no.textContent=1+Math.floor(p*23);pc.textContent=Math.round(p*100)+'%';
