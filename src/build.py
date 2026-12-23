@@ -78,13 +78,13 @@ html=f'''<!DOCTYPE html>
 <meta property="og:url" content="http://makewithvivek.com/">
 <meta property="og:title" content="Vivek Singh | Brand, game and product designer">
 <meta property="og:description" content="I turn fuzzy ideas into brands, games and products. Open for freelance, worldwide.">
-<meta property="og:image" content="http://makewithvivek.com/meta/card.jpg">
+<meta property="og:image" content="http://makewithvivek.com/meta/card.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A hand-drawn roll of film with two projects by Vivek Singh. I turn fuzzy ideas into brands, games and products.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://makewithvivek.com/meta/card.jpg">
+<meta name="twitter:image" content="http://makewithvivek.com/meta/card.jpg?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&family=DM+Mono&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
 {css}</style>
