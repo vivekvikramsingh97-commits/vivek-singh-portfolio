@@ -121,11 +121,12 @@ ${out}
 ${onward('#/'+q.id,`Next project, ${PROJECTS.indexOf(q)+1}/${N}`,q.name,'',still1(q),p.dark?'coal':'sand')}`}
 
 /* ---- the Work page. pictures slide sideways, the list on the left opens as you go ---- */
-const kept0=[];const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const kept0=[];/* a project is labelled a concept when its own details say so */
+const isConcept=p=>p.meta.some(([k,v])=>k=='Type'&&/concept/i.test(v));const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const work=()=>`<h1 class="sr">Things I’ve made</h1><p class="sr" id="now" aria-live="polite"></p><section id="reel" aria-label="All projects, one at a time"><div class="s sand" id="st">
  ${bar('work')}<div class="ruler" role="group" aria-label="All projects">${PROJECTS.map((p,i)=>`<button data-go="${i}" title="${p.name}" aria-label="${p.name}"${i&&PROJECTS[i-1].g!=p.g?' class="gap"':''}></button>`).join('')}<b class="kn" aria-hidden="true"></b></div>
  ${sky()}<nav class="c cats" aria-label="Kinds of work">${GROUPS.map(([k,t,,s])=>`<div class="gp" data-g="${k}"><button data-cat="${k}" aria-label="${t}"><span class="lg1">${t}</span><span class="sm1">${s}</span></button><ul><div>${PROJECTS.map((p,i)=>p.g==k?`${SUBS[p.id]?`<li class="m sub">${SUBS[p.id]}</li>`:''}<li><button data-go="${i}">${p.name}</button></li>`:'').join('')}</div></ul></div>`).join('')}</nav>
- <div class="win">${PROJECTS.map(p=>`<a class="it" href="#/${p.id}" tabindex="-1" draggable="false"><div class="px">${p.cover.sk?sketch(p.cover.sk):`<img data-src="${src(shot(p))}" alt="" decoding="async" draggable="false">`}</div><div class="cp"><span class="up">${p.name}</span><u class="m tap">Look inside</u></div></a>`).join('')}</div>
+ <div class="win">${PROJECTS.map(p=>`<a class="it" href="#/${p.id}" tabindex="-1" draggable="false"><div class="px">${p.cover.sk?sketch(p.cover.sk):`<img data-src="${src(shot(p))}" alt="" decoding="async" draggable="false">`}</div><div class="cp"><span class="up">${p.name}</span><span class="tg">${isConcept(p)?'<span class="m ck">Concept</span>':''}<u class="m tap">Look inside</u></span></div></a>`).join('')}</div>
  ${V(1)}<p class="c n note" aria-hidden="true"></p><div class="wire" aria-hidden="true"></div><p class="c m cnt"><span class="num"></span><span class="cue">Scroll</span></p></div></section>`;
 const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>[...e.querySelectorAll(s)];
  let live=false,o=null,at=0,p=0,rest=0,touch=0,tick=0,last=0,idle=0,nt=0,notch=null,W=[],K=[],held=0;const kept=[];
@@ -230,6 +231,8 @@ function foot(){
  $('up').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
  $('cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(HELLO.mail);b.textContent='Copied'}catch{getSelection().selectAllChildren($('ma'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2200)}}
 $('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close</button></div><nav aria-label="Menu">${[['','Start'],...NAV].map(([k,t])=>`<a class="T" href="#/${k}">${t}</a>`).join('')}</nav><p class="n">pick a door</p>`;
+/* ---- six projects for someone in a hurry, right under the roll ---- */
+$('picks').innerHTML=`<div class="top"><h2 class="T" id="pkh">Short on time? Start here</h2><a class="lnk" href="#/work">See all ${N} projects</a></div><ul>${PICKS.map(([id,t])=>{const p=PROJECTS.find(x=>x.id==id);return`<li><a href="#/${id}"><div class="px">${still1(p)}</div><h3 class="t">${p.name}</h3><p>${t}</p></a></li>`}).join('')}</ul>`;
 foot();$('birds').innerHTML=bird(1)+bird(2);
 
 /* over a picture you can open, two small words sit next to the pointer */
@@ -247,7 +250,7 @@ const spot={};let here=null;
 const parse=()=>location.hash.replace(/^#\/?/,'');
 function show(r,back,into){
  if(here!==null)spot[here]=scrollY;here=r;if(r=='about/hire')r=here='pricing';const[a,b]=r.split('/'),p=PROJECTS.find(x=>x.id==a),home=!p&&!['work','about','pricing','hello'].includes(a);
- $('track').hidden=!home;$('page').hidden=home;$('birds').hidden=!home;OPEN.on(home);document.body.className=home?'home':'inside';$('ask2').innerHTML=U(p?p.ask:'Got something in {mind}?');$('fh').href='#/hello'+(p?'/'+p.g:'');$('foot').hidden=home||a=='hello';paintIn(p);
+ $('track').hidden=$('picks').hidden=!home;$('page').hidden=home;$('birds').hidden=!home;OPEN.on(home);document.body.className=home?'home':'inside';$('ask2').innerHTML=U(p?p.ask:'Got something in {mind}?');$('fh').href='#/hello'+(p?'/'+p.g:'');$('foot').hidden=a=='hello';paintIn(p);
  document.title=home?'Vivek Singh | Brand, game and product designer':(p?p.name:{work:'Work',about:'About',pricing:'Pricing',hello:'Say hello'}[a])+' | Vivek Singh';
  if(!home){if(a=='hello')kind=b===undefined?null:b;$('page').innerHTML=p?project(p):a=='work'?work():a=='about'?about():a=='pricing'?pricing():hello();if(a=='hello')wireHello();reel.on(a=='work');dress();if(a=='work'){reel.layout();reel.wire()}$('page').className=(p?'themed ':'')+(back?'':into?'go enter':'go');watch()}else{$('page').innerHTML='';reel.on(false)}
  scrollTo(0,back||home?spot[r]||0:0);if(a=='work')reel.snap(!back&&b?reel.first(b):null,back);
@@ -292,7 +295,7 @@ addEventListener('resize',()=>{if(innerWidth!=lw&&here&&!$('page').hidden){dress
 document.fonts.ready.then(()=>{if(!$('page').hidden){dress();if(here.startsWith('work')){reel.refit()}}});
 show(parse());
 /* ---- before anything: every picture is fetched while a pencil shades in one frame ---- */
-(()=>{const L=$('load'),root=document.documentElement,under=['track','page','foot'].map($),T0=performance.now();let seen=0;try{seen=sessionStorage.seen;sessionStorage.seen=1}catch{}
+(()=>{const L=$('load'),root=document.documentElement,under=['track','picks','page','foot'].map($),T0=performance.now();let seen=0;try{seen=sessionStorage.seen;sessionStorage.seen=1}catch{}
  root.classList.add('loading');under.forEach(e=>e.inert=true);sd=11;
  const box=(x,y,w,h,v)=>`M${f1(x+j(v))} ${f1(y+j(v))}L${f1(x+w+j(v))} ${f1(y+j(v))}L${f1(x+w+j(v))} ${f1(y+h+j(v))}L${f1(x+j(v))} ${f1(y+h+j(v))}z`;
  let holes='',hatch='',zig='';for(let k=0;k<11;k++)holes+=box(14+k*53,13,30,24,2)+box(14+k*53,363,30,24,2);
@@ -301,14 +304,16 @@ show(parse());
  L.innerHTML=`<div class="lf"><p class="no"><span>1</span><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M20 44C10 14 48 4 74 8C108 12 118 34 104 52C88 72 34 72 20 52C10 36 26 14 58 10" /></svg></p><svg class="film" viewBox="-6 -6 612 412" aria-hidden="true"><path d="M0 0H600V50H0zM0 350H600V400H0z" fill="#38383d"/><path d="${hatch}" stroke="#17171a" stroke-width="2.4" opacity=".55"/><path d="${holes}" fill="#f1e9e1"/><path class="zig" pathLength="1" d="${zig}"/><path d="${box(2,1,596,398,3)}${box(10,54,580,292,4)}${box(12,52,576,296,5)}" stroke="#1c1c20" stroke-width="2.6"/></svg><p class="say"></p></div><p class="m"><span>0%</span></p>`;
  const zg=L.querySelector('.zig'),no=L.querySelector('.no span'),say=L.querySelector('.say'),pc=L.querySelector('.m span'),lines=['finding the roll','sharpening the pencils','developing the pictures','looking for no. 25'];
  document.fonts.load('40px "Reenie Beanie"').catch(()=>{}).then(()=>L.classList.add('ready'));setTimeout(()=>L.classList.add('ready'),1500);
- let got=0,p=0,line=-1,over=false;const lean=navigator.connection&&navigator.connection.saveData?16:PRE.length;
- PRE.slice(0,lean).forEach(u=>{const i=new Image;i.onload=i.onerror=()=>got++;i.src=u;kept0.push(i)});
- const least=seen?700:3400,most=12000;
+ let got=0,p=0,line=-1,over=false;/* only the roll's own pictures hold the door. the rest arrive quietly afterwards, three at a time */
+ const now=PRE.filter(u=>!u.startsWith('img/')),lean=now.length,rest=PRE.filter(u=>u.startsWith('img/'));
+ now.forEach(u=>{const i=new Image;i.onload=i.onerror=()=>got++;i.src=u;kept0.push(i)});
+ const quiet=()=>{const u=rest.shift();if(!u)return;const i=new Image;i.onload=i.onerror=quiet;i.src=u;kept0.push(i)},later=()=>{if(!(navigator.connection&&navigator.connection.saveData))for(let k=0;k<3;k++)quiet()};
+ const least=seen?500:1800,most=12000;
  const write=t=>{say.textContent=t;say.style.animation='none';say.offsetWidth;say.style.animation=''};
  /* one click lets the sound play, so the door waits a moment for it. scrolling, or just waiting, opens it too */
  const open=()=>{if(over)return;over=true;if(!snd.on||snd.live){write('come on in');enter();return}
-  write((matchMedia('(pointer:coarse)').matches?'tap':'click')+' to come in');let gone=false;const evs=['pointerup','click','keydown','wheel'],inn=e=>{if(gone)return;gone=true;if(e&&e.type!='wheel')snd.play('shutter');clearTimeout(wait);evs.forEach(e=>removeEventListener(e,inn));seen=1;enter()},wait=setTimeout(inn,12000);evs.forEach(e=>addEventListener(e,inn,{passive:true}))};
- const enter=()=>{setTimeout(()=>{root.classList.remove('loading');under.forEach(e=>e.inert=false);OPEN.pull();L.classList.add('out');setTimeout(()=>L.remove(),700)},seen?150:650)};
+  write((matchMedia('(pointer:coarse)').matches?'tap':'click')+' to come in');let gone=false;const evs=['pointerup','click','keydown','wheel'],inn=e=>{if(gone)return;gone=true;if(e&&e.type!='wheel')snd.play('shutter');clearTimeout(wait);evs.forEach(e=>removeEventListener(e,inn));seen=1;enter()},wait=setTimeout(inn,5000);evs.forEach(e=>addEventListener(e,inn,{passive:true}))};
+ const enter=()=>{later();setTimeout(()=>{root.classList.remove('loading');under.forEach(e=>e.inert=false);OPEN.pull();L.classList.add('out');setTimeout(()=>L.remove(),700)},seen?150:650)};
  const step=()=>{const t=performance.now()-T0,want=t>most?1:Math.min(got/lean,t/least);p+=(want-p)*.16;if(want==1&&p>.985)p=1;
   zg.style.strokeDashoffset=1-p;no.textContent=1+Math.floor(p*23);pc.textContent=Math.round(p*100)+'%';
   const l=Math.min(3,Math.floor(p*4.7));if(l!=line&&p<1){line=l;say.textContent=lines[l];say.style.animation='none';say.offsetWidth;say.style.animation=''}
