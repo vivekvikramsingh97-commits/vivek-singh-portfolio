@@ -4,10 +4,14 @@
    T(heading, text), TW(two pictures), NUM(numbers), K(pencil sketch, for private work). */
 const F=(n,alt,notes=[],o={})=>({k:'f',n,alt,notes,...o}),K=(n,alt,notes=[],o={})=>({k:'f',sk:n,alt,notes,...o}),T=(h,p)=>({k:'t',h,p}),TW=(...l)=>({k:'w',l}),NUM=(...l)=>({k:'n',l}),Q=(q,by)=>({k:'q',q,by});
 
+/* the four kinds of work: key, full name, what it covers, and a short name for phones */
 const GROUPS=[
- ['brand','Brands','Names, marks and what they’re printed on.'],
- ['story','Stories','Books, posters and research.'],
- ['product','UX','Apps, dashboards and AI tools.']];
+ ['game','Game Design','Board and card games.','Games'],
+ ['brand','Brand Identity','Names, marks and what they’re printed on.','Brand'],
+ ['product','Product Design','AI tools, apps and platforms.','Product'],
+ ['story','Editorial Design','Books, reports, posters and research.','Editorial']];
+/* small headings inside a long list: the project each one starts at */
+const SUBS={zbrain:'AI',squirrel:'Apps and platforms'};
 /* the handwritten line you see when a frame gets bigger on the Work page */
 const TIPS={zbrain:'it has an off switch',xplr:'less guessing, more building',squirrel:'very good with money, this one','remindful':'one tap, then back to your tea','ce-agent':'private, so I drew it','mdm-copilot':'this one’s in pencil too',crestos:'nothing goes live without you','advanced-hunting':'yes, there’s a tiny knight',cipherstar:'read that link twice','watchtower-onboarding':'three small steps',loom:'be nice to the robots',chaperone:'for people who prefer paper',pepsi:'please do not shake',deerupt:'mind the grid',clubhouse:'hello? can you hear me?',spectrum:'look at the U',uvvis:'count them, if you like',ranbhoomi:'pick a side',apocalyptica:'one of them is lying',vidhi:'law, but you can read it','pop-the-bubble':'you know this song',aciar:'best seen after lunch','subtleties-of-crime':'ten weeks of listening'};
 
@@ -249,7 +253,7 @@ const PROJECTS=[
  ask:'Have an idea that could go far?'},
 
 /* ---------------- worlds ---------------- */
-{id:'ranbhoomi',g:'brand',name:'Ranbhoomi',line:'The Mahabharata, on a table',ac:'#c9421f',cover:['img_26-277'],
+{id:'ranbhoomi',g:'game',name:'Ranbhoomi',line:'The Mahabharata, on a table',ac:'#c9421f',cover:['img_26-277'],
  h:'The Mahabharata, on a {table.}',
  lede:'Ranbhoomi Kurukshetra is a strategy board game that replays an epic war. You take a side and roll. Land well and you charge ahead. Land badly and you fall back, lose a turn, or lose the war.',
  meta:[['Role','Art director, brand identity'],['Client','Sutradhar'],['Team','Akash Rajan, Rushank Ballal'],['Award','DNA Paris 2024'],['Year','2024']],
@@ -266,7 +270,7 @@ const PROJECTS=[
  NUM(['Winner','DNA Paris Design Awards 2024'],['4','stores selling it, in India and Mexico'])],
  ask:'Have a world that wants to be played?'},
 
-{id:'apocalyptica',g:'brand',dark:1,name:'Apocalyptica',line:'A card game where friends lie',ac:'#ff6a80',cover:['x_ap_flatlay'],
+{id:'apocalyptica',g:'game',dark:1,name:'Apocalyptica',line:'A card game where friends lie',ac:'#ff6a80',cover:['x_ap_flatlay'],
  h:'Trust {nobody}',
  lede:'Heaven has fallen, and someone at this table is helping. A social deduction game for twelve, where friends lie to each other’s faces and one player is God.',
  meta:[['Role','Game design, illustration'],['Players','12'],['Type','Social deduction card game']],
@@ -355,7 +359,7 @@ const PRICE={h:'Every project gets its own {price}',lede:'I take on whole projec
  know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Staying on','I can also join your team by the month while the product grows.'],['Where I am','Lucknow, on India time. It overlaps with mornings in Europe.'],['Got a budget?','Share the number early, and we’ll shape the scope around it.']]};
 const PRAISE=[['Ranbhoomi Kurukshetra Board game is the easiest way to introduce Mahabharata to kids.','Renu Bisht, verified Amazon buyer']];
 const HELLO={h:'Say {hello}',lede:'A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',behance:'https://www.behance.net/vivekvikramsingh',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
- kinds:[['A brand','brand'],['A game','game'],['A story','story'],['A product','product'],['Not sure yet','']]};
+ kinds:[['A brand','brand'],['A game','game'],['A book or report','story'],['A product','product'],['Not sure yet','']]};
 /* the short version at the top of every UX case study: the problem, what I did, how it turned out */
 const BRIEF={
 zbrain:['Companies wanted AI agents to do real work, but couldn’t see what they were doing, or stop them.','Led the design through three generations, from one agent to whole teams building together.','17 public releases. One logistics client built 6 apps on it.'],
@@ -371,5 +375,5 @@ cipherstar:['Fake emails look real, and people miss the warnings they already ge
 loom:['Everyone writes AI prompts. Few people know what makes a good one.','Designed a score that explains itself, with better versions to learn from.','A concept with two ways in: a quiet page, and a panel beside your chat.'],
 chaperone:['Clinic front desks juggle calls, WhatsApp, email and paper, all at once.','Put conversations, bookings and payments into one simple inbox.','A mobile concept, designed around the person least at ease with a phone.']};
 /* the order everything appears in, on the reel, in the list and under "Next" */
-const ORDER='ranbhoomi uvvis spectrum deerupt pepsi apocalyptica pop-the-bubble vidhi aciar subtleties-of-crime squirrel zbrain remindful xplr crestos loom cipherstar watchtower-onboarding advanced-hunting chaperone ce-agent mdm-copilot'.split(' ');
+const ORDER='ranbhoomi apocalyptica uvvis spectrum deerupt pepsi zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting pop-the-bubble vidhi aciar subtleties-of-crime'.split(' ');
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));

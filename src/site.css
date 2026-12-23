@@ -58,7 +58,7 @@ cite.first{margin:0;line-height:.95}.hey p{text-wrap:balance}.hey:not(.on){point
 @media(min-width:1000px){#offer{transform:translateY(-50%)}}@media(max-width:999px){#offer .ln{display:none}}
 @media(max-width:699px){#ask h2{margin-bottom:10px}#ask .row{gap:6px}#ask .row :is(button,a){min-height:44px;padding:0 15px}#offer .row :is(button,a){padding:0 16px}#offer .row{margin-top:12px}}
 @media(max-width:699px) and (max-height:745px){#ask h2{font-size:22px;margin-bottom:6px}#ask .row :is(button,a){min-height:36px}#offer>p:first-child{font-size:17px}}
-#guide{position:fixed;inset:0;z-index:40;cursor:pointer;touch-action:none;--hot:#2447d8;color:#2447d8;transition:opacity .45s}#guide:is(.brand,.story){--hot:#c63f12;color:#c63f12}#guide.out{opacity:0;pointer-events:none}
+#guide{position:fixed;inset:0;z-index:40;cursor:pointer;touch-action:none;--hot:#2447d8;color:#2447d8;transition:opacity .45s}#guide:is(.brand,.story,.game){--hot:#c63f12;color:#c63f12}#guide.out{opacity:0;pointer-events:none}
 .wash{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--paper);stroke-linejoin:round;stroke-linecap:round}.wash .lead{stroke:#1d1a15;opacity:.28}
 #guide::before{z-index:0;content:"";position:absolute;inset:0;background:var(--paper)}.way{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}.way .big{font:400 clamp(56px,9vw,150px)/.8 "Reenie Beanie",cursive;rotate:-3deg;text-wrap:balance;padding:.15em .1em}.way .arr{width:clamp(170px,20vw,330px);margin-top:clamp(18px,2.4vw,40px)}.way .m{color:#1d1a15;margin-top:clamp(24px,2.8vw,46px)}
 @media(prefers-reduced-motion:no-preference){#guide::before{animation:late .3s .62s both}.wash path{stroke-dasharray:1 1.1;animation:pull .85s cubic-bezier(.45,.1,.5,1) both}.wash .lead{animation:pull .85s cubic-bezier(.45,.1,.5,1) both,gone .35s .7s forwards}.way .big{animation:wipe .75s .75s linear both}.way .arr path{stroke-dasharray:1 1.1;animation:pull .55s 1.25s ease-out both}.way .arr path+path{animation:pull .2s 1.75s ease-out both}.way .m{animation:soft .4s 1.5s both}}
@@ -316,3 +316,10 @@ h1 cite{font-size:clamp(22px,1.9vw,36px)!important}
 @media(max-width:760px) and (max-height:479px) and (orientation:landscape){
  #st{min-height:0;grid-template-rows:46px 38px minmax(0,1fr) 44px}.bar.g,.inside .bar.g{height:46px}.it .px{aspect-ratio:3/2}.cp{margin-top:5px;gap:2px;align-items:center}.cp .up{font-size:20px!important;line-height:24px}.ruler{height:38px}.cnt{padding-top:10px}.cp u{font-size:11px}.hey{font-size:14px}
 }
+/* four kinds of work: full names at the side, short ones across a phone */
+.sm1{display:none}.cats{font-size:clamp(19px,2.2vw,38px)}.cats>div>button{white-space:nowrap;text-align:left}.cats .sub{font-size:11px;opacity:.6;padding:12px 0 3px}.cats .sub:first-child{padding-top:9px}
+@media(max-width:760px){.lg1{display:none}.sm1{display:inline}.cats{font-size:min(4.4vw,19px);padding-right:calc(var(--in) + 13px)}.cats .sub{font-size:12px;padding:18px 0 4px}}
+@media(min-width:761px) and (max-width:999px){.cats{font-size:clamp(17px,2.15vw,21px)}}
+@media(min-width:761px) and (max-width:999px) and (max-height:479px) and (orientation:landscape){.cats{align-self:stretch;grid-row:2/4;overflow-y:auto;scrollbar-width:none;padding-bottom:12px}}
+@media(min-width:1000px) and (max-height:700px){.cats{font-size:clamp(19px,1.95vw,27px);line-height:1.08}.cats li button{padding:1px 0;font-size:14px}.cats .sub{padding:7px 0 1px}.cats li:last-child{padding-bottom:7px}}
+@media(min-width:761px) and (max-height:590px){.cnt{display:none}.cats{align-self:stretch;grid-row:2/4;overflow-y:auto;scrollbar-width:none;padding-bottom:12px}}
