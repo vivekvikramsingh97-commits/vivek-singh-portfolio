@@ -45,7 +45,7 @@ r("addEventListener('resize',size);blank();size();requestAnimationFrame(tick);",
 r("const $=i=>document.getElementById(i),{sin","const {sin");r("let sd=7,","let live=false;const kinds=['product','brand','world','story'];let sd=7,")
 r("$('ask').inert=!done;","$('ask').inert=!done;$('offer').classList.toggle('on',done);$('offer').inert=!done;")
 a=js.index("const arts=[");b=js.index("\n];",a)+3;js=js[:a]+js[b:]
-a=js.index("function paint(");b=js.index("const slide=",a);js=js[:a]+'''$('row').innerHTML=['A product','A brand','A game','A book','Not sure yet'].map(n=>`<button>${n}</button>`).join('');[...$('row').children].forEach((b,i)=>b.onclick=()=>guide(['product','brand','game','story',''][i]));
+a=js.index("function paint(");b=js.index("const slide=",a);js=js[:a]+'''$('row').innerHTML=['A brand','A book','A game','A product','Not sure yet'].map(n=>`<button>${n}</button>`).join('');[...$('row').children].forEach((b,i)=>b.onclick=()=>guide(['brand','story','game','product',''][i]));
 '''+js[b:]
 r("blank();\nreturn","\nreturn");r("if(picked>=0)paint(picked,1);","");r(",picked=-1;",";");r("const kinds=['product','brand','world','story'];","")
 # the question sits above, on the right. the note about no. 25 sits below

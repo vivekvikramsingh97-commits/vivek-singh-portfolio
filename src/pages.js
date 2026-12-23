@@ -71,33 +71,26 @@ const N=PROJECTS.length,SHOT={deerupt:'x_de_billboard.jpg'},shot=p=>SHOT[p.id]||
 const W=h=>h.split(' ').map((t,i)=>`<span class="w" style="--i:${i}"><span>${U(t)}</span></span>`).join(' ');
 const group=k=>GROUPS.find(g=>g[0]==k);
 
-/* ---- the mixed grid. each chapter picks a layout from the pictures it has, and never the same one twice in a row ---- */
+/* ---- the gallery: pictures only, edge to edge. each project has its own rows. pictures in a row share one height,
+   and a list inside a row is a pair stacked on top of each other. a picture missing from the rows goes at the end, full width ---- */
+const ROWS={
+ uvvis:[['x_uv_cards'],['x_uv_dots-blue',['x_uv_badge','x_uv_letterhead']]],
+ spectrum:[['x_sp_signage'],['x_sp_stationery',['x_sp_logo','x_sp_product']],['x_sp_campaign'],['x_sp_brochure']],
+ deerupt:[['x_de_poster'],[['x_de_logotype','x_de_totes'],'x_de_social'],['de-tee.jpg']],
+ pepsi:[['x_pp_can-hand'],['pp-pop.jpg','pp-street.jpg'],['x_pp_compare'],['x_pp_billboard',['x_pp_shelter','x_pp_hoodie']]],
+ 'pop-the-bubble':[['x_pb_spread-data','x_pb_spread-hex'],['x_pb_caps'],['x_pb_stage1','x_pb_stage3']],
+ vidhi:[['x_vd_chapter'],[['x_vd_spread-2','x_vd_spread-3'],'x_vd_spread-1'],['x_vd_covers-spread']],
+ aciar:[['x_ac_kiosk'],['x_ac_poster1','x_ac_poster3'],['x_ac_process']],
+ 'subtleties-of-crime':[['img_27-466','img_27-474']],
+ ranbhoomi:[['x_rb_board-top',['x_rb_divyastra','x_rb_board-stand']],['x_rb_card-close'],['x_rb_cards-green','x_rb_box-open']],
+ apocalyptica:[['x_ap_players'],['x_ap_box','img_27-107']]};
 const ratio=x=>{if(x.sk)return 1.72;const[w,h]=DIM[x.n],c=x.c||[0,0,1,1];return w*(c[2]-c[0])/(h*(c[3]-c[1]))};
-const MX=(cells,at)=>`<div class="mx">${cells}${at?`<i class="v" style="left:${at/12*100}%"></i>`:''}</div>`;
-const cell=(from,to,cls,x)=>`<div class="${cls}" style="grid-column:${from}/${to+1}">${x}</div>`;
-const pic=(x,from,to,own=1)=>cell(from,to,'pc'+(own?' own':''),art(x,{pin:1})+list(x));
-const nt=(x,from,to)=>cell(from,to,'nt',list(x));
-const words=(x,from,to,note)=>cell(from,to,'tx',`<div><h2 class="t">${x.h}</h2>${x.p?`<p>${x.p}</p>`:''}</div>${note&&note.notes.length?`<div class="nt">${list(note)}</div>`:''}`);
-const across=x=>`<div class="r ax"><div class="rail"><h2 class="t">${x.h}</h2></div>${x.p?`<p class="c">${x.p}</p>`:''}</div>`;
-function pair(x,m){
- const a=x.l.map(y=>DIM[y[0]][0]/DIM[y[0]][1]),mean=(a[0]+a[1])/2,even=mean>2.4||mean<1.2,w=even?[6,6]:m.flip++%2?[5,7]:[7,5];
- return MX(x.l.map((y,i)=>cell(i?w[0]+1:1,i?12:w[0],'pc',`<figure>${art({n:y[0],alt:y[1]},{ar:(even?mean:w[i]==5?1.48:2.11).toFixed(3)})}${y[2]?`<figcaption class="n">${y[2]}</figcaption>`:''}</figure>`)).join(''))}
-/* pictures lead. the big ones run edge to edge, unless the file is too small to stay sharp */
-const wide=y=>!y.sk&&ratio(y)>=1.5&&DIM[y.n][0]*(y.c?y.c[2]-y.c[0]:1)>=1350;
-const full=(y,own=1)=>`<div class="full">${MX(pic(y,1,12,own))}</div>`;
-/* a picture takes eight columns and its words the other four, swapping sides each time */
-const side=(x,y,m)=>{const L=m.last!='L';m.last=L?'L':'R';return L?MX(pic(y,1,8,0)+words(x,9,12,y)):MX(words(x,1,4,y)+pic(y,5,12,0))};
-const solo=(y,m)=>{if(wide(y)||ratio(y)>2.6)return full(y);if(!y.notes.length)return ratio(y)>=1.3?MX(pic(y,1,12)):MX(pic(y,3,10));const L=m.last!='L';m.last=L?'L':'R';return L?MX(pic(y,1,8,0)+nt(y,9,12)):MX(nt(y,1,4)+pic(y,5,12,0))};
-const lead=(x,y,m)=>{const a=ratio(y);
- if(a>2.6||wide(y)&&m.one++%2==0)return across(x)+full(y);
- if(a<1.25)return m.flip++%2?MX(pic(y,1,7,0)+words(x,9,12,y)):MX(words(x,1,4,y)+pic(y,6,12,0));
- return side(x,y,m)};
-function chapter(x,m){
- const[a,...f]=x.l.filter(y=>y.k=='f'),tail=x.l.filter(y=>y.k=='w').map(y=>pair(y,m)).join('');
- if(!a)return across(x)+tail;
- let o=lead(x,a,m);if(f.length%2)o+=solo(f.shift(),m);
- while(f.length)o+=MX(pic(f.shift(),1,6)+pic(f.shift(),7,12));
- return o+tail}
+function gallery(p,l){
+ const by={};l.forEach(x=>by[x.n]=x);
+ const rows=(ROWS[p.id]||[]).map(r=>r.map(y=>[].concat(y).map(n=>{const x=by[n];if(!x)throw Error(p.id+': no picture '+n);delete by[n];return x})));
+ Object.values(by).forEach(x=>rows.push([[x]]));
+ const R=y=>1/y.reduce((s,x)=>s+1/ratio(x),0);
+ return`<section class="s ${p.dark?'dk':'white'} gal">${rows.map(r=>`<div class="gr${r.length>1?'':' one'}" style="--r:${r.reduce((s,y)=>s+R(y),0).toFixed(4)}">${r.map(y=>`<div class="gc${y.length>1?' st':''}" style="--w:${R(y).toFixed(4)};--s:${y.reduce((s,x)=>s+ratio(x),0).toFixed(3)}">${y.map(x=>{const c=x.c||[0,0,1,1],w=c[2]-c[0],h=c[3]-c[1],a=ratio(x).toFixed(4);return`<div class="pc" style="--a:${a};--b:${(1/ratio(x)).toFixed(4)}"><button class="cr im" data-zoom="${x.n}" aria-label="See it larger: ${esc(x.alt)}"><img src="${src(x.n)}" alt="${esc(x.alt)}" loading="lazy" decoding="async" style="width:${100/w}%;height:${100/h}%;left:${-c[0]/w*100}%;top:${-c[1]/h*100}%"></button></div>`}).join('')}</div>`).join('')}</div>`).join('')}</section>`}
 /* every ending points at what comes next */
 const ARROW='<svg class="arr" viewBox="0 0 240 62" aria-hidden="true"><path pathLength="1" d="M4 38C44 16 96 14 116 32C130 47 108 58 104 42C100 24 150 26 232 32"/><path pathLength="1" d="M206 10L235 32L209 55"/></svg>';
 const onward=(href,label,name,note,shot,tone)=>`<section class="s ${tone} nxt"><a class="r" href="${href}">${HR}<div class="rail"><p class="m">${label}</p><h2 class="T">${name}</h2>${ARROW}${note?`<p class="n">${note}</p>`:''}</div><div class="hp px">${shot}</div>${LINE}</a></section>`;
@@ -108,22 +101,22 @@ const FROM={zbrain:['hackett','The Hackett Group'],xplr:['hackett','The Hackett 
 const nums=x=>`<dl class="stats k${x.l.length}">${x.l.map(y=>`<div><dt>${y[0]}</dt><dd>${y[1]}</dd></div>`).join('')}</dl>`;
 const fig=x=>x.k=='w'?`<div class="duo">${x.l.map(y=>`<figure class="pc">${art({n:y[0],alt:y[1]})}<figcaption class="n">${y[2]}</figcaption></figure>`).join('')}</div>`:x.k=='n'?nums(x):`<div class="pc own${ratio(x)<1.25?' tall':''}">${art(x,{pin:1})}${list(x)}</div>`;
 const study=s=>{const L=[];for(const x of s)x.k=='t'?L.push({h:x.h,p:x.p,l:[]}):L.length&&L[L.length-1].l.push(x);
- return`<section class="s white cs"><div class="csg"><nav class="idx" aria-label="In this case study"><p class="m dim">In this story</p><ol>${L.map((c,i)=>`<li><button data-ch="${i}"${i?'':' aria-current="true"'}><i>${i+1}</i><span>${c.h}</span></button></li>`).join('')}</ol></nav>
- <div class="csb">${L.map((c,i)=>`<article class="cc" id="ch${i}"><header><p class="n no" aria-hidden="true">${i+1}</p><h2 class="t">${c.h}</h2><p class="bd">${c.p}</p></header>${c.l.map(fig).join('')}</article>`).join('')}</div></div></section>`};
+ /* chapters with pictures first, the ones that are only words close the page */
+ const put=(l,k)=>l.length?`<section class="s white cs ${k}">${l.map(c=>`<article class="cc"><header><h2 class="t">${c.h}</h2><p class="bd">${c.p}</p></header>${c.l.map(fig).join('')}</article>`).join('')}</section>`:'';
+ return put(L.filter(c=>c.l.length),'')+put(L.filter(c=>!c.l.length),'end')};
 /* ---- a project. words live on the left, pictures on the right, and one pencil line runs between them ---- */
 function project(p){
  const at=PROJECTS.indexOf(p),q=PROJECTS[(at+1)%N],nda=(p.note||'').includes('private'),lead=p.s[0],band='th',tone=p.dark?['dk','coal']:['white','tint'];
- const chapters=[],mix={one:0,two:0,flip:0,last:'R'};let c=null,out='',k=0;
- for(const x of p.s.slice(1)){if(x.k=='t')chapters.push(c={h:x.h,p:x.p,l:[]});else if(x.k=='f'||x.k=='w')c.l.push(x);else{chapters.push(x);c=null}}
- if(p.brief)out=study(p.s.slice(1));else for(const x of chapters){
-  if(x.k=='n')out+=`<section class="s ${band} nums"><div class="r"><div class="rail tile"><div class="fill"></div><p class="m">In numbers</p></div><div class="cols k${x.l.length}">${x.l.map(y=>`<div class="c"><b${y[0].length>6?' class="lg"':''}>${y[0]}</b><p>${y[1]}</p></div>`).join('')}</div>${LINE}</div></section>`;
-  else if(x.k=='q')out+=`<section class="s ${tone[k++%2]} say"><div class="r"><div class="rail"><p class="m">${SQ}Kind words</p></div><blockquote class="c"><p class="L">“${x.q}”</p><p class="m dim">${x.by}</p></blockquote>${LINE}</div></section>`;
-  else if(!x.l.length)out+=`<section class="s ${tone[k++%2]} say"><div class="r"><div class="rail"><h2 class="t">${x.h}</h2></div><p class="c L">${x.p}</p>${LINE}</div></section>`;
-  else out+=`<section class="s ${tone[k++%2]} ch">${chapter(x,mix)}</section>`}
+ /* pictures first, then the kind words and the numbers at the very end */
+ const rest=p.s.slice(1),flat=rest.flatMap(x=>x.k=='f'?[x]:x.k=='w'?x.l.map(y=>({n:y[0],alt:y[1]})):[]);
+ const out=p.brief?study(rest):gallery(p,flat)+rest.map(x=>
+  x.k=='n'?`<section class="s ${band} nums"><div class="r one"><div class="cols k${x.l.length}">${x.l.map(y=>`<div class="c"><b${y[0].length>6?' class="lg"':''}>${y[0]}</b><p>${y[1]}</p></div>`).join('')}</div></div></section>`:
+  x.k=='q'?`<section class="s ${tone[1]} say"><div class="r one"><blockquote class="c"><p class="L">“${x.q}”</p><p class="m dim">${x.by}</p></blockquote></div></section>`:'').join('');
+ const facts=[['Project',p.name],...p.meta],aside=(FROM[p.id]?logo(...FROM[p.id],'cl'):'')+(p.note?`<p class="${nda?'n':'m dim'} nb">${p.note}</p>`:'');
  return`<section class="s ${p.dark?'coal':'sand'} hero">${bar('',`<a href="#/work/${p.g}">${group(p.g)[1]}</a>, ${at+1}/${N}`)}<div class="r">${HR}
- <div class="rail"><p class="m nm">${SQ}${p.name}</p><h1 class="T${p.h.length>36?' lo':''}">${W(p.h)}</h1>${sky()}${list(lead)}</div><div class="hp">${art(lead,{lazy:0,pin:1})}</div>${LINE}</div>
- <dl class="r facts m">${HR}${p.meta.map(([k,v],i)=>`<div class="c${i?'':' f0'}"><dt class="dim">${k}</dt><dd>${v}</dd></div>`).join('').replace(/(<div class="c f0">.*?<\/div>)([\s\S]*)/,(_,a,b)=>a+`<div class="cols k${p.meta.length-1}">${b}</div>`)}${LINE}</dl></section>
-<section class="s ${band} say ov"><div class="r"><div class="rail"><p class="m">${SQ}Overview</p>${FROM[p.id]?logo(...FROM[p.id],'cl'):''}${p.note?`<p class="${nda?'n':'m dim'} nb">${p.note}</p>`:''}</div><div class="c"><p class="L">${p.lede}</p>${p.brief?`<dl class="brief">${['The problem','What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.brief[i]}</dd></div>`).join('')}</dl>`:''}</div>${LINE}</div></section>
+ <div class="rail"><h1 class="T${p.h.length>36?' lo':''}">${W(p.h)}</h1>${sky()}${list(lead)}</div><div class="hp">${art(lead,{lazy:0,pin:1})}</div>${LINE}</div>
+ <dl class="r facts m">${HR}${facts.map(([k,v],i)=>`<div class="c${i?'':' f0'}"><dt class="dim">${k}</dt><dd>${v}</dd></div>`).join('').replace(/(<div class="c f0">.*?<\/div>)([\s\S]*)/,(_,a,b)=>a+`<div class="cols k${facts.length-1}">${b}</div>`)}${LINE}</dl></section>
+<section class="s ${band} say ov"><div class="r${aside?'':' one'}">${aside?`<div class="rail">${aside}</div>`:''}<div class="c"><p class="L">${p.lede}</p>${p.brief?`<dl class="brief">${['The problem','What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.brief[i]}</dd></div>`).join('')}</dl>`:''}</div>${aside?LINE:''}</div></section>
 ${out}
 ${onward('#/'+q.id,`Next project, ${PROJECTS.indexOf(q)+1}/${N}`,q.name,'',still1(q),p.dark?'coal':'sand')}`}
 
@@ -192,22 +185,22 @@ const list3=l=>`<div class="its k${l.length>3?2:3}">${l.map(([t,d])=>`<div><h3 c
 const stamp=([c,at_,d,id,ink,ac],i)=>{const T=id?'a':'div';return`<li><${T} class="stamp" ${id?`href="#/${id}"`:''} style="--ik:${ink};--ac:${ac};--rt:${[-2.2,1.4,-1,2,-1.6][i%5]}deg">${STAMPS(c,at_,i)}<span class="n">${d}</span></${T}></li>`};
 const wall=()=>`<ul class="wall">${CLIENTS.map(([f,n,id,z])=>`<li>${id?`<a href="#/${id}" style="--z:${z}">`:`<span style="--z:${z}">`}${logo(f,n)}${id?'</a>':'</span>'}</li>`).join('')}<li class="you"><a href="#/hello"><span class="n">this one’s empty on purpose</span><span class="m">Yours?</span></a></li></ul>`;
 const about=()=>{const A=ABOUT,O=A.off;
- return`<section class="s sand ab hero">${bar('about')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}About</p><h1 class="T">${W(A.h)}</h1>${sky()}<p class="n">${A.note}</p></div><div class="a2"><div class="c"><p class="L">${A.lede}</p><p class="bio">${A.bio}</p></div><div class="hp"><img src="img/about-tea.webp" alt="Vivek seen from behind, walking into misty tea gardens"></div></div>${LINE}</div></section>
+ return`<section class="s sand ab hero">${bar('about')}<div class="r">${HR}<div class="rail"><h1 class="T">${W(A.h)}</h1>${sky()}<p class="n">${A.note}</p></div><div class="a2"><div class="c"><p class="L">${A.lede}</p><p class="bio">${A.bio}</p></div><div class="hp"><img src="img/about-tea.webp" alt="Vivek seen from behind, walking into misty tea gardens"></div></div>${LINE}</div></section>
 ${part('white','Where I’ve worked',`<ul class="jobs">${A.jobs.map(([y,w,r])=>`<li><span class="m dim">${y}</span><b class="h3">${w}</b><span>${r}</span></li>`).join('')}</ul>`)}
 <section class="s sand say pad"><div class="top"><h2 class="t">Good company</h2><p>People and places I’ve designed for.</p></div>${wall()}</section>
 <section class="s white say pad"><div class="top"><h2 class="t">Stamps so far</h2><p>Five countries, one desk in Lucknow.</p></div><ul class="stamps">${PLACES.map(stamp).join('')}</ul></section>
 <section class="s sand say pad"><div class="top"><h2 class="t">${O[0]}</h2><p>${O[1]}</p></div><ul class="snaps">${O[2].map(([f,alt,t])=>`<li><img src="img/about-${f}.webp" alt="${alt}" loading="lazy" decoding="async"><p class="n">${t}</p></li>`).join('')}</ul></section>
 ${onward('#/work','Next','See the work','',still1(PROJECTS[0]),'white')}`};
 const pricing=()=>{const P=PRICE;
- return`<section class="s sand pr hero">${bar('pricing')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}Pricing</p><h1 class="T">${W(P.h)}</h1></div><div class="c"><p class="L">${P.lede}</p><a class="btn" href="#/hello">Ask for a price</a></div>${LINE}</div></section>
+ return`<section class="s sand pr hero">${bar('pricing')}<div class="r">${HR}<div class="rail"><h1 class="T">${W(P.h)}</h1></div><div class="c"><p class="L">${P.lede}</p><a class="btn" href="#/hello">Ask for a price</a></div>${LINE}</div></section>
 <section class="s white say pad"><div class="top"><h2 class="t">What a project can hold</h2></div><ul class="scopes">${P.scopes.map(c=>{const p=PROJECTS.find(x=>x.id==c.like);return`<li><a href="#/${p?p.id:'hello'}"><div class="st"><h3 class="T">${c.t}</h3><p>${c.d}</p></div><ul class="in">${c.has.map(t=>`<li>${t}</li>`).join('')}</ul><div class="sh">${p?`<div class="px">${still1(p)}</div><span class="m lnk">See ${p.name}</span>`:`<div class="px mt"><div class="fr" aria-hidden="true"></div><span class="n">yours goes here</span></div><span class="m lnk">Tell me about it</span>`}</div></a></li>`}).join('')}</ul></section>
 ${part('sand','How we get to a price',list3(P.steps))}
 ${part('white','What moves the price',list3(P.moves))}
 ${part('sand','Good to know',list3(P.know))}
 <section class="s white say pad"><div class="top"><h2 class="t">You’d be in good company</h2></div>${wall()}</section>
-${PRAISE.map(([q,by])=>`<section class="s sand say"><div class="r"><div class="rail"><p class="m">${SQ}Kind words</p></div><blockquote class="c"><p class="L">“${q}”</p><p class="m dim">${by}</p></blockquote>${LINE}</div></section>`).join('')}`};
+${PRAISE.map(([q,by])=>`<section class="s sand say"><div class="r one"><blockquote class="c"><p class="L">“${q}”</p><p class="m dim">${by}</p></blockquote></div></section>`).join('')}`};
 let kind='';
-const hello=()=>`<section class="s sand he hero">${bar('hello')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}Write to me</p><h1 class="T">${W(HELLO.h)}</h1>${sky()}<div class="alt"><p class="n">or skip the form</p><p><a class="lnk" href="mailto:${HELLO.mail}" target="_blank" rel="noopener">${HELLO.mail}</a></p><p><a class="lnk" href="${HELLO.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p><p><a class="lnk" href="${HELLO.behance}" target="_blank" rel="noopener">Behance</a></p></div></div>
+const hello=()=>`<section class="s sand he hero">${bar('hello')}<div class="r">${HR}<div class="rail"><h1 class="T">${W(HELLO.h)}</h1>${sky()}<div class="alt"><p class="n">or skip the form</p><p><a class="lnk" href="mailto:${HELLO.mail}" target="_blank" rel="noopener">${HELLO.mail}</a></p><p><a class="lnk" href="${HELLO.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p><p><a class="lnk" href="${HELLO.behance}" target="_blank" rel="noopener">Behance</a></p></div></div>
  <div class="c form"><p class="L">${HELLO.lede}</p><p class="m" id="kl">What is it?</p><div class="kinds" role="group" aria-labelledby="kl">${HELLO.kinds.map(([t,k])=>`<button data-kind="${t}" aria-pressed="${kind===k}">${t}</button>`).join('')}</div>
  <textarea id="msg" aria-label="Your message" placeholder="So, I have this idea…"></textarea><a class="btn" id="send" target="_blank" rel="noopener">Open it in your email</a></div>${LINE}</div></section>`;
 function wireHello(){const up=()=>{const k=document.querySelector('[data-kind][aria-pressed=true]');$('send').href=`mailto:${HELLO.mail}?subject=${encodeURIComponent('Hello, Vivek'+(k?'. '+k.dataset.kind:''))}&body=${encodeURIComponent($('msg').value)}`};
@@ -225,8 +218,7 @@ let lw=0;const dress=()=>{sd=5;ruled($('page'));lw=innerWidth};
 /* motion: things arrive once, as they come into view. a chapter's note changes with the picture in front of you */
 const come=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');come.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'});
 /* the list beside a case study follows the chapter you are reading */
-const at=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('[data-ch]').forEach(b=>'ch'+b.dataset.ch==e.target.id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}),{rootMargin:'-25% 0px -70% 0px'});
-const watch=()=>{document.querySelectorAll('#page .pc,#page .nt,#page .say,#page .nums,#page .nxt').forEach(e=>come.observe(e));document.querySelectorAll('.cc').forEach(e=>at.observe(e));
+const watch=()=>{document.querySelectorAll('#page .pc,#page .nt,#page .say,#page .nums,#page .nxt').forEach(e=>come.observe(e));
  /* fetch this page's pictures ahead of you, once the first one is in */
  const el=$('page').firstElementChild;setTimeout(()=>{if(el&&el.isConnected)$('page').querySelectorAll('img[loading]').forEach(i=>i.loading='eager')},900)};
 
@@ -294,7 +286,7 @@ history.scrollRestoration='manual';
 /* a picture that drops on a shaky connection gets two more tries */
 addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG'||(i.tries=(i.tries||0)+1)>2)return;const u=i.getAttribute('src');setTimeout(()=>{i.src=u},500*i.tries)},true);
 addEventListener('popstate',()=>{const r=parse();if(r!==here)hop(r,1,hero())});
-document.addEventListener('click',e=>{const mb=e.target.closest('[data-menu]');if(mb){$('menu').showModal();return}if(e.target.closest('#menu a,#menu .btn'))$('menu').close();const ch=e.target.closest('[data-ch]');if(ch){$('ch'+ch.dataset.ch).scrollIntoView({behavior:still?'auto':'smooth'});return}
+document.addEventListener('click',e=>{const mb=e.target.closest('[data-menu]');if(mb){$('menu').showModal();return}if(e.target.closest('#menu a,#menu .btn'))$('menu').close();
  const a=e.target.closest('a[href^="#/"]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(a.getAttribute('href').slice(2),a.querySelector('.px,i')||(a.matches('.cap')&&document.querySelector('.pic.on i')));return}
  const z=e.target.closest('[data-zoom]');if(z){const d=$('zoom');d.querySelector('img').src=src(z.dataset.zoom);d.querySelector('img').alt=z.querySelector('img').alt;d.showModal();d.scrollTo(0,0)}});
 $('zoom').onclick=()=>$('zoom').close();

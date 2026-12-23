@@ -6,10 +6,10 @@ const F=(n,alt,notes=[],o={})=>({k:'f',n,alt,notes,...o}),K=(n,alt,notes=[],o={}
 
 /* the four kinds of work: key, full name, what it covers, and a short name for phones */
 const GROUPS=[
+ ['brand','Brand Design','Names, marks and what they’re printed on.','Brand'],
+ ['story','Editorial Design','Books, reports, posters and research.','Editorial'],
  ['game','Game Design','Board and card games.','Games'],
- ['brand','Brand Identity','Names, marks and what they’re printed on.','Brand'],
- ['product','Product Design','AI tools, apps and platforms.','Product'],
- ['story','Editorial Design','Books, reports, posters and research.','Editorial']];
+ ['product','Product Design','AI tools, apps and platforms.','Product']];
 /* small headings inside a long list: the project each one starts at */
 const SUBS={zbrain:'AI',squirrel:'Apps and platforms'};
 /* the handwritten line you see when a frame gets bigger on the Work page */
@@ -359,7 +359,7 @@ const PRICE={h:'Every project gets its own {price}',lede:'I take on whole projec
  know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Staying on','I can also join your team by the month while the product grows.'],['Where I am','Lucknow, on India time. It overlaps with mornings in Europe.'],['Got a budget?','Share the number early, and we’ll shape the scope around it.']]};
 const PRAISE=[['Ranbhoomi Kurukshetra Board game is the easiest way to introduce Mahabharata to kids.','Renu Bisht, verified Amazon buyer']];
 const HELLO={h:'Say {hello}',lede:'A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',behance:'https://www.behance.net/vivekvikramsingh',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
- kinds:[['A brand','brand'],['A game','game'],['A book or report','story'],['A product','product'],['Not sure yet','']]};
+ kinds:[['A brand','brand'],['A book or report','story'],['A game','game'],['A product','product'],['Not sure yet','']]};
 /* the short version at the top of every UX case study: the problem, what I did, how it turned out */
 const BRIEF={
 zbrain:['Companies wanted AI agents to do real work, but couldn’t see what they were doing, or stop them.','Led the design through three generations, from one agent to whole teams building together.','17 public releases. One logistics client built 6 apps on it.'],
@@ -375,5 +375,5 @@ cipherstar:['Fake emails look real, and people miss the warnings they already ge
 loom:['Everyone writes AI prompts. Few people know what makes a good one.','Designed a score that explains itself, with better versions to learn from.','A concept with two ways in: a quiet page, and a panel beside your chat.'],
 chaperone:['Clinic front desks juggle calls, WhatsApp, email and paper, all at once.','Put conversations, bookings and payments into one simple inbox.','A mobile concept, designed around the person least at ease with a phone.']};
 /* the order everything appears in, on the reel, in the list and under "Next" */
-const ORDER='ranbhoomi apocalyptica uvvis spectrum deerupt pepsi zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting pop-the-bubble vidhi aciar subtleties-of-crime'.split(' ');
+const ORDER='uvvis spectrum deerupt pepsi pop-the-bubble vidhi aciar subtleties-of-crime ranbhoomi apocalyptica zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting'.split(' ');
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
