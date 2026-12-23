@@ -73,7 +73,7 @@ html=f'''<!DOCTYPE html>
 <meta name="claude:search" content="Vivek Singh's full design portfolio site, a working prototype. It opens on a pencil-drawn film roll that unrolls as you scroll and ends on an empty frame 25. Each of the 22 projects has its own page, led by large pictures of the work: AI products, brands, board and card games, books, posters and research. Includes a work list, an about page and a say hello page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Vivek Singh is a designer from Lucknow who turns fuzzy ideas into brands, games and products. Winner of DNA Paris 2024. Open for freelance, worldwide.">
-<link rel="canonical" href="https://makewithvivek.com/">
+<link rel="canonical" href="http://makewithvivek.com/">
 <meta name="theme-color" content="#f1e9e1">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="meta/icon.svg" type="image/svg+xml">
@@ -81,10 +81,10 @@ html=f'''<!DOCTYPE html>
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vivek Singh">
-<meta property="og:url" content="https://makewithvivek.com/">
+<meta property="og:url" content="http://makewithvivek.com/">
 <meta property="og:title" content="Vivek Singh | Brand, game and product designer">
 <meta property="og:description" content="I turn fuzzy ideas into brands, games and products. Open for freelance, worldwide.">
-<meta property="og:image" content="https://makewithvivek.com/meta/share.jpg">
+<meta property="og:image" content="http://makewithvivek.com/meta/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A strip of film with four projects by Vivek Singh, and a note that says got an idea?">
