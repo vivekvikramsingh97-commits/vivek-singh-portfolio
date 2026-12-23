@@ -459,8 +459,8 @@ const flat=(x,y,w,h,s)=>{let d='';for(let t=0,k=0;t<w;t+=s*(.6+R()*.8),k++)d+=(k
 
 function build(){
  sd=7;id=0;marks=[];const s=$('stage');W=s.clientWidth;H=s.clientHeight;m=W<700;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));lo=m&&H<745;hq=m?(lo?23:28):big?min(W*.033,H*.06,64):min(W*.043,40);qt=m?(lo?66:84):big?max(84,H*.115):104;const qb=qt+2.04*hq+36;
- fh=big?min((H-qb-152)/1.2/1.32,W*.25,470):min(H*(m?(lo?.235:.27):.34),W*(m?.76:.44)/1.5,400);fw=fh*1.5;T=fh*1.32;st=fw*1.055;g=fw*.055;
- A=m?9:fh*.075;wl=st*.62;y0=big?H-88-.6*T-max(0,H-152-qb-1.2*T)*.45:H*(m?.535:.56);R0=T*(m?.27:.3);
+ fh=big?min((H-qb-152)/1.2/1.32,W*.25,470):m?min(H*(lo?.235:.27),W*.76/1.5,400):max(120,min((H-qb-279)/1.584,W*.44/1.5,400));fw=fh*1.5;T=fh*1.32;st=fw*1.055;g=fw*.055;
+ A=m?9:fh*.075;wl=st*.62;y0=big?H-88-.6*T-max(0,H-152-qb-1.2*T)*.45:m?H*.535:qb+64+.6*T+max(0,H-qb-279-1.2*T)*.5;R0=T*(m?.27:.3);
  const cw=T*.36,ch=T*1.07;x0=(m?-cw*.45:pad+6)+cw;S=9*st+g;anc=.5+(st/2+g/2)/W;s0=big?anc*W-x0:(m?.36:.95)*st+R0;
  const end=x0+S,b=(T-fh)/2;let v='';
  /* the strip */

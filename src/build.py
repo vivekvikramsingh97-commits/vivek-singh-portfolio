@@ -18,8 +18,8 @@ const boxed=(w,h)=>{const s=(o,v)=>{const q=(x1,y1,x2,y2)=>`M${n1(x1+j(3))} ${n1
 # the first screen: a wide quote on top, the roll standing two thirds across, a hello beside it
 r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;m=W<700;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));lo=m&&H<745;hq=m?(lo?23:28):big?min(W*.033,H*.06,64):min(W*.043,40);qt=m?(lo?66:84):big?max(84,H*.115):104;const qb=qt+2.04*hq+36;")
 r("let W,H,fw,","let big,lo,qt,pad,hq,W,H,fw,")
-r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-qb-152)/1.2/1.32,W*.25,470):min(H*(m?(lo?.235:.27):.34),W*(m?.76:.44)/1.5,400)")
-r("y0=H*(m?.52:.585);","y0=big?H-88-.6*T-max(0,H-152-qb-1.2*T)*.45:H*(m?.535:.56);")
+r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-qb-152)/1.2/1.32,W*.25,470):m?min(H*(lo?.235:.27),W*.76/1.5,400):max(120,min((H-qb-279)/1.584,W*.44/1.5,400))")
+r("y0=H*(m?.52:.585);","y0=big?H-88-.6*T-max(0,H-152-qb-1.2*T)*.45:m?H*.535:qb+64+.6*T+max(0,H-qb-279-1.2*T)*.5;")
 r("x0=(m?-cw*.45:max(W*.032,18))+cw","x0=(m?-cw*.45:pad+6)+cw")
 r("s0=(m?.36:.95)*st+R0;\n anc=.5+(st/2+g/2)/W;","anc=.5+(st/2+g/2)/W;s0=big?anc*W-x0:(m?.36:.95)*st+R0;")
 r("const hq=m?33:min(W*.038,H*.06,50),mk=marks.length;","")
