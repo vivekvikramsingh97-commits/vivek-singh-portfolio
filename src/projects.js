@@ -344,19 +344,40 @@ const PROJECTS=[
 ];
 
 const ABOUT={h:'I like a good {puzzle}',
- lede:'I’ve designed AI tools for big companies, a money app for kids and a board game about an ancient war. I like that they have nothing in common.',
- body:[['They do, actually','I grew up in Lucknow and studied design at NID in Kurukshetra, two places full of history. Before I change something, I want to know where it came from.'],
- ['Where I’ve been','AI platforms at The Hackett Group. Copilots and agents for Microsoft. Brand and communication at QGLUE. Books and brands with Studio Bandwagon. Games, posters and tin cans in between.']],
- notes:[[.49,.36,'me, daydreaming again'],[.86,.24,'a good place to get lost']]};
-/* the "Work with me" part of About. every fact here comes from a project page. to add a client's words, add [words, name and role] to PRAISE */
-const HIRE={h:'Work with me',lede:'I help startups turn a fuzzy idea into a brand, a game or a product. I’m open for freelance, worldwide.',
- offers:[['A brand','A logo, a look, and everything they get printed on.','spectrum','Spectrum'],['A product','From a rough idea to screens your engineers can build.','squirrel','Squirrel'],['An AI tool','One that shows its work, so people can trust it.','zbrain','ZBrain'],['A game or a book','The rules or the research, the drawings and the box.','ranbhoomi','Ranbhoomi']],
+ lede:'I’ve designed AI tools for big companies, a money app for kids and a board game about an ancient war.',
+ bio:'I grew up in Lucknow and studied design at NID in Kurukshetra, two places full of history. Before I change something, I want to know where it came from.',
+ note:'me, daydreaming again',
+ off:['Off the clock','Running, old places and long stories.',[['run','Vivek smiling after a race, holding up a finisher’s medal','race day, medal earned'],['jaipur','Vivek outside the Hawa Mahal in Jaipur at night','Hawa Mahal, Jaipur'],['sea','Vivek from behind on a wet beach at sunset, shoes in hand','low tide, shoes in hand'],['anime','Vivek in an anime-inspired cowboy hat','anime, worn proudly'],['paris','Vivek at night in front of the lit-up Eiffel Tower','Paris, after dark']]],
+ jobs:[['2025 to now','The Hackett Group','Product designer, AI platforms'],['2023 to 2025','Microsoft','UX designer, on contract'],['2021 to 2023','QAI, QGLUE','Brand and communication lead'],['2016 to 2021','NID Kurukshetra','Bachelor of Design']]};
+/* logos sit in img/ as logo-name.webp, one dark shape on a clear background. [file, name, project page, size] */
+const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Group','zbrain',1.4],['squirrel','Squirrel','squirrel',.95],['sutradhar','Sutradhar','ranbhoomi',.86],['ongc','ONGC','',.62],['maharashtra-police','Maharashtra Police','',.76],['dk','DK','',.6],['fable','Fable','',.84],['hum','Hum','',.58],['nai','The Nai and Company','',.5]];
+/* countries, drawn as passport stamps. [country, what happened there, project page, ink, shape] */
+const PLACES=[['India','home','','#2447d8','round'],['United States','Microsoft and Hackett','ce-agent','#b8340c','box'],['UAE','Squirrel, Abu Dhabi','squirrel','#1f7a52','oval'],['Mexico','Ranbhoomi, on sale','ranbhoomi','#8a2f62','cut'],['France','an award in Paris','ranbhoomi','#1c1c20','round']];
+/* the Pricing page. to show an amount on a card, write it in "price", for example price:'From $800'. leave it as '' to show no amount */
+const PRICE={h:'What it {costs}',lede:'It depends on the size of the idea. Tell me what you need, and I’ll send one clear price before we start.',
+ cards:[{t:'One small thing',how:'One fixed price',price:'',d:'A logo, a poster, a landing page or a few screens.',like:['clubhouse','Speak Volumes!']},
+  {t:'A whole project',how:'Fixed price, in stages',price:'',d:'A brand, a product or a game, from first idea to handover.',like:['remindful','Remindful']},
+  {t:'A longer run',how:'A monthly rate',price:'',d:'I work as part of your team while the product grows.',like:['zbrain','ZBrain']}],
+ moves:[['How much there is','Five screens cost less than fifty.'],['How soon','A rush means moving other work.'],['How clear it is','A fuzzy idea needs some thinking first.'],['Who’s involved','More people to agree means more rounds.']],
  steps:[['We talk','You tell me the problem. I ask a lot of questions.'],['I draw','You see rough ideas early, while they’re cheap to change.'],['We make it','The good one, finished and handed over.']],
- know:[['How long','CipherStar took a month. MDM Copilot took two.'],['What size','One small thing, or a longer run together.'],['Where','Lucknow, on India time. It overlaps with mornings in Europe.'],['Budget','If you have a number, share it. I’ll tell you what fits.']]};
-const PROOF=[['Winner','DNA Paris Design Awards 2024','ranbhoomi','Ranbhoomi'],['80K+','children in 2026, by Squirrel’s count','squirrel','Squirrel'],['4','stores sell Ranbhoomi, in India and Mexico','ranbhoomi','Ranbhoomi']];
+ know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Where I am','Lucknow, on India time. It overlaps with mornings in Europe.'],['Small budget?','Share the number. I’ll tell you what fits.']]};
 const PRAISE=[['Ranbhoomi Kurukshetra Board game is the easiest way to introduce Mahabharata to kids.','Renu Bisht, verified Amazon buyer']];
 const HELLO={h:'Say {hello}',lede:'A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
  kinds:[['A brand','brand'],['A world','world'],['A story','story'],['A product','product'],['Not sure yet','']]};
+/* the short version at the top of every UX case study: the problem, what I did, how it turned out */
+const BRIEF={
+zbrain:['Companies wanted AI agents to do real work, but couldn’t see what they were doing, or stop them.','Led the design through three generations, from one agent to whole teams building together.','17 public releases. One logistics client built 6 apps on it.'],
+xplr:['It opened on a library of thousands of AI solutions, the same ones for every company.','Made it start with the client: who they are, what they use and how their work really happens.','Used by IBM Consulting, where one client process led to 18 AI use cases.'],
+squirrel:['Students could see their balance, but had no reason to come back.','Redesigned the student app around daily habits, and built the design system under it.','40 badges, 25 school jobs and a simpler version for ages 6 to 8.'],
+remindful:['Families kept calling to ask, “did you take your medicine?” It felt like being watched.','Designed the app, the brand and the launch campaign.','32 screens in light and dark, and 37 campaign pieces.'],
+'ce-agent':['Planning a big renewal meant digging through scattered files and old notes.','Designed an AI agent that drafts the plan from a chat, and never decides by itself.','The flow from chat to quote, delivered in 6 weeks.'],
+'mdm-copilot':['Sellers tracked every renewal by hand, and often found problems late.','Designed a Copilot that sorts the day and explains every alert.','Phase 1, handed over in 2 months with 7 scenarios.'],
+crestos:['Agencies look after dozens of clients, and can’t tell which one needs them first.','Designed the product, its design system, the brand and the landing page.','First sprint finished in 5 weeks. It’s still growing.'],
+'advanced-hunting':['Analysts chased dangerous emails across two tools, and kept jumping between them.','Studied how both were used, then put the best of each into one screen.','A full proposal, from research to design, in one month.'],
+cipherstar:['Fake emails look real, and people miss the warnings they already get.','Surveyed 261 people, then designed a helper that speaks up only at the risky moment.','A first version, planned around four moments.'],
+'watchtower-onboarding':['The security suite was powerful, but hard to get running.','Mapped four setup journeys and designed a guided start.','Two concepts, weighed up with the engineers.'],
+loom:['Everyone writes AI prompts. Few people know what makes a good one.','Designed a score that explains itself, with better versions to learn from.','A concept with two ways in: a quiet page, and a panel beside your chat.'],
+chaperone:['Clinic front desks juggle calls, WhatsApp, email and paper, all at once.','Put conversations, bookings and payments into one simple inbox.','A mobile concept, designed around the person least at ease with a phone.']};
 /* the order everything appears in, on the reel, in the list and under "Next" */
 const ORDER='pepsi deerupt clubhouse spectrum uvvis ranbhoomi apocalyptica pop-the-bubble vidhi aciar subtleties-of-crime squirrel zbrain remindful xplr crestos loom cipherstar watchtower-onboarding advanced-hunting chaperone ce-agent mdm-copilot'.split(' ');
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));

@@ -16,7 +16,7 @@ const ragged=(w,h,k)=>{const D=max(9,w*.042);let d='';const e=()=>R()*D*1.25-D*.
 const boxed=(w,h)=>{const s=(o,v)=>{const q=(x1,y1,x2,y2)=>`M${n1(x1+j(3))} ${n1(y1+j(3))}Q${n1((x1+x2)/2+j(5))} ${n1((y1+y2)/2+j(5))} ${n1(x2+j(3))} ${n1(y2+j(3))}`;return q(o-v,o,w-o+v*1.5,o)+q(w-o,o-v,w-o,h-o+v)+q(w-o+v,h-o,o-v*1.4,h-o)+q(o,h-o+v,o,o-v)};return`<svg viewBox="0 0 ${n1(w)} ${n1(h)}" fill="none" stroke="#fff" stroke-linecap="round" aria-hidden="true"><path d="${s(3,7)}" stroke-width="2.4"/><path d="${s(-1.5,3)}" stroke-width="1.3" opacity=".7"/></svg>`};
 '''+js[b:]
 # the first screen: a wide quote on top, the roll standing two thirds across, a hello beside it
-r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;m=W<700;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(34,max(18,W*.021));hq=m?(H<745?26:33):big?min((W-2*pad)/17.6,H*.08):min(W*.05,50);const qb=70+1.92*hq;")
+r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;m=W<700;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));hq=m?(H<745?26:33):big?min((W-2*pad)/17.6,H*.08):min(W*.05,50);const qb=70+1.92*hq;")
 r("let W,H,fw,","let big,pad,hq,W,H,fw,")
 r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-138-qb)/1.2/1.32,W*.25,470):min(H*(m?(H<745?.245:.29):.36),W*(m?.8:.44)/1.5,400)")
 r("y0=H*(m?.52:.585);","y0=big?qb+16+.642*T+max(0,H-138-qb-1.2*T)/2:H*(m?.5:.55);")
@@ -77,16 +77,17 @@ html=f'''<!DOCTYPE html>
 <body>
 <div id="load" role="status" aria-label="Loading the site"></div>
 <div id="track" hidden><main id="stage">
- <header class="bar"><a href="#/"><b>Vivek Singh</b></a><nav><a href="#/work">Work</a><a href="#/about">About</a><a href="#/hello">Say hello</a><span id="sndhome"></span></nav></header>
+ <header class="bar"><a href="#/"><b>Vivek Singh</b></a><nav><a href="#/work">Work</a><a href="#/about">About</a><a href="#/pricing">Pricing</a><a href="#/hello">Say hello</a><span id="sndhome"></span><button class="mn" data-menu aria-haspopup="dialog">Menu</button></nav></header>
  <div id="world"></div>
  <svg id="roll" aria-hidden="true"></svg><div id="grab"></div>
  <section id="ask"><h2>What are you bringing?</h2><div class="row" id="row"></div></section>
- <section id="offer" aria-label="What I do" inert><p>I help startups turn a fuzzy idea into a brand, a game or a product. Open for freelance, worldwide.</p><div class="row"><a class="go" href="#/work">See all the work {AR}</a><a href="#/about/hire">Work with me</a></div><p class="m ln"><a href="#/ranbhoomi">DNA Paris winner</a><a href="#/squirrel">80K+ kids on Squirrel</a></p></section>
+ <section id="offer" aria-label="What I do" inert><p>I help startups turn a fuzzy idea into a brand, a game or a product. Open for freelance, worldwide.</p><div class="row"><a class="go" href="#/work">See all the work {AR}</a><a href="#/pricing">Work with me</a></div><p class="m ln"><a href="#/ranbhoomi">DNA Paris winner</a><a href="#/squirrel">80K+ kids on Squirrel</a></p></section>
 </main></div>
 <main id="page" hidden></main>
 <footer id="foot"></footer>
 <div id="birds" aria-hidden="true"></div>
 <div id="guide" role="status" hidden></div>
+<dialog id="menu" aria-label="Menu"></dialog>
 <dialog id="zoom" aria-label="Larger picture"><img alt=""><button class="btn">Close</button></dialog>
 <script>
 {{

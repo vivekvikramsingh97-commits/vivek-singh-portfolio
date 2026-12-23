@@ -63,8 +63,9 @@ const LINE='<i class="v vr"></i>',V=(...c)=>c.map(k=>`<i class="v v${k}" style="
 /* pencil birds: three quick drawings each, flicked through. they fly up the empty column and slip behind the picture */
 const bird=n=>{const f=['M4 13C12 3 24 5 32 23C38 8 50 1 62 9','M3 21C13 11 25 14 32 24C40 14 52 10 63 18','M5 33C13 20 25 19 32 23C40 18 52 20 60 31'];return`<i class="b${n}"><svg viewBox="0 0 66 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${f.map(d=>`<g><path d="${d}" stroke-width="2.3"/><path d="${d}" stroke-width="1" opacity=".6" transform="translate(1.2 1.8)"/></g>`).join('')}</svg></i>`};
 const sky=(n=3)=>`<div class="sky fl" aria-hidden="true">${[1,2,3].slice(0,n).map(bird).join('')}</div>`;
-const NAV=[['work','Work'],['about','About'],['hello','Say hello']];
-const bar=(on='',mid='')=>`<header class="bar g"><a class="c" href="#/"><b>Vivek Singh</b></a><div class="c m mid">${mid}</div><nav class="c m">${NAV.map(([k,t])=>`<a href="#/${k}"${k==on?' aria-current="page"':''}>${t}</a>`).join('')}${snd.button()}</nav></header>`;
+const NAV=[['work','Work'],['about','About'],['pricing','Pricing'],['hello','Say hello']];
+const MENU='<button class="mn" data-menu aria-haspopup="dialog">Menu</button>';
+const bar=(on='',mid='')=>`<header class="bar g"><a class="c" href="#/"><b>Vivek Singh</b></a><div class="c m mid">${mid}</div><nav class="c m">${NAV.map(([k,t])=>`<a href="#/${k}"${k==on?' aria-current="page"':''}>${t}</a>`).join('')}${snd.button()}${MENU}</nav></header>`;
 const N=PROJECTS.length,SHOT={deerupt:'x_de_billboard.jpg'},shot=p=>SHOT[p.id]||p.cover[0];
 /* a title, split into words so they can rise in one by one */
 const W=h=>h.split(' ').map((t,i)=>`<span class="w" style="--i:${i}"><span>${U(t)}</span></span>`).join(' ');
@@ -77,19 +78,19 @@ const cell=(from,to,cls,x)=>`<div class="${cls}" style="grid-column:${from}/${to
 const pic=(x,from,to,own=1)=>cell(from,to,'pc'+(own?' own':''),art(x,{pin:1})+list(x));
 const nt=(x,from,to)=>cell(from,to,'nt',list(x));
 const words=(x,from,to,note)=>cell(from,to,'tx',`<div><h2 class="t">${x.h}</h2><p>${x.p}</p></div>${note?`<div class="nt">${list(note)}</div>`:''}`);
-const across=x=>MX(cell(1,4,'tx','<div><h2 class="t">'+x.h+'</h2></div>')+cell(5,9,'tx','<p>'+x.p+'</p>'));
+const across=x=>`<div class="r ax"><div class="rail"><h2 class="t">${x.h}</h2></div><p class="c">${x.p}</p></div>`;
 function pair(x,m){
  const a=x.l.map(y=>DIM[y[0]][0]/DIM[y[0]][1]),mean=(a[0]+a[1])/2,even=mean>2.4||mean<1.2,w=even?[6,6]:m.flip++%2?[5,7]:[7,5];
- return MX(x.l.map((y,i)=>cell(i?w[0]+1:1,i?12:w[0],'pc',`<figure>${art({n:y[0],alt:y[1]},{ar:(even?mean:w[i]*(i?.3006:.298)).toFixed(3)})}<figcaption class="n">${y[2]}</figcaption></figure>`)).join(''))}
+ return MX(x.l.map((y,i)=>cell(i?w[0]+1:1,i?12:w[0],'pc',`<figure>${art({n:y[0],alt:y[1]},{ar:(even?mean:w[i]==5?1.48:2.11).toFixed(3)})}<figcaption class="n">${y[2]}</figcaption></figure>`)).join(''))}
 /* pictures lead. the big ones run edge to edge, unless the file is too small to stay sharp */
 const wide=y=>!y.sk&&ratio(y)>=1.5&&DIM[y.n][0]*(y.c?y.c[2]-y.c[0]:1)>=1350;
 const full=(y,own=1)=>`<div class="full">${MX(pic(y,1,12,own))}</div>`;
-const side=(x,y,m)=>{const L=m.last!='L';m.last=L?'L':'R';return L?MX(pic(y,1,9,0)+words(x,10,12,y),9):MX(words(x,1,3,y)+pic(y,4,12,0),3)};
-const solo=(y,m)=>{if(wide(y)||ratio(y)>2.6)return full(y);const L=m.last!='L';m.last=L?'L':'R';return L?MX(pic(y,1,9,0)+nt(y,10,12),9):MX(nt(y,1,3)+pic(y,4,12,0),3)};
+/* a picture takes eight columns and its words the other four, swapping sides each time */
+const side=(x,y,m)=>{const L=m.last!='L';m.last=L?'L':'R';return L?MX(pic(y,1,8,0)+words(x,9,12,y)):MX(words(x,1,4,y)+pic(y,5,12,0))};
+const solo=(y,m)=>{if(wide(y)||ratio(y)>2.6)return full(y);const L=m.last!='L';m.last=L?'L':'R';return L?MX(pic(y,1,8,0)+nt(y,9,12)):MX(nt(y,1,4)+pic(y,5,12,0))};
 const lead=(x,y,m)=>{const a=ratio(y);
- if(a>2.6)return across(x)+full(y);
- if(a<1.25)return m.flip++%2?MX(pic(y,1,7,0)+words(x,8,12,y),7):MX(words(x,1,5,y)+pic(y,6,12,0),5);
- if(wide(y)&&m.one++%2==0)return full(y,0)+MX(cell(1,4,'tx','<div><h2 class="t">'+x.h+'</h2></div>')+cell(5,8,'tx','<p>'+x.p+'</p>')+nt(y,9,12));
+ if(a>2.6||wide(y)&&m.one++%2==0)return across(x)+full(y);
+ if(a<1.25)return m.flip++%2?MX(pic(y,1,7,0)+words(x,9,12,y)):MX(words(x,1,4,y)+pic(y,6,12,0));
  return side(x,y,m)};
 function chapter(x,m){
  const[a,...f]=x.l.filter(y=>y.k=='f'),tail=x.l.filter(y=>y.k=='w').map(y=>pair(y,m)).join('');
@@ -101,12 +102,20 @@ function chapter(x,m){
 const ARROW='<svg class="arr" viewBox="0 0 240 62" aria-hidden="true"><path pathLength="1" d="M4 38C44 16 96 14 116 32C130 47 108 58 104 42C100 24 150 26 232 32"/><path pathLength="1" d="M206 10L235 32L209 55"/></svg>';
 const onward=(href,label,name,note,shot,tone)=>`<section class="s ${tone} nxt"><a class="r" href="${href}">${HR}<div class="rail"><p class="m">${label}</p><h2 class="T">${name}</h2>${ARROW}<p class="n">${note}</p></div><div class="hp px">${shot}</div>${LINE}</a></section>`;
 const still1=q=>q.cover.sk?sketch(q.cover.sk):`<img src="${src(shot(q))}" alt="" loading="lazy" decoding="async">`;
+/* ---- a UX case study: the short version first, then numbered chapters in one calm column, with a list that keeps your place ---- */
+const logo=(n,t,k='')=>`<img class="lg-${n} ${k}" src="img/logo-${n}.webp" alt="${t}">`;
+const FROM={zbrain:['hackett','The Hackett Group'],xplr:['hackett','The Hackett Group'],squirrel:['squirrel','Squirrel'],'ce-agent':['microsoft','Microsoft'],'mdm-copilot':['microsoft','Microsoft'],ranbhoomi:['sutradhar','Sutradhar']};
+const nums=x=>`<dl class="stats k${x.l.length}">${x.l.map(y=>`<div><dt>${y[0]}</dt><dd>${y[1]}</dd></div>`).join('')}</dl>`;
+const fig=x=>x.k=='w'?`<div class="duo">${x.l.map(y=>`<figure class="pc">${art({n:y[0],alt:y[1]})}<figcaption class="n">${y[2]}</figcaption></figure>`).join('')}</div>`:x.k=='n'?nums(x):`<div class="pc own${ratio(x)<1.25?' tall':''}">${art(x,{pin:1})}${list(x)}</div>`;
+const study=s=>{const L=[];for(const x of s)x.k=='t'?L.push({h:x.h,p:x.p,l:[]}):L.length&&L[L.length-1].l.push(x);
+ return`<section class="s white cs"><div class="csg"><nav class="idx" aria-label="In this case study"><p class="m dim">In this story</p><ol>${L.map((c,i)=>`<li><button data-ch="${i}"${i?'':' aria-current="true"'}><i>${i+1}</i><span>${c.h}</span></button></li>`).join('')}</ol></nav>
+ <div class="csb">${L.map((c,i)=>`<article class="cc" id="ch${i}"><header><p class="n no" aria-hidden="true">${i+1}</p><h2 class="t">${c.h}</h2><p class="bd">${c.p}</p></header>${c.l.map(fig).join('')}</article>`).join('')}</div></div></section>`};
 /* ---- a project. words live on the left, pictures on the right, and one pencil line runs between them ---- */
 function project(p){
  const at=PROJECTS.indexOf(p),q=PROJECTS[(at+1)%N],nda=(p.note||'').includes('private'),lead=p.s[0],band='th',tone=p.dark?['dk','coal']:['white','tint'];
  const chapters=[],mix={one:0,two:0,flip:0,last:'R'};let c=null,out='',k=0;
  for(const x of p.s.slice(1)){if(x.k=='t')chapters.push(c={h:x.h,p:x.p,l:[]});else if(x.k=='f'||x.k=='w')c.l.push(x);else{chapters.push(x);c=null}}
- for(const x of chapters){
+ if(p.brief)out=study(p.s.slice(1));else for(const x of chapters){
   if(x.k=='n')out+=`<section class="s ${band} nums"><div class="r"><div class="rail tile"><div class="fill"></div><p class="m">In numbers</p></div><div class="cols k${x.l.length}">${x.l.map(y=>`<div class="c"><b${y[0].length>6?' class="lg"':''}>${y[0]}</b><p>${y[1]}</p></div>`).join('')}</div>${LINE}</div></section>`;
   else if(x.k=='q')out+=`<section class="s ${tone[k++%2]} say"><div class="r"><div class="rail"><p class="m">${SQ}Kind words</p></div><blockquote class="c"><p class="L">“${x.q}”</p><p class="m dim">${x.by}</p></blockquote>${LINE}</div></section>`;
   else if(!x.l.length)out+=`<section class="s ${tone[k++%2]} say"><div class="r"><div class="rail"><h2 class="t">${x.h}</h2></div><p class="c L">${x.p}</p>${LINE}</div></section>`;
@@ -114,7 +123,7 @@ function project(p){
  return`<section class="s ${p.dark?'coal':'sand'} hero">${bar('',`<a href="#/work/${p.g}">${group(p.g)[1]}</a>, ${at+1}/${N}`)}<div class="r">${HR}
  <div class="rail"><p class="m nm">${SQ}${p.name}</p><h1 class="T${p.h.length>36?' lo':''}">${W(p.h)}</h1>${sky()}${list(lead)}</div><div class="hp">${art(lead,{lazy:0,pin:1})}</div>${LINE}</div>
  <dl class="r facts m">${HR}${p.meta.map(([k,v],i)=>`<div class="c${i?'':' f0'}"><dt class="dim">${k}</dt><dd>${v}</dd></div>`).join('').replace(/(<div class="c f0">.*?<\/div>)([\s\S]*)/,(_,a,b)=>a+`<div class="cols k${p.meta.length-1}">${b}</div>`)}${LINE}</dl></section>
-<section class="s ${band} say"><div class="r"><div class="rail"><p class="m">${SQ}Overview</p>${p.note?`<p class="${nda?'n':'m dim'} nb">${p.note}</p>`:''}</div><p class="c L">${p.lede}</p>${LINE}</div></section>
+<section class="s ${band} say ov"><div class="r"><div class="rail"><p class="m">${SQ}Overview</p>${FROM[p.id]?logo(...FROM[p.id],'cl'):''}${p.note?`<p class="${nda?'n':'m dim'} nb">${p.note}</p>`:''}</div><div class="c"><p class="L">${p.lede}</p>${p.brief?`<dl class="brief">${['The problem','What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.brief[i]}</dd></div>`).join('')}</dl>`:''}</div>${LINE}</div></section>
 ${out}
 ${onward('#/'+q.id,`Next project, ${PROJECTS.indexOf(q)+1}/${N}`,q.name,TIPS[q.id],still1(q),p.dark?'coal':'sand')}`}
 
@@ -167,17 +176,30 @@ const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>
  return{first,seek,layout,wire,snap(i){if(!o)return;if(i!=null){rest=cl(i,0,N-1);scrollTo(0,rest*step())}p=target();rest=Math.round(p);draw();active(Math.round(p),1)},refit(){const k=scrollY>end()+2?-1:rest;layout();if(k>=0)this.snap(k)},on(v){live=v;if(!v){o=null;clearTimeout(nt);clearTimeout(idle)}}}})();
 
 /* ---- about, hello ---- */
-const about=()=>{const B=ABOUT.body,part=(tone,h,x)=>`<section class="s ${tone} say"><div class="r"><div class="rail"><h2 class="t">${h}</h2></div><div>${x}</div>${LINE}</div></section>`;
- return`<section class="s sand ab hero">${bar('about')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}About</p><h1 class="T">${W(ABOUT.h)}</h1>${sky()}<p class="n">${ABOUT.notes[0][2]}</p></div><div class="a2"><p class="c L">${ABOUT.lede}</p><div class="hp"><img src="img/about-tea.webp" alt="Vivek seen from behind, walking into misty tea gardens"></div></div>${LINE}</div></section>
-${part('white',B[0][0],`<p class="c L">${B[0][1]}</p>`)}
-<section class="s num-product nums"><div class="r"><div class="rail tile"><div class="fill"></div><p class="m">So far</p></div><div class="cols k3">${PROOF.map(y=>`<a class="c" href="#/${y[2]}"><b${y[0].length>5?' class="lg"':''}>${y[0]}</b><p>${y[1]}<u class="m">${y[3]}</u></p></a>`).join('')}</div>${LINE}</div></section>
-${part('white',B[1][0],`<div class="cols k4 emp">${[['AI platforms','The Hackett Group'],['Copilots, agents','Microsoft'],['Books, brands','Studio Bandwagon'],['Communication','QGLUE']].map(x=>`<div class="c"><p class="m dim">${x[0]}</p><p>${x[1]}</p></div>`).join('')}</div>`)}
-<section class="s num-brand say" id="hire"><div class="r"><div class="rail"><h2 class="T">${HIRE.h}</h2></div><div class="c"><p class="L">${HIRE.lede}</p><a class="btn" href="#/hello">Say hello</a></div>${LINE}</div></section>
-${part('white','What you can bring',`<div class="cols k2 what">${HIRE.offers.map(([t,d,id,n])=>`<a class="c" href="#/${id}"><h3 class="t">${t}</h3><p>${d}</p><p class="m dim">Like ${n}</p></a>`).join('')}</div>`)}
-${part('sand','How it goes',`<div class="cols k3 what">${HIRE.steps.map(([t,d])=>`<div class="c"><h3 class="t">${t}</h3><p>${d}</p></div>`).join('')}</div>`)}
-${part('white','Good to know',`<div class="cols k2 what">${HIRE.know.map(([t,d])=>`<div class="c"><p class="m dim">${t}</p><p>${d}</p></div>`).join('')}</div>`)}
-${PRAISE.map(([q,by])=>`<section class="s sand say"><div class="r"><div class="rail"><p class="m">${SQ}Kind words</p></div><blockquote class="c"><p class="L">“${q}”</p><p class="m dim">${by}</p></blockquote>${LINE}</div></section>`).join('')}
+const part=(tone,h,x,k='')=>`<section class="s ${tone} say ${k}"><div class="r"><div class="rail"><h2 class="t">${h}</h2></div><div class="c">${x}</div>${LINE}</div></section>`;
+const list3=l=>`<div class="its k${l.length>3?2:3}">${l.map(([t,d])=>`<div><h3 class="h3">${t}</h3><p>${d}</p></div>`).join('')}</div>`;
+/* a passport stamp, inked a little unevenly */
+const stamp=([c,d,id,ink,sh],i)=>{sd=31+i*17;const w=240,h=sh=='round'?240:sh=='cut'?170:sh=='oval'?176:158;
+ const ring=(o,v)=>{if(sh=='box'||sh=='cut'){const k=sh=='cut'?26-o*.3:0,p=[[o+k,o],[w-o-k,o],[w-o,o+k],[w-o,h-o-k],[w-o-k,h-o],[o+k,h-o],[o,h-o-k],[o,o+k]].filter((_,n)=>k||n%2==0),q=k?p:[[o,o],[w-o,o],[w-o,h-o],[o,h-o]];return q.map((a,n)=>line(...a,...q[(n+1)%q.length],v)).join('')}
+  let e='';for(let t=0;t<=40;t++){const a=t/40*6.32-1;e+=(t?'L':'M')+f1(w/2+(w/2-o)*Math.cos(a)+j(v*.6))+' '+f1(h/2+(h/2-o)*Math.sin(a)+j(v*.6))}return e};
+ const y=h/2,big=c.length>9?26:40,T=id?'a':'div';
+ return`<li><${T} class="stamp" ${id?`href="#/${id}"`:''} style="color:${ink};rotate:${[-5,3,-3,5,-7][i%5]}deg"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${c}: ${d}"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="${ring(6,1.6)}" stroke-width="3.4"/><path d="${ring(14,1.2)}" stroke-width="1.3"/><path d="${line(38,y+16,w-38,y+15,1.4)}" stroke-width="1.6"/></g><g fill="currentColor" text-anchor="middle"><text x="${w/2}" y="${y+4}" style="font-size:${big}px" letter-spacing="-1" class="sc">${c.toUpperCase()}</text><text x="${w/2}" y="${y+42}" font-size="25" class="sn">${d}</text></g></svg></${T}></li>`};
+const wall=()=>`<ul class="wall">${CLIENTS.map(([f,n,id,z])=>`<li>${id?`<a href="#/${id}" style="--z:${z}">`:`<span style="--z:${z}">`}${logo(f,n)}${id?'</a>':'</span>'}</li>`).join('')}<li class="you"><a href="#/hello"><span class="n">this one’s empty on purpose</span><span class="m">Yours?</span></a></li></ul>`;
+const about=()=>{const A=ABOUT,O=A.off;
+ return`<section class="s sand ab hero">${bar('about')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}About</p><h1 class="T">${W(A.h)}</h1>${sky()}<p class="n">${A.note}</p></div><div class="a2"><div class="c"><p class="L">${A.lede}</p><p class="bio">${A.bio}</p></div><div class="hp"><img src="img/about-tea.webp" alt="Vivek seen from behind, walking into misty tea gardens"></div></div>${LINE}</div></section>
+${part('white','Where I’ve worked',`<ul class="jobs">${A.jobs.map(([y,w,r])=>`<li><span class="m dim">${y}</span><b class="h3">${w}</b><span>${r}</span></li>`).join('')}</ul>`)}
+<section class="s sand say pad"><div class="top"><h2 class="t">Good company</h2><p>People and places I’ve designed for.</p></div>${wall()}</section>
+<section class="s white say pad"><div class="top"><h2 class="t">Stamps so far</h2><p>Five countries, one desk in Lucknow.</p></div><ul class="stamps">${PLACES.map(stamp).join('')}</ul></section>
+<section class="s sand say pad"><div class="top"><h2 class="t">${O[0]}</h2><p>${O[1]}</p></div><ul class="snaps">${O[2].map(([f,alt,t])=>`<li><img src="img/about-${f}.webp" alt="${alt}" loading="lazy" decoding="async"><p class="n">${t}</p></li>`).join('')}</ul></section>
 ${onward('#/work','Next','See the work',`all ${N}, one after the other`,still1(PROJECTS[0]),'white')}`};
+const pricing=()=>{const P=PRICE;
+ return`<section class="s sand pr hero">${bar('pricing')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}Pricing</p><h1 class="T">${W(P.h)}</h1></div><div class="c"><p class="L">${P.lede}</p><a class="btn" href="#/hello">Ask for a price</a></div>${LINE}</div></section>
+<section class="s white say pad"><div class="top"><h2 class="t">Three ways to work</h2></div><ul class="cards">${P.cards.map(c=>`<li><div class="fr" aria-hidden="true"></div><h3 class="t2">${c.t}</h3><p>${c.d}</p><p class="amt">${c.price?`<b>${c.price}</b>`:''}<span class="m">${c.how}</span></p><a class="m lnk" href="#/${c.like[0]}">Like ${c.like[1]}</a></li>`).join('')}</ul></section>
+${part('sand','What moves the price',list3(P.moves))}
+${part('white','How it goes',list3(P.steps))}
+${part('sand','Good to know',list3(P.know))}
+<section class="s white say pad"><div class="top"><h2 class="t">You’d be in good company</h2></div>${wall()}</section>
+${PRAISE.map(([q,by])=>`<section class="s sand say"><div class="r"><div class="rail"><p class="m">${SQ}Kind words</p></div><blockquote class="c"><p class="L">“${q}”</p><p class="m dim">${by}</p></blockquote>${LINE}</div></section>`).join('')}`};
 let kind='';
 const hello=()=>`<section class="s sand he hero">${bar('hello')}<div class="r">${HR}<div class="rail"><p class="m nm">${SQ}Write to me</p><h1 class="T">${W(HELLO.h)}</h1>${sky()}<div class="alt"><p class="n">or skip the form</p><p><a class="lnk" href="mailto:${HELLO.mail}" target="_blank" rel="noopener">${HELLO.mail}</a></p><p><a class="lnk" href="${HELLO.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p></div></div>
  <div class="c form"><p class="L">${HELLO.lede}</p><p class="m" id="kl">What is it?</p><div class="kinds" role="group" aria-labelledby="kl">${HELLO.kinds.map(([t,k])=>`<button data-kind="${t}" aria-pressed="${kind===k}">${t}</button>`).join('')}</div>
@@ -191,11 +213,14 @@ const rule=(...A)=>`<path d="${line(...A,.8)}" stroke-width="1.15" opacity=".8"/
 const pen=(w,h,s)=>`<svg width="${w}" height="${h}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s}</svg>`;
 const ruled=root=>{root.querySelectorAll('.v').forEach(e=>{const h=e.offsetHeight;e.innerHTML=h?pen(1,h,rule(0,-2,0,h+2)):''});root.querySelectorAll('.h').forEach(e=>{const w=e.offsetWidth;e.innerHTML=w?pen(w,1,rule(0,0,w,0)):''});
  root.querySelectorAll('.sq').forEach(e=>{let d='';for(let x=0;x<=14;x+=2.3)d+=`${d?'L':'M'}${f1(x+j(.6))} ${f1(j(1))}L${f1(x+1+j(.6))} ${f1(13+j(1))}`;e.innerHTML=`<svg viewBox="0 0 15 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`});
+ root.querySelectorAll('.fr').forEach(e=>{const w=e.offsetWidth,h=e.offsetHeight;e.innerHTML=pen(w,h,rule(-3,1,w+4,0)+rule(w,-4,w-1,h+3)+rule(w+3,h,-4,h-1)+rule(0,h+4,1,-3))});
  root.querySelectorAll('.fill').forEach(e=>{const w=e.offsetWidth,h=e.offsetHeight;let d='';for(let y=3;y<h-1;y+=6.2)d+=`${d?'L':'M'}${f1(1+R()*13)} ${f1(y+j(1.6))}L${f1(w-1-R()*15)} ${f1(y+3+j(1.6))}`;e.innerHTML=pen(w,h,`<path d="${d}" stroke-width="7.6"/>`)})};
 let lw=0;const dress=()=>{sd=5;ruled($('page'));ruled($('foot'));lw=innerWidth};
 /* motion: things arrive once, as they come into view. a chapter's note changes with the picture in front of you */
 const come=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');come.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'});
-const watch=()=>{document.querySelectorAll('#page .pc,#page .nt,#page .say,#page .nums,#page .nxt').forEach(e=>come.observe(e));
+/* the list beside a case study follows the chapter you are reading */
+const at=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('[data-ch]').forEach(b=>'ch'+b.dataset.ch==e.target.id?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}),{rootMargin:'-25% 0px -70% 0px'});
+const watch=()=>{document.querySelectorAll('#page .pc,#page .nt,#page .say,#page .nums,#page .nxt').forEach(e=>come.observe(e));document.querySelectorAll('.cc').forEach(e=>at.observe(e));
  /* fetch this page's pictures ahead of you, once the first one is in */
  const el=$('page').firstElementChild;setTimeout(()=>{if(el&&el.isConnected)$('page').querySelectorAll('img[loading]').forEach(i=>i.loading='eager')},900)};
 
@@ -204,11 +229,12 @@ function foot(){sd=11;let d='';for(let x=-4;x<1610;x+=5.2){const w=Math.sin(x/90
  const A=(h,t)=>`<li><a href="${h}"${h[0]=='#'?'':' target="_blank" rel="noopener"'}>${t}</a></li>`;
  $('foot').innerHTML=`<svg class="edge" viewBox="0 0 1600 70" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>
 <div class="r f1"><div class="rail"><h2 class="T" id="ask2"></h2></div><div class="c ml"><a class="ma" href="mailto:${HELLO.mail}" target="_blank" rel="noopener" id="ma">${HELLO.mail}</a><div class="acts"><a class="btn" href="#/hello" id="fh">Say hello</a><button class="btn" id="cp">Copy email</button></div></div>${LINE}</div>
-<div class="r f3 m">${HR}<div class="rail"><p>Vivek Vikram Singh<br>Designer, Lucknow, India</p><p class="n" id="mood"></p></div><div class="cols k3"><nav class="c" aria-label="Pages"><ul>${A('#/','Start')}${NAV.map(([k,t])=>A('#/'+k,t)).join('')}${A('#/about/hire','Work with me')}</ul></nav><nav class="c" aria-label="Work"><ul>${GROUPS.map(g=>A('#/work/'+g[0],g[1])).join('')}</ul></nav><nav class="c" aria-label="Elsewhere"><ul>${A(HELLO.linkedin,'LinkedIn')}${A('mailto:'+HELLO.mail,'Email')}</ul></nav></div>${LINE}</div>
+<div class="r f3 m">${HR}<div class="rail"><p>Vivek Vikram Singh<br>Designer, Lucknow, India</p><p class="n" id="mood"></p></div><div class="cols k3"><nav class="c" aria-label="Pages"><ul>${A('#/','Start')}${NAV.map(([k,t])=>A('#/'+k,t)).join('')}</ul></nav><nav class="c" aria-label="Work"><ul>${GROUPS.map(g=>A('#/work/'+g[0],g[1])).join('')}</ul></nav><nav class="c" aria-label="Elsewhere"><ul>${A(HELLO.linkedin,'LinkedIn')}${A('mailto:'+HELLO.mail,'Email')}</ul></nav></div>${LINE}</div>
 <div class="r f4 m">${HR}<span class="rail">© ${new Date().getFullYear()}</span><button class="c" id="up">Back to top</button></div>`;
  const time=()=>{const n=new Date,h=+n.toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false})%24;$('mood').textContent=h<6?'asleep, hopefully':h<10?'first chai':h<13?'drawing something':h<15?'lunch, then ideas':h<19?'second chai':h<23?'watching a film':'one more scene'};time();setInterval(time,20000);
  $('up').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
  $('cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(HELLO.mail);b.textContent='Copied'}catch{getSelection().selectAllChildren($('ma'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy email',2200)}}
+$('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close</button></div><nav aria-label="Menu">${[['','Start'],...NAV].map(([k,t])=>`<a class="T" href="#/${k}">${t}</a>`).join('')}</nav><p class="n">pick a door</p>`;
 foot();$('birds').innerHTML=bird(1)+bird(2);
 
 /* every project page wears its own colours, footer included */
@@ -217,11 +243,11 @@ const paintIn=p=>{for(const e of[$('page'),$('foot')]){e.classList.toggle('theme
 const spot={};let here=null;
 const parse=()=>location.hash.replace(/^#\/?/,'');
 function show(r,back,into){
- if(here!==null)spot[here]=scrollY;here=r;const[a,b]=r.split('/'),p=PROJECTS.find(x=>x.id==a),home=!p&&!['work','about','hello'].includes(a);
+ if(here!==null)spot[here]=scrollY;here=r;if(r=='about/hire')r=here='pricing';const[a,b]=r.split('/'),p=PROJECTS.find(x=>x.id==a),home=!p&&!['work','about','pricing','hello'].includes(a);
  $('track').hidden=!home;$('page').hidden=home;$('birds').hidden=!home;OPEN.on(home);document.body.className=home?'home':'inside';$('ask2').innerHTML=U(p?p.ask:'Got something in {mind}?');$('fh').href='#/hello'+(p?'/'+p.g:'');$('foot').hidden=home||a=='hello';paintIn(p);
- document.title=(p?p.name+' | ':'')+'Vivek Singh';
- if(!home){if(a=='hello')kind=b===undefined?null:b;$('page').innerHTML=p?project(p):a=='work'?work():a=='about'?about():hello();if(a=='hello')wireHello();reel.on(a=='work');dress();if(a=='work'){reel.layout();reel.wire()}$('page').className=(p?'themed ':'')+(back?'':into?'go enter':'go');watch()}else{$('page').innerHTML='';reel.on(false);ruled($('foot'))}
- scrollTo(0,back||home?spot[r]||0:0);if(a=='work')reel.snap(!back&&b?reel.first(b):null);if(a=='about'&&b=='hire'&&!back)$('hire').scrollIntoView({behavior:'instant'});
+ document.title=(p?p.name+' | ':a=='pricing'?'Pricing | ':a=='about'?'About | ':'')+'Vivek Singh';
+ if(!home){if(a=='hello')kind=b===undefined?null:b;$('page').innerHTML=p?project(p):a=='work'?work():a=='about'?about():a=='pricing'?pricing():hello();if(a=='hello')wireHello();reel.on(a=='work');dress();if(a=='work'){reel.layout();reel.wire()}$('page').className=(p?'themed ':'')+(back?'':into?'go enter':'go');watch()}else{$('page').innerHTML='';reel.on(false);ruled($('foot'))}
+ scrollTo(0,back||home?spot[r]||0:0);if(a=='work')reel.snap(!back&&b?reel.first(b):null);
 }
 /* the picture you picked travels into the page it belongs to, and back again */
 let hopping=0;
@@ -255,7 +281,8 @@ history.scrollRestoration='manual';
 /* a picture that drops on a shaky connection gets two more tries */
 addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG'||(i.tries=(i.tries||0)+1)>2)return;const u=i.getAttribute('src');setTimeout(()=>{i.src=u},500*i.tries)},true);
 addEventListener('popstate',()=>{const r=parse();if(r!==here)hop(r,1,hero())});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(a.getAttribute('href').slice(2),a.querySelector('.px,i')||(a.matches('.cap')&&document.querySelector('.pic.on i')));return}
+document.addEventListener('click',e=>{const mb=e.target.closest('[data-menu]');if(mb){$('menu').showModal();return}if(e.target.closest('#menu a,#menu .btn'))$('menu').close();const ch=e.target.closest('[data-ch]');if(ch){$('ch'+ch.dataset.ch).scrollIntoView({behavior:still?'auto':'smooth'});return}
+ const a=e.target.closest('a[href^="#/"]');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();go(a.getAttribute('href').slice(2),a.querySelector('.px,i')||(a.matches('.cap')&&document.querySelector('.pic.on i')));return}
  const z=e.target.closest('[data-zoom]');if(z){const d=$('zoom');d.querySelector('img').src=src(z.dataset.zoom);d.querySelector('img').alt=z.querySelector('img').alt;d.showModal();d.scrollTo(0,0)}});
 $('zoom').onclick=()=>$('zoom').close();
 addEventListener('resize',()=>{if(innerWidth!=lw&&here&&!$('page').hidden){dress();if(here.startsWith('work')){reel.refit()}}});

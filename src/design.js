@@ -143,8 +143,8 @@ const DESIGN={
  n:["the middle column is where to start","later stays on the right","the table they know stays below","the reason comes first","the price stays in view"]}
 };
 PROJECTS.find(p=>p.id=='pop-the-bubble').s[0].c=[0,0,1,.985];
-for(const p of PROJECTS){const d=DESIGN[p.id],t=[...d.t],n=[...d.n],w=[...(d.w||[])];p.lede=d.lede;p.color=d.color;if(d.drop)p.meta=p.meta.filter(m=>!d.drop.includes(m[0]));TIPS[p.id]=d.tip;
- for(const x of p.s){if(x.k=='t')[x.h,x.p]=t.shift();else if(x.k=='f')x.notes.forEach(a=>{a[2]=n.shift()});else if(x.k=='w')x.l.forEach(a=>{a[2]=w.shift()})}
+for(const p of PROJECTS){const d=DESIGN[p.id],t=[...d.t],n=[...d.n],w=[...(d.w||[])];const ux=p.g=='product';if(ux)p.brief=BRIEF[p.id];p.lede=d.lede;p.color=d.color;if(d.drop&&!ux)p.meta=p.meta.filter(m=>!d.drop.includes(m[0]));TIPS[p.id]=d.tip;
+ for(const x of p.s){if(x.k=='t'){const s=t.shift();if(!ux)[x.h,x.p]=s}else if(x.k=='f')x.notes.forEach(a=>{a[2]=n.shift()});else if(x.k=='w')x.l.forEach(a=>{a[2]=w.shift()})}
  if(t.length||n.length||w.length||p.s.some(x=>x.k=='t'&&!x.h||x.k=='f'&&x.notes.some(a=>!a[2])||x.k=='w'&&x.l.some(a=>!a[2])))throw Error('text does not line up: '+p.id+JSON.stringify([t,n,w]));
  p.s=p.s.filter(x=>x.k!='t'||x.p);
  if(d.end){const i=p.s.findIndex(x=>x.n==d.end),[e]=p.s.splice(i,1),k=p.s.findIndex(x=>x.k=='n');p.s.splice(k<0?p.s.length:k,0,e)}
