@@ -6,7 +6,6 @@ const F=(n,alt,notes=[],o={})=>({k:'f',n,alt,notes,...o}),K=(n,alt,notes=[],o={}
 
 const GROUPS=[
  ['brand','Brands','Names, marks and what they’re printed on.'],
- ['world','Worlds','Games with a good reason to argue.'],
  ['story','Stories','Books, posters and research.'],
  ['product','UX','Apps, dashboards and AI tools.']];
 /* the handwritten line you see when a frame gets bigger on the Work page */
@@ -222,11 +221,12 @@ const PROJECTS=[
  F('x_de_social','Three phones showing Deerupt posts',[[.815,.4,'get ten toes down']],{c:[.1,.03,.9,.95]})],
  ask:'Have an event people should remember?'},
 
-{id:'spectrum',g:'brand',name:'Spectrum',line:'A test tube hiding in a name',ac:'#c8102e',cover:['x_sp_stationery'],
+{id:'spectrum',g:'brand',name:'Spectrum',line:'A test tube hiding in a name',ac:'#c8102e',cover:['x_sp_glass.jpg'],
  h:'Evolution, not {revolution}',
  lede:'Spectrum Medical Industries makes products for clinical laboratories. Its new identity is calm and scientific, with one small idea hiding in the name.',
  meta:[['Studio','Studio Bandwagon'],['Scope','Branding, publication']],
- s:[F('x_sp_logo','The Spectrum logo with a striped red letter U',[[.69,.425,'a test tube, hiding in the U',.2]],{c:[.05,.25,.95,.75]}),
+ s:[F('x_sp_glass.jpg','A scientist in a lab, seen through ribbed glass',[[.13,.5,'ribbed glass']]),
+ F('x_sp_logo','The Spectrum logo with a striped red letter U',[[.69,.425,'a test tube, hiding in the U',.2]],{c:[.05,.25,.95,.75]}),
  T('One tube, many jobs','The U becomes a striped test tube. Once you’ve seen it, you can’t stop. So we let it grow, tilt and turn into a pattern.'),
  F('x_sp_signage','A large sign reading Evolution not revolution',[[.31,.45,'the same tube, all grown up']],{L:1}),
  T('Small enough for a card, big enough for a wall','The stripes hold everything together, from brochures and bus shelters to the sign outside.'),
@@ -249,7 +249,7 @@ const PROJECTS=[
  ask:'Have a small idea that could go far?'},
 
 /* ---------------- worlds ---------------- */
-{id:'ranbhoomi',g:'world',name:'Ranbhoomi',line:'The Mahabharata, on a table',ac:'#c9421f',cover:['img_26-277'],
+{id:'ranbhoomi',g:'brand',name:'Ranbhoomi',line:'The Mahabharata, on a table',ac:'#c9421f',cover:['img_26-277'],
  h:'The Mahabharata, on a {table.}',
  lede:'Ranbhoomi Kurukshetra is a strategy board game that replays an epic war. You take a side and roll. Land well and you charge ahead. Land badly and you fall back, lose a turn, or lose the war.',
  meta:[['Role','Art director, brand identity'],['Client','Sutradhar'],['Team','Akash Rajan, Rushank Ballal'],['Award','DNA Paris 2024'],['Year','2024']],
@@ -266,7 +266,7 @@ const PROJECTS=[
  NUM(['Winner','DNA Paris Design Awards 2024'],['4','stores selling it, in India and Mexico'])],
  ask:'Have a world that wants to be played?'},
 
-{id:'apocalyptica',g:'world',dark:1,name:'Apocalyptica',line:'A card game where friends lie',ac:'#ff6a80',cover:['x_ap_flatlay'],
+{id:'apocalyptica',g:'brand',dark:1,name:'Apocalyptica',line:'A card game where friends lie',ac:'#ff6a80',cover:['x_ap_flatlay'],
  h:'Trust {nobody}',
  lede:'Heaven has fallen, and someone at this table is helping. A social deduction game for twelve, where friends lie to each other’s faces and one player is God.',
  meta:[['Role','Game design, illustration'],['Players','12'],['Type','Social deduction card game']],
@@ -354,7 +354,7 @@ const PRICE={h:'What it {costs}',lede:'It depends on the size of the idea. Tell 
  know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Where I am','Lucknow, on India time. It overlaps with mornings in Europe.'],['Small budget?','Share the number. I’ll tell you what fits.']]};
 const PRAISE=[['Ranbhoomi Kurukshetra Board game is the easiest way to introduce Mahabharata to kids.','Renu Bisht, verified Amazon buyer']];
 const HELLO={h:'Say {hello}',lede:'A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',behance:'https://www.behance.net/vivekvikramsingh',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
- kinds:[['A brand','brand'],['A world','world'],['A story','story'],['A product','product'],['Not sure yet','']]};
+ kinds:[['A brand','brand'],['A game','game'],['A story','story'],['A product','product'],['Not sure yet','']]};
 /* the short version at the top of every UX case study: the problem, what I did, how it turned out */
 const BRIEF={
 zbrain:['Companies wanted AI agents to do real work, but couldn’t see what they were doing, or stop them.','Led the design through three generations, from one agent to whole teams building together.','17 public releases. One logistics client built 6 apps on it.'],
@@ -370,5 +370,5 @@ cipherstar:['Fake emails look real, and people miss the warnings they already ge
 loom:['Everyone writes AI prompts. Few people know what makes a good one.','Designed a score that explains itself, with better versions to learn from.','A concept with two ways in: a quiet page, and a panel beside your chat.'],
 chaperone:['Clinic front desks juggle calls, WhatsApp, email and paper, all at once.','Put conversations, bookings and payments into one simple inbox.','A mobile concept, designed around the person least at ease with a phone.']};
 /* the order everything appears in, on the reel, in the list and under "Next" */
-const ORDER='spectrum uvvis deerupt pepsi ranbhoomi apocalyptica pop-the-bubble vidhi aciar subtleties-of-crime squirrel zbrain remindful xplr crestos loom cipherstar watchtower-onboarding advanced-hunting chaperone ce-agent mdm-copilot'.split(' ');
+const ORDER='ranbhoomi uvvis spectrum deerupt pepsi apocalyptica pop-the-bubble vidhi aciar subtleties-of-crime squirrel zbrain remindful xplr crestos loom cipherstar watchtower-onboarding advanced-hunting chaperone ce-agent mdm-copilot'.split(' ');
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));

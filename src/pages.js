@@ -231,14 +231,12 @@ function foot(){
 $('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close</button></div><nav aria-label="Menu">${[['','Start'],...NAV].map(([k,t])=>`<a class="T" href="#/${k}">${t}</a>`).join('')}</nav><p class="n">pick a door</p>`;
 foot();$('birds').innerHTML=bird(1)+bird(2);
 
-/* over a picture you can open, the pointer turns into a crayon scribble that says so */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('cur');let x=0,y=0,cx=0,cy=0,on=false,run=0;sd=23;
- let d='';for(let i=0;i<=15;i++){const t=i/15,a=Math.sqrt(1-Math.pow(t*2-1,2))*36+3;d+=(i?'L':'M')+f1(12+t*136+(i%2?5:-5)+j(2))+' '+f1(48+(i%2?a:-a)+j(3))}
- c.innerHTML=`<svg viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="${d}" stroke-width="13"/></svg><span>look inside</span>`;
- const step=()=>{const k=still?1:.24;cx+=(x-cx)*k;cy+=(y-cy)*k;c.style.transform=`translate3d(${f1(cx)}px,${f1(cy)}px,0)`;run=on||Math.abs(x-cx)+Math.abs(y-cy)>.5?requestAnimationFrame(step):0};
- const see=t=>{const v=!!(t&&t.closest&&t.closest('.it.act,.pic,.nxt .hp'))&&!document.querySelector('dialog[open]');if(v==on)return;on=v;c.classList.toggle('on',v);if(v){cx=x;cy=y;if(!run)run=requestAnimationFrame(step)}};
- addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;x=e.clientX;y=e.clientY;see(e.target)},{passive:true});
- let wait=0;const again=()=>{if(!wait)wait=setTimeout(()=>{wait=0;see(document.elementFromPoint(x,y))},90)};
+/* over a picture you can open, two small words sit next to the pointer */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('cur');let x=0,y=0,on=false,wait=0;c.textContent='look inside';
+ const at=()=>{c.style.transform=`translate3d(${x>innerWidth-130?x-104:x+20}px,${y>innerHeight-60?y-40:y+20}px,0)`};
+ const see=t=>{const v=!!(t&&t.closest&&t.closest('.it.act,.pic,.nxt .hp'))&&!document.querySelector('dialog[open]');if(v!=on){on=v;c.classList.toggle('on',v)}};
+ addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;x=e.clientX;y=e.clientY;at();see(e.target)},{passive:true});
+ const again=()=>{if(!wait)wait=setTimeout(()=>{wait=0;see(document.elementFromPoint(x,y))},90)};
  addEventListener('scroll',again,{passive:true});addEventListener('hashchange',()=>{see(null);setTimeout(again,900)});document.documentElement.addEventListener('pointerleave',()=>see(null))}
 
 /* every project page wears its own colours, footer included */
@@ -276,7 +274,7 @@ const guide=k=>{const g=$('guide'),r=k?'work/'+k:'hello/',l=PROJECTS.filter(p=>p
  for(let y=0;y<h+t*2;y+=t*.62)d+=`L${f1(w+t)} ${f1(y-t*.5+j(12))}L${f1(-t)} ${f1(y+j(12))}`;
  const leave=()=>{clearTimeout(soon);g.onclick=null;hopping++;history.pushState(null,'','#/'+r);show(r);g.classList.add('out');soon=setTimeout(()=>g.hidden=true,480)};
  snd.play('scribble');clearTimeout(soon);g.className=k||'talk';g.hidden=false;
- g.innerHTML=`<svg class="wash" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path pathLength="1" d="${d}" stroke-width="${f1(t*.95)}"/><path class="lead" pathLength="1" d="${d}" stroke-width="2"/></svg><div class="way"><p class="big">${k?'this way to the '+{product:'products',brand:'brands',world:'worlds',story:'stories'}[k]:'not sure yet? that’s fine'}</p>${ARROW}<p class="m">${k?`${l.length} projects, starting with ${l[0].name}`:'Let’s just say hello'}</p></div>`;
+ g.innerHTML=`<svg class="wash" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path pathLength="1" d="${d}" stroke-width="${f1(t*.95)}"/><path class="lead" pathLength="1" d="${d}" stroke-width="2"/></svg><div class="way"><p class="big">${k?'this way to the '+{product:'products',brand:'brands',story:'stories'}[k]:'not sure yet? that’s fine'}</p>${ARROW}<p class="m">${k?`${l.length} projects, starting with ${l[0].name}`:'Let’s just say hello'}</p></div>`;
  soon=setTimeout(leave,still?1100:2500);g.onclick=leave};
 const stay=()=>{if(!$('guide').hidden&&!$('guide').classList.contains('out')){clearTimeout(soon);$('guide').hidden=true}};
 addEventListener('popstate',stay);addEventListener('keydown',e=>{if(e.key=='Escape')stay()});$('guide').addEventListener('wheel',e=>e.preventDefault(),{passive:false});

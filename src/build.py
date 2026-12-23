@@ -18,19 +18,19 @@ const boxed=(w,h)=>{const s=(o,v)=>{const q=(x1,y1,x2,y2)=>`M${n1(x1+j(3))} ${n1
 # the first screen: a wide quote on top, the roll standing two thirds across, a hello beside it
 r("W=s.clientWidth;H=s.clientHeight;m=W<700;","W=s.clientWidth;H=s.clientHeight;m=W<700;big=W>=1000;pad=parseFloat(getComputedStyle(document.body).getPropertyValue('--in'))||min(56,max(20,W*.03));lo=m&&H<745;hq=m?(lo?23:28):big?min(W*.033,H*.06,64):min(W*.043,40);qt=m?(lo?66:84):big?max(84,H*.115):104;const qb=qt+2.04*hq+36;")
 r("let W,H,fw,","let big,lo,qt,pad,hq,W,H,fw,")
-r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-qb-196)/1.2/1.32,W*.25,470):m?min(H*(lo?.235:.27),W*.76/1.5,400):max(120,min((H-qb-279)/1.584,W*.44/1.5,400))")
-r("y0=H*(m?.52:.585);","y0=big?H-132-.6*T-max(0,H-196-qb-1.2*T)*.45:m?H*.535:qb+64+.6*T+max(0,H-qb-279-1.2*T)*.5;")
+r("fh=min(H*(m?.29:.36),W*(m?.8:.44)/1.5,400)","fh=big?min((H-qb-158)/1.2/1.32,W*.25,470):m?min(H*(lo?.235:.27),W*.76/1.5,400):max(120,min((H-qb-279)/1.584,W*.44/1.5,400))")
+r("y0=H*(m?.52:.585);","y0=big?H-90-.6*T-max(0,H-154-qb-1.2*T)*.2:m?H*.535:qb+64+.6*T+max(0,H-qb-279-1.2*T)*.5;")
 r("x0=(m?-cw*.45:max(W*.032,18))+cw","x0=(m?-cw*.45:pad+6)+cw")
 r("s0=(m?.36:.95)*st+R0;\n anc=.5+(st/2+g/2)/W;","anc=.5+(st/2+g/2)/W;s0=big?anc*W-x0:(m?.36:.95)*st+R0;")
 r("const hq=m?33:min(W*.038,H*.06,50),mk=marks.length;","")
 # the quote, the hello and the nudge sit still on top, while the film runs underneath
 a=js.index("+`<h1 style");c=js.index("+(m?note(mid(8)-fw*.44");js=js[:a]+js[c:]
 r(";\n $('ask').style.top=",""";
- $('fix').innerHTML=`<h1 class="first on" style="left:${pad}px;top:${qt}px;width:${big?hq*17.6:W-2*pad}px;font-size:${hq}px">“To see behind walls, draw closer, to find each other, and to feel.”<cite>from The Secret Life of Walter Mitty</cite></h1><div class="first on hey" style="left:${pad}px;width:${m?W-2*pad:620}px;top:${y0+T/2+A+(big?30:m?26:40)}px"><p>I’m Vivek, a designer from Lucknow.</p><p class="cray">DNA Paris 2024 winner. 20+ clients, from Microsoft to Hackett to DK.</p></div><button class="hand on" id="hint" style="${m?'left':'right'}:${pad}px;top:${y0+T/2+A+(big?20:m?124:32)}px"><span>scroll</span><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M3 50C16 16 52 12 58 40C62 64 38 66 40 44C43 22 84 30 114 38M92 59L116 39L95 16"/></svg></button>`;
+ $('fix').innerHTML=`<h1 class="first on" style="left:${pad}px;top:${qt}px;width:${big?hq*17.6:W-2*pad}px;font-size:${hq}px">“To see behind walls, draw closer, to find each other, and to feel.”<cite>from The Secret Life of Walter Mitty</cite></h1><div class="first on hey" style="left:${pad}px;width:${big?W-2*pad:m?W-2*pad:620}px;top:${y0+T/2+A+(big?30:m?26:40)}px"><p>I’m Vivek, a designer from Lucknow,</p><p class="cray">winner of DNA Paris 2024, with 20+ clients from Microsoft to Hackett to DK.</p></div><button class="hand on" id="hint" style="${m?'left':'right'}:${pad}px;top:${y0+T/2+A+(big?20:m?124:32)}px"><span>scroll</span><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M3 50C16 16 52 12 58 40C62 64 38 66 40 44C43 22 84 30 114 38M92 59L116 39L95 16"/></svg></button>`;
  $('ask').style.top=""")
 r("$('ask').style.top=(y0+T/2+A+(m?24:14))+'px';","$('hint').onclick=()=>slide(scrollY+st);{const o=$('offer').style,x=anc*W+W*.03+18;o.left=(big?x:pad)+'px';o.width=(big?W-pad-x:min(W-2*pad,520))+'px';o.top=(big?y0:y0+T/2+A+(m?48:64))+'px'};{const a=$('ask').style;a.left=pad+'px';a.right=m?pad+'px':'auto';a.top=(big?qt:lo?58:m?66:96)+'px'};")
 r("if(Math.abs(mid(i)-at_)<st*.52&&X>mid(i)+fw*.3)f=i","if(i==0||X>mid(i)+fw*.36)f=i");r("$('c'+i).classList.toggle('on',i==f)","$('p'+i).tabIndex=i==f?0:-1")
-r("$('hint').classList.toggle('on',s<s0+st*.35);","{const open=s>S-st*.12,w=s<s0+st*.5?'scroll':s<S-st*1.6?'keep scrolling':'nearly there',h=$('hint');h.classList.toggle('on',!open);if(h.firstChild.textContent!=w)h.firstChild.textContent=w;document.querySelectorAll('.first').forEach(e=>e.classList.toggle('on',!open))}")
+r("$('hint').classList.toggle('on',s<s0+st*.35);","{const open=s>S-st*.12,w=big||s<s0+st*.5?'scroll':s<S-st*1.6?'keep scrolling':'nearly there',h=$('hint');h.classList.toggle('on',!open);if(h.firstChild.textContent!=w)h.firstChild.textContent=w;document.querySelectorAll('.first').forEach(e=>e.classList.toggle('on',!open))}")
 a=js.index("const c=mid(i),q=()=>");b=js.index("caps+=`<div class=\"cap\"")
 js=js[:a]+'''const c=mid(i),mk=ragged(Math.round(fw),Math.round(fh),i);
   pics+=`<a class="pic" id="p${i}" href="#/${p[3]}" tabindex="-1" aria-label="${p[1]}, look inside" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i style='-webkit-mask:${mk};mask:${mk}'><img src="bw/${p[0]}.jpg" alt=""><img src="roll/${p[0]}.jpg" alt=""></i>${boxed(fw,fh)}</a>`;
@@ -45,7 +45,7 @@ r("addEventListener('resize',size);blank();size();requestAnimationFrame(tick);",
 r("const $=i=>document.getElementById(i),{sin","const {sin");r("let sd=7,","let live=false;const kinds=['product','brand','world','story'];let sd=7,")
 r("$('ask').inert=!done;","$('ask').inert=!done;$('offer').classList.toggle('on',done);$('offer').inert=!done;")
 a=js.index("const arts=[");b=js.index("\n];",a)+3;js=js[:a]+js[b:]
-a=js.index("function paint(");b=js.index("const slide=",a);js=js[:a]+'''$('row').innerHTML=['A product','A brand','A world','A story','Not sure yet'].map(n=>`<button>${n}</button>`).join('');[...$('row').children].forEach((b,i)=>b.onclick=()=>guide(['product','brand','world','story',''][i]));
+a=js.index("function paint(");b=js.index("const slide=",a);js=js[:a]+'''$('row').innerHTML=['A product','A brand','A story','Not sure yet'].map(n=>`<button>${n}</button>`).join('');[...$('row').children].forEach((b,i)=>b.onclick=()=>guide(['product','brand','story',''][i]));
 '''+js[b:]
 r("blank();\nreturn","\nreturn");r("if(picked>=0)paint(picked,1);","");r(",picked=-1;",";");r("const kinds=['product','brand','world','story'];","")
 # the question sits above, on the right. the note about no. 25 sits below
