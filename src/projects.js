@@ -14,14 +14,14 @@ const GROUPS=[
 const SUBS={zbrain:'AI',squirrel:'Apps and platforms'};
 /* the six shown first, under the roll: project, and one true thing about it */
 const PICKS=[
- ['ranbhoomi','A board game that won at DNA Paris 2024, on sale in India and Mexico.'],
- ['zbrain','An AI agent platform for The Hackett Group, with 17 public releases.'],
- ['spectrum','A whole identity for a lab company, grown from one letter.'],
- ['squirrel','A money app for schools, used by 80K+ children.'],
- ['vidhi','Three volumes of legal research, made easy to read.'],
+ ['ranbhoomi','Won at DNA Paris 2024. Sold on Amazon, and shipped to Australia and Mexico.'],
+ ['zbrain','An AI agent platform with 17 public releases. Three stages became products of their own.'],
+ ['spectrum','A complete brand for a lab company, now in its spaces and on its devices.'],
+ ['squirrel','A money app for a platform used by 80,000+ children in about 100 schools.'],
+ ['vidhi','Three volumes of legal data, told clearly in charts and stories.'],
  ['ce-agent','An AI agent for Microsoft sellers, from chat to quote in 6 weeks.']];
 /* the handwritten line you see when a frame gets bigger on the Work page */
-const TIPS={zbrain:'it has an off switch',xplr:'less guessing, more building',squirrel:'very good with money, this one','remindful':'one tap, then back to your tea','ce-agent':'private, so I drew it','mdm-copilot':'this one’s in pencil too',crestos:'nothing goes live without you','advanced-hunting':'yes, there’s a tiny knight',cipherstar:'read that link twice','watchtower-onboarding':'three small steps',loom:'be nice to the robots',chaperone:'for people who prefer paper',pepsi:'please do not shake',deerupt:'mind the grid',clubhouse:'hello? can you hear me?',spectrum:'look at the U',uvvis:'count them, if you like',ranbhoomi:'pick a side',apocalyptica:'one of them is lying',vidhi:'law, but you can read it','pop-the-bubble':'you know this song',aciar:'best seen after lunch','subtleties-of-crime':'ten weeks of listening'};
+const TIPS={zbrain:'it has an off switch',xplr:'less guessing, more building',squirrel:'very good with money, this one','remindful':'one tap, then back to your tea','ce-agent':'you still have the last word','mdm-copilot':'it knows when to hush',crestos:'nothing goes live without you','advanced-hunting':'yes, there’s a tiny knight',cipherstar:'read that link twice','watchtower-onboarding':'three small steps',loom:'be nice to the robots',chaperone:'for people who prefer paper',pepsi:'please do not shake',deerupt:'mind the grid',clubhouse:'hello? can you hear me?',spectrum:'look at the U',uvvis:'count them, if you like',ranbhoomi:'pick a side',apocalyptica:'one of them is lying',vidhi:'law, but you can read it','pop-the-bubble':'you know this song',aciar:'best seen after lunch','subtleties-of-crime':'ten weeks of listening'};
 
 const PROJECTS=[
 /* ---------------- products ---------------- */
@@ -236,7 +236,7 @@ const PROJECTS=[
 {id:'spectrum',g:'brand',name:'Spectrum',line:'A test tube hiding in a name',ac:'#c8102e',cover:['x_sp_glass.jpg'],
  h:'Evolution, not {revolution}',
  lede:'Spectrum Medical Industries makes products for clinical laboratories. Its new identity is calm and scientific, with one small idea hiding in the name.',
- meta:[['Studio','Studio Bandwagon'],['Scope','Branding, publication']],
+ meta:[['Role','Brand designer'],['Studio','Studio Bandwagon'],['Scope','Complete brand design, publication']],
  s:[F('x_sp_glass.jpg','A scientist in a lab, seen through ribbed glass',[[.13,.5,'ribbed glass']]),
  F('x_sp_logo','The Spectrum logo with a striped red letter U',[[.69,.425,'a test tube, hiding in the U',.2]],{c:[.05,.25,.95,.75]}),
  T('One tube, many jobs','The U becomes a striped test tube. Once you’ve seen it, you can’t stop. So we let it grow, tilt and turn into a pattern.'),
@@ -251,7 +251,7 @@ const PROJECTS=[
 {id:'uvvis',g:'brand',name:'UV-VIS',line:'A logo made of dots',ac:'#1a659c',cover:['x_uv_cards'],
  h:'A logo made of {dots}',
  lede:'UV-VIS India works in healthcare, where precise and reliable are the whole point. So the middle of the name is built from single dots that only make sense together.',
- meta:[['Studio','Studio Bandwagon'],['Scope','Branding, publication, website']],
+ meta:[['Role','Brand designer'],['Studio','Studio Bandwagon'],['Scope','Complete brand design, publication, website']],
  s:[F('x_uv_logo','The UV-VIS logo in white on blue, with dots forming letters',[[.585,.375,'up close, just dots',.18]],{c:[.05,.12,.95,.85]}),
  F('x_uv_cards','Blue business cards with a large dotted arrow',[[.72,.6,'line them up, and you get an arrow']]),
  T('Then the dots took over','Arrows, patterns, photographs. Once the dot was the smallest piece, we could build everything else from it.'),
@@ -353,9 +353,9 @@ const ABOUT={h:'I like a good {puzzle}',
  off:['Off the clock','Running, old places and long stories.',[['run','Vivek smiling after a race, holding up a finisher’s medal','race day, medal earned'],['jaipur','Vivek outside the Hawa Mahal in Jaipur at night','Hawa Mahal, Jaipur'],['sea','Vivek from behind on a wet beach at sunset, shoes in hand','low tide, shoes in hand'],['anime','Vivek in an anime-inspired cowboy hat','anime, worn proudly'],['paris','Vivek at night in front of the lit-up Eiffel Tower','Paris, after dark']]],
  jobs:[['2025 to now','The Hackett Group','Product designer, AI platforms'],['2023 to 2025','Microsoft','UX designer, on contract'],['2021 to 2023','QAI, QGLUE','Brand and communication lead'],['2016 to 2021','NID Kurukshetra','Bachelor of Design']]};
 /* logos sit in img/ as logo-name.webp, one dark shape on a clear background. [file, name, project page, size] */
-const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Group','zbrain',1.4],['squirrel','Squirrel','squirrel',.95],['sutradhar','Sutradhar','ranbhoomi',.86],['ongc','ONGC','',.62],['maharashtra-police','Maharashtra Police','',.76],['dk','DK','',.6],['fable','Fable','',.84],['hum','Hum','',.58],['nai','The Nai and Company','',.5]];
+const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Group','zbrain',1.4],['squirrel','Squirrel','squirrel',.95],['sutradhar','Sutradhar','ranbhoomi',.86],['ongc','ONGC','',.62],['maharashtra-police','Maharashtra Police','',.76],['dk','DK','',.6],['fable','Fable','',.84],['hum','Hum Chikankari','',.58],['nai','The Nai and Company','',.5]];
 /* countries, drawn as passport stamps. [country, what happened there, project page, ink, shape] */
-const PLACES=[['India','Rumi Darwaza, Lucknow','home','','#1f3fb8','#f6b63c'],['United States','Brooklyn Bridge','Microsoft and Hackett','ce-agent','#a8330e','#f2b9a0'],['UAE','Sheikh Zayed Mosque','Squirrel, Abu Dhabi','squirrel','#14614a','#f1c75b'],['Mexico','Chichén Itzá','Ranbhoomi, on sale','ranbhoomi','#7d2358','#f39a5b'],['France','Eiffel Tower','an award in Paris','ranbhoomi','#26304f','#ee8d7c']];
+const PLACES=[['India','Rumi Darwaza, Lucknow','home','','#1f3fb8','#f6b63c'],['United States','Brooklyn Bridge','Microsoft and Hackett','ce-agent','#a8330e','#f2b9a0'],['UAE','Sheikh Zayed Mosque','Squirrel, Abu Dhabi','squirrel','#14614a','#f1c75b'],['Mexico','Chichén Itzá','Ranbhoomi, on sale','ranbhoomi','#7d2358','#f39a5b'],['Australia','Sydney Opera House','Ranbhoomi, shipped','ranbhoomi','#1b5872','#f4ad5e'],['France','Eiffel Tower','an award in Paris','ranbhoomi','#26304f','#ee8d7c']];
 /* the Pricing page. every project is scoped on its own, so there are no fixed packages. like: the project shown beside it, or '' for the empty frame */
 const PRICE={h:'Every project gets its own {price}',lede:'I take on whole projects: a brand, a product, a game. No two are the same size, so we scope yours together, and you see one clear price before we start.',
  scopes:[{t:'A brand',d:'From the first idea to everything it’s printed on.',has:['Logo and identity','Stationery and signage','Campaigns','Brochures and packaging'],like:'spectrum'},
@@ -364,24 +364,38 @@ const PRICE={h:'Every project gets its own {price}',lede:'I take on whole projec
   {t:'Something else',d:'A bit of each, or something that has no name yet.',has:['We work out the pieces together'],like:''}],
  steps:[['We talk','You tell me the problem. I ask a lot of questions.'],['We scope it','I write down what’s included, what isn’t and how long it takes.'],['You get one price','Fixed, and split into stages. Nothing starts until you’re happy with it.'],['We make it','You see rough ideas early, then the good one, finished and handed over.']],
  moves:[['How much there is','More pieces to design means more time.'],['How soon','A rush means moving other work.'],['How clear it is','A fuzzy idea needs some thinking first.'],['Who’s involved','More people to agree means more rounds.']],
- know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Staying on','I can also join your team by the month while the product grows.'],['Where I am','Lucknow, on India time. It overlaps with mornings in Europe.'],['Got a budget?','Share the number early, and we’ll shape the scope around it.']]};
+ know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Staying on','I can also join your team by the month while the product grows.'],['When and where','I’m free from January 2027. I work from Lucknow, on India time, which overlaps with mornings in Europe.'],['Got a budget?','Share the number early, and we’ll shape the scope around it.']]};
 const PRAISE=[['Ranbhoomi Kurukshetra Board game is the easiest way to introduce Mahabharata to kids.','Renu Bisht, verified Amazon buyer']];
-const HELLO={h:'Say {hello}',lede:'A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',behance:'https://www.behance.net/vivekvikramsingh',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
+const HELLO={h:'Say {hello}',lede:'I’m free from January 2027. A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',behance:'https://www.behance.net/vivekvikramsingh',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
  kinds:[['A brand','brand'],['A book or report','story'],['A game','game'],['A product','product'],['Not sure yet','']]};
 /* the short version at the top of every UX case study: the problem, what I did, how it turned out */
 const BRIEF={
-zbrain:['Companies wanted AI agents to do real work, but couldn’t see what they were doing, or stop them.','Led the design through three generations, from one agent to whole teams building together.','17 public releases. One logistics client built 6 apps on it.'],
-xplr:['It opened on a library of thousands of AI solutions, the same ones for every company.','Made it start with the client: who they are, what they use and how their work really happens.','Used by IBM Consulting, where one client process led to 18 AI use cases.'],
-squirrel:['Students could see their balance, but had no reason to come back.','Redesigned the student app around daily habits, and built the design system under it.','40 badges, 25 school jobs and a simpler version for ages 6 to 8.'],
+zbrain:['Companies wanted AI agents to do real work, but couldn’t see what they were doing, or stop them.','Led the design through three generations, from one agent to whole teams building together.','17 public releases, and three of its stages became products of their own. One logistics client built 6 apps on it.'],
+xplr:['It opened on a library of thousands of AI solutions, the same ones for every company.','Made it start with the client: who they are, what they use and how their work really happens.','Used by IBM Consulting, where one client process led to 18 AI use cases. Two parts I designed led the 5.0 launch.'],
+squirrel:['Students could see their balance, but had no reason to come back.','Redesigned the student app around daily habits, and built the design system under it.','The platform is used by 80,000+ children in about 100 schools. The new app adds 40 badges, 25 school jobs and a simpler version for ages 6 to 8.'],
 remindful:['Families kept calling to ask, “did you take your medicine?” It felt like being watched.','Designed the app, the brand and the launch campaign.','32 screens in light and dark, and 37 campaign pieces.'],
-'ce-agent':['Planning a big renewal meant digging through scattered files and old notes.','Designed an AI agent that drafts the plan from a chat, and never decides by itself.','The flow from chat to quote, delivered in 6 weeks.'],
-'mdm-copilot':['Sellers tracked every renewal by hand, and often found problems late.','Designed a Copilot that sorts the day and explains every alert.','Phase 1, handed over in 2 months with 7 scenarios.'],
+'ce-agent':['Planning a big renewal meant digging through scattered files and old notes.','Designed an AI agent that drafts the plan from a chat, and never decides by itself.','The flow from chat to quote, delivered and demoed in 6 weeks. Microsoft shipped the same direction as Sales Agent.'],
+'mdm-copilot':['Sellers tracked every renewal by hand, and often found problems late.','Designed a Copilot that sorts the day and explains every alert.','Phase 1, handed over in 2 months with 4 Copilot modes and 7 alert scenarios.'],
 crestos:['Agencies look after dozens of clients, and can’t tell which one needs them first.','Designed the product, its design system, the brand and the landing page.','First sprint finished in 5 weeks. It’s still growing.'],
 'advanced-hunting':['Analysts chased dangerous emails across two tools, and kept jumping between them.','Studied how both were used, then put the best of each into one screen.','A full proposal, from research to design, in one month.'],
 cipherstar:['Fake emails look real, and people miss the warnings they already get.','Surveyed 261 people, then designed a helper that speaks up only at the risky moment.','A first version, planned around four moments.'],
 'watchtower-onboarding':['The security suite was powerful, but hard to get running.','Mapped four setup journeys and designed a guided start.','Two concepts, weighed up with the engineers.'],
 loom:['Everyone writes AI prompts. Few people know what makes a good one.','Designed a score that explains itself, with better versions to learn from.','A concept with two ways in: a quiet page, and a panel beside your chat.'],
 chaperone:['Clinic front desks juggle calls, WhatsApp, email and paper, all at once.','Put conversations, bookings and payments into one simple inbox.','A mobile concept, designed around the person least at ease with a phone.']};
+/* the same short version for brand, book and game projects: what I did, how it turned out */
+const DID={
+uvvis:['The complete brand: vision, identity and expression, image style, type and colour, and the guidelines that hold it together.','UV-VIS now carries the brand through its spaces and onto its devices.'],
+spectrum:['The complete brand: vision, identity and expression, image style, type and colour, and the guidelines that hold it together.','Spectrum now carries the brand through its spaces and onto its devices.'],
+ranbhoomi:['Art direction and identity, from the board and cards to the rule book and box.','It won at DNA Paris, sells on Amazon and has shipped to Australia and Mexico. Kids learn about their culture while they play.'],
+vidhi:['The covers, the page layouts, and every chart and diagram.','Crucial data, told clearly, with charts that carry the story.']};
+/* what the work led to, on the About page. [client, what changed, project page] */
+const RESULTS=[
+ ['Squirrel','A money app for a platform used by 80,000+ children in about 100 schools.','squirrel'],
+ ['Ranbhoomi','Won at DNA Paris, sells on Amazon, and has shipped to Australia and Mexico.','ranbhoomi'],
+ ['UV-VIS and Spectrum','Two complete brands, now running through their spaces and devices.','uvvis'],
+ ['Hum Chikankari','A website, branding and packaging that help it sell to people further away.',''],
+ ['The Nai and Company','Its own product range, branded and kept consistent, right through to the space.',''],
+ ['Vidhi','Crucial legal data, told with clarity through charts and stories.','vidhi']];
 /* the order everything appears in, on the reel, in the list and under "Next" */
 const ORDER='uvvis spectrum deerupt pepsi pop-the-bubble vidhi aciar subtleties-of-crime ranbhoomi apocalyptica zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting'.split(' ');
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));

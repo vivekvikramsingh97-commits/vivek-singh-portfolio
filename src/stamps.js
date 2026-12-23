@@ -55,6 +55,21 @@ Mexico(){let o=sun(90,66,44)+p(each(26,i=>dot(90,66,n(48+i*5.2))),.55)+p(each(36
  for(const s of[-1,1])o+=dark(`M${90+s*16} 180C${90+s*20} 172 ${90+s*27} 174 ${90+s*26} 180z`);
  o+=body(box(67,62,46,22))+body('M65 62L67 57H113L115 62z')+body(box(69,51,42,6))+p(each(13,i=>`M${n(70.5+i*3.2)} 56l1.6-4l1.6 4`),.45)+p(H(67,113,66)+H(67,113,68.5),.5)+dark(box(83,70,14,14))+`<g stroke="var(--pp)">${p(V(87.6,70,84)+V(92.4,70,84),1.3)}</g>`+p(box(71,72,8,8)+box(101,72,8,8),.5)+p(each(6,i=>V(73+i*6.8,47,51)),1);
  return o+body('M0 180H180V202H0z')+p(each(7,i=>H(0,180,183+i*3))+each(30,i=>`M${n(3+i*6.1)} ${n(188+i%4*3.4)}l1.4-3l1.4 3`),.5)},
+/* white sails by the harbour, with the bridge behind */
+Australia(){let o=sun(132,58,27)+lines(3,150,3.3,1.1,.35);
+ let br='',a1='',a2='';for(let i=0;i<=22;i++){const x=-14+i*5.4,t=(x-45)/60,y=100+30*t*t,z=109+36*t*t;a1+=(i?'L':'M')+n(x)+' '+n(y);a2+=(i?'L':'M')+n(x)+' '+n(z);br+=seg(x,y,x+(i%2?5.4:-5.4),z+1)+V(x,z,140)}
+ o+=p(br,.4)+p(a1+a2,1.1)+p(H(0,108,139)+H(0,108,141.5),.9);
+ const Q=(a,b,c,t)=>[0,1].map(i=>(1-t)*(1-t)*a[i]+2*t*(1-t)*b[i]+t*t*c[i]);
+ /* a sail: a tip, a bowed front edge, a bowed back, and ribs that fan out from the tip */
+ const sail=(f,b,tx,ty,y)=>{const s=Math.sign(tx-b),w=Math.abs(f-b),h=y-ty,T=[tx,ty],cf=[f+s*w*.16,y-h*.42],cb=[b+s*w*.12,y-h*.86];
+  let d=body(`M${n(f)} ${y}Q${n(cf[0])} ${n(cf[1])} ${n(tx)} ${n(ty)}Q${n(cb[0])} ${n(cb[1])} ${n(b)} ${y}z`,1.1),r='';
+  for(let i=1;i<12;i++){const k=i/12,c=[cf[0]+(cb[0]-cf[0])*k,cf[1]+(cb[1]-cf[1])*k];r+=`M${n(tx)} ${n(ty)}Q${n(c[0])} ${n(c[1])} ${n(f+(b-f)*k)} ${y}`}
+  for(let q=1;q<7;q++){const t=q/7,A=Q(T,cf,[f,y],t),B=Q(T,cb,[b,y],t),M=[(A[0]+B[0])/2,(A[1]+B[1])/2+3*t];r+=`M${n(A[0])} ${n(A[1])}Q${n(M[0])} ${n(M[1])} ${n(B[0])} ${n(B[1])}`}
+  /* the glass mouth, in shadow behind the front edge */
+  return dark(`M${n(f)} ${y}Q${n(cf[0])} ${n(cf[1])} ${n(tx)} ${n(ty)}Q${n(f-s*w*.12)} ${n(y-h*.4)} ${n(f-s*w*.2)} ${y}z`,.4)+d+p(r,.4)};
+ o+=sail(152,122,166,118,160)+sail(134,92,152,88,160)+sail(104,52,124,58,160)+sail(66,22,82,92,160)+sail(20,44,8,126,160);
+ o+=body('M4 160H172L176 170H0z',1)+p(H(2,174,163)+H(1,175,166.5),.5)+body('M0 170H180V181H0z')+p(each(30,i=>V(3+i*6,171.5,180)),.6);
+ return o+body('M0 181H180V202H0z')+p(each(5,i=>{let d='';for(let x=-6;x<186;x+=12)d+=`${x<0?'M'+n(x+i%2*6)+' '+n(185+i*3.7):''}q3 -2.4 6 0t6 0`;return d}),.6)},
 /* iron lace */
 France(){let o=sun(52,60,26)+lines(3,166,3.3,1.1,.3);
  const cl=(x,y,s)=>`<path d="M${x} ${y}h${46*s}c${5*s} ${-8*s} ${-6*s} ${-11*s} ${-10*s} ${-7*s}c${-2*s} ${-9*s} ${-16*s} ${-9*s} ${-18*s} ${-1*s}c${-6*s} ${-6*s} ${-20*s} ${-2*s} ${-18*s} ${8*s}z" fill="var(--pp)" stroke-width=".7"/>`;o+=cl(118,52,1)+cl(6,96,.85)+cl(130,104,.7);

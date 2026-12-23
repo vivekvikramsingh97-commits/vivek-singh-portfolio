@@ -98,7 +98,7 @@ html=f'''<!DOCTYPE html>
  <svg id="roll" aria-hidden="true"></svg><div id="grab"></div>
  <div id="fix"></div>
  <section id="ask"><h2>What are you bringing?</h2><div class="row" id="row"></div></section>
- <section id="offer" aria-label="What I do" inert><p>Bring it as messy as you like. I’m open for freelance, worldwide.</p><div class="row"><a class="go" href="#/work">See all the work {AR}</a></div></section>
+ <section id="offer" aria-label="What I do" inert><p>I’m free for new projects from January, for clients anywhere. Let’s talk.</p><div class="row"><a class="go" href="#/work">See all the work {AR}</a></div></section>
 </main></div>
 <section id="picks" aria-labelledby="pkh" hidden></section>
 <main id="page" hidden></main>

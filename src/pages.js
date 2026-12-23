@@ -116,15 +116,21 @@ function project(p){
  return`<section class="s ${p.dark?'coal':'sand'} hero">${bar('',`<a href="#/work/${p.g}">${group(p.g)[1]}</a>, ${at+1}/${N}`)}<div class="r">${HR}
  <div class="rail"><h1 class="T${p.h.length>36?' lo':''}">${W(p.h)}</h1>${sky()}${list(lead)}</div><div class="hp">${art(lead,{lazy:0,pin:1})}</div>${LINE}</div>
  <dl class="r facts m">${HR}${facts.map(([k,v],i)=>`<div class="c${i?'':' f0'}"><dt class="dim">${k}</dt><dd>${v}</dd></div>`).join('').replace(/(<div class="c f0">.*?<\/div>)([\s\S]*)/,(_,a,b)=>a+`<div class="cols k${facts.length-1}">${b}</div>`)}${LINE}</dl></section>
-<section class="s ${band} say ov"><div class="r${aside?'':' one'}">${aside?`<div class="rail">${aside}</div>`:''}<div class="c"><p class="L">${p.lede}</p>${p.brief?`<dl class="brief">${['The problem','What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.brief[i]}</dd></div>`).join('')}</dl>`:''}</div>${aside?LINE:''}</div></section>
+<section class="s ${band} say ov"><div class="r${aside?'':' one'}">${aside?`<div class="rail">${aside}</div>`:''}<div class="c"><p class="L">${p.lede}</p>${p.brief?`<dl class="brief">${['The problem','What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.brief[i]}</dd></div>`).join('')}</dl>`:p.did?`<dl class="brief two">${['What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.did[i]}</dd></div>`).join('')}</dl>`:''}</div>${aside?LINE:''}</div></section>
 ${out}
 ${onward('#/'+q.id,`Next project, ${PROJECTS.indexOf(q)+1}/${N}`,q.name,'',still1(q),p.dark?'coal':'sand')}`}
 
 /* ---- the Work page. pictures slide sideways, the list on the left opens as you go ---- */
 const kept0=[];/* a project is labelled a concept when its own details say so */
 const isConcept=p=>p.meta.some(([k,v])=>k=='Type'&&/concept/i.test(v));const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* two ways to look at the work: one at a time, or all of it at once */
+const views=g=>`<span class="vw" role="group" aria-label="View"><a href="#/work"${g?'':' aria-current="true"'}>Scroll</a><a href="#/work/grid"${g?' aria-current="true"':''}>Grid</a></span>`;
+let only='';
+const grid=()=>`<h1 class="sr">Things I’ve made</h1><section class="s sand gd">${bar('work',views(1))}<div class="kinds" role="group" aria-label="Show">${[['','All'],...GROUPS.map(g=>[g[0],g[1],g[3]])].map(([k,t,s])=>`<button data-only="${k}" aria-pressed="${k==only}">${s?`<span class="lg1">${t}</span><span class="sm1">${s}</span>`:t}</button>`).join('')}</div>
+ <ul class="gi">${PROJECTS.map(p=>`<li data-g="${p.g}"${only&&only!=p.g?' hidden':''}><a href="#/${p.id}"><div class="px">${still1(p)}</div><h2 class="t">${p.name}</h2><p>${p.line}</p>${isConcept(p)?'<span class="m ck">Concept</span>':''}</a></li>`).join('')}</ul></section>`;
+const wireGrid=()=>{const B=[...document.querySelectorAll('[data-only]')];B.forEach(b=>b.onclick=()=>{only=b.dataset.only;B.forEach(c=>c.setAttribute('aria-pressed',c==b));document.querySelectorAll('.gi li').forEach(e=>e.hidden=!!only&&e.dataset.g!=only)})};
 const work=()=>`<h1 class="sr">Things I’ve made</h1><p class="sr" id="now" aria-live="polite"></p><section id="reel" aria-label="All projects, one at a time"><div class="s sand" id="st">
- ${bar('work')}<div class="ruler" role="group" aria-label="All projects">${PROJECTS.map((p,i)=>`<button data-go="${i}" title="${p.name}" aria-label="${p.name}"${i&&PROJECTS[i-1].g!=p.g?' class="gap"':''}></button>`).join('')}<b class="kn" aria-hidden="true"></b></div>
+ ${bar('work',views(0))}<div class="ruler" role="group" aria-label="All projects">${PROJECTS.map((p,i)=>`<button data-go="${i}" title="${p.name}" aria-label="${p.name}"${i&&PROJECTS[i-1].g!=p.g?' class="gap"':''}></button>`).join('')}<b class="kn" aria-hidden="true"></b></div>
  ${sky()}<nav class="c cats" aria-label="Kinds of work">${GROUPS.map(([k,t,,s])=>`<div class="gp" data-g="${k}"><button data-cat="${k}" aria-label="${t}"><span class="lg1">${t}</span><span class="sm1">${s}</span></button><ul><div>${PROJECTS.map((p,i)=>p.g==k?`${SUBS[p.id]?`<li class="m sub">${SUBS[p.id]}</li>`:''}<li><button data-go="${i}">${p.name}</button></li>`:'').join('')}</div></ul></div>`).join('')}</nav>
  <div class="win">${PROJECTS.map(p=>`<a class="it" href="#/${p.id}" tabindex="-1" draggable="false"><div class="px">${p.cover.sk?sketch(p.cover.sk):`<img data-src="${src(shot(p))}" alt="" decoding="async" draggable="false">`}</div><div class="cp"><span class="up">${p.name}</span><span class="tg">${isConcept(p)?'<span class="m ck">Concept</span>':''}<u class="m tap">Look inside</u></span></div></a>`).join('')}</div>
  ${V(1)}<p class="c n note" aria-hidden="true"></p><div class="wire" aria-hidden="true"></div><p class="c m cnt"><span class="num"></span><span class="cue">Scroll</span></p></div></section>`;
@@ -178,20 +184,21 @@ const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>
    if(c&&!c.classList.contains('act')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();e.stopPropagation();seek(o.it.indexOf(c))}});
   /* fetch the rest quietly, one by one, so jumps don't wait */
   if(!kept.length)(async()=>{for(const x of PROJECTS)if(!x.cover.sk){const i=new Image;kept.push(i);i.src=src(shot(x));await i.decode().catch(()=>{})}})()}
- return{first,seek,layout,wire,snap(i,back){if(!o)return;if(o.m){rest=cl(i??(back?at:0),0,N-1);slide(rest);active(rest,1);knob(rest);return}if(i!=null){rest=cl(i,0,N-1);scrollTo(0,rest*step())}p=target();rest=Math.round(p);draw();knob(p);active(Math.round(p),1)},refit(){const was=o.m,k=!was&&scrollY>end()+2?-1:rest;layout();if(k<0)return;if(o.m&&!was)scrollTo(0,0);this.snap(k)},on(v){live=v;if(!v){o=null;clearTimeout(nt);clearTimeout(idle)}}}})();
+ return{first,seek,layout,wire,snap(i,back){if(!o)return;if(o.m){rest=cl(i??(back?at:0),0,N-1);slide(rest);active(rest,1);knob(rest);return}if(i!=null){rest=cl(i,0,N-1);scrollTo(0,rest*step())}p=target();rest=Math.round(p);draw();knob(p);active(Math.round(p),1)},refit(){if(!o)return;const was=o.m,k=!was&&scrollY>end()+2?-1:rest;layout();if(k<0)return;if(o.m&&!was)scrollTo(0,0);this.snap(k)},on(v){live=v;if(!v){o=null;clearTimeout(nt);clearTimeout(idle)}}}})();
 
 /* ---- about, hello ---- */
 const part=(tone,h,x,k='')=>`<section class="s ${tone} say ${k}"><div class="r"><div class="rail"><h2 class="t">${h}</h2></div><div class="c">${x}</div>${LINE}</div></section>`;
-const list3=l=>`<div class="its k${l.length>3?2:3}">${l.map(([t,d])=>`<div><h3 class="h3">${t}</h3><p>${d}</p></div>`).join('')}</div>`;
+const list3=l=>`<div class="its k${l.length>3?2:3}">${l.map(([t,d,id])=>`<div><h3 class="h3">${id?`<a class="lnk" href="#/${id}">${t}</a>`:t}</h3><p>${d}</p></div>`).join('')}</div>`;
 const stamp=([c,at_,d,id,ink,ac],i)=>{const T=id?'a':'div';return`<li><${T} class="stamp" ${id?`href="#/${id}"`:''} style="--ik:${ink};--ac:${ac};--rt:${[-2.2,1.4,-1,2,-1.6][i%5]}deg">${STAMPS(c,at_,i)}<span class="n">${d}</span></${T}></li>`};
 const wall=()=>`<ul class="wall">${CLIENTS.map(([f,n,id,z])=>`<li>${id?`<a href="#/${id}" style="--z:${z}">`:`<span style="--z:${z}">`}${logo(f,n)}${id?'</a>':'</span>'}</li>`).join('')}<li class="you"><a href="#/hello"><span class="n">this one’s empty on purpose</span><span class="m">Yours?</span></a></li></ul>`;
 const about=()=>{const A=ABOUT,O=A.off;
  return`<section class="s sand ab hero">${bar('about')}<div class="r">${HR}<div class="rail"><h1 class="T">${W(A.h)}</h1>${sky()}<p class="n">${A.note}</p></div><div class="a2"><div class="c"><p class="L">${A.lede}</p><p class="bio">${A.bio}</p></div><div class="hp"><img src="img/about-tea.webp" alt="Vivek seen from behind, walking into misty tea gardens"></div></div>${LINE}</div></section>
 ${part('white','Where I’ve worked',`<ul class="jobs">${A.jobs.map(([y,w,r])=>`<li><span class="m dim">${y}</span><b class="h3">${w}</b><span>${r}</span></li>`).join('')}</ul>`)}
-<section class="s sand say pad"><div class="top"><h2 class="t">Good company</h2><p>People and places I’ve designed for.</p></div>${wall()}</section>
-<section class="s white say pad"><div class="top"><h2 class="t">Stamps so far</h2><p>Five countries, one desk in Lucknow.</p></div><ul class="stamps">${PLACES.map(stamp).join('')}</ul></section>
-<section class="s sand say pad"><div class="top"><h2 class="t">${O[0]}</h2><p>${O[1]}</p></div><ul class="snaps">${O[2].map(([f,alt,t])=>`<li><img src="img/about-${f}.webp" alt="${alt}" loading="lazy" decoding="async"><p class="n">${t}</p></li>`).join('')}</ul></section>
-${onward('#/work','Next','See the work','',still1(PROJECTS[0]),'white')}`};
+${part('sand','What it led to',list3(RESULTS))}
+<section class="s white say pad"><div class="top"><h2 class="t">Good company</h2><p>People and places I’ve designed for.</p></div>${wall()}</section>
+<section class="s sand say pad"><div class="top"><h2 class="t">Stamps so far</h2><p>Six countries, one desk in Lucknow.</p></div><ul class="stamps">${PLACES.map(stamp).join('')}</ul></section>
+<section class="s white say pad"><div class="top"><h2 class="t">${O[0]}</h2><p>${O[1]}</p></div><ul class="snaps">${O[2].map(([f,alt,t])=>`<li><img src="img/about-${f}.webp" alt="${alt}" loading="lazy" decoding="async"><p class="n">${t}</p></li>`).join('')}</ul></section>
+${onward('#/work','Next','See the work','',still1(PROJECTS[0]),'sand')}`};
 const pricing=()=>{const P=PRICE;
  return`<section class="s sand pr hero">${bar('pricing')}<div class="r">${HR}<div class="rail"><h1 class="T">${W(P.h)}</h1></div><div class="c"><p class="L">${P.lede}</p><a class="btn" href="#/hello">Ask for a price</a></div>${LINE}</div></section>
 <section class="s white say pad"><div class="top"><h2 class="t">What a project can hold</h2></div><ul class="scopes">${P.scopes.map(c=>{const p=PROJECTS.find(x=>x.id==c.like);return`<li><a href="#/${p?p.id:'hello'}"><div class="st"><h3 class="T">${c.t}</h3><p>${c.d}</p></div><ul class="in">${c.has.map(t=>`<li>${t}</li>`).join('')}</ul><div class="sh">${p?`<div class="px">${still1(p)}</div><span class="m lnk">See ${p.name}</span>`:`<div class="px mt"><div class="fr" aria-hidden="true"></div><span class="n">yours goes here</span></div><span class="m lnk">Tell me about it</span>`}</div></a></li>`}).join('')}</ul></section>
@@ -232,13 +239,13 @@ function foot(){
  $('cp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(HELLO.mail);b.textContent='Copied'}catch{getSelection().selectAllChildren($('ma'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',2200)}}
 $('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close</button></div><nav aria-label="Menu">${[['','Start'],...NAV].map(([k,t])=>`<a class="T" href="#/${k}">${t}</a>`).join('')}</nav><p class="n">pick a door</p>`;
 /* ---- six projects for someone in a hurry, right under the roll ---- */
-$('picks').innerHTML=`<div class="top"><h2 class="T" id="pkh">Short on time? Start here</h2><a class="lnk" href="#/work">See all ${N} projects</a></div><ul>${PICKS.map(([id,t])=>{const p=PROJECTS.find(x=>x.id==id);return`<li><a href="#/${id}"><div class="px">${still1(p)}</div><h3 class="t">${p.name}</h3><p>${t}</p></a></li>`}).join('')}</ul>`;
+$('picks').innerHTML=`<div class="top"><h2 class="T" id="pkh">Short on time? Start here</h2><a class="lnk" href="#/work/grid">See all ${N} projects</a></div><ul>${PICKS.map(([id,t])=>{const p=PROJECTS.find(x=>x.id==id);return`<li><a href="#/${id}"><div class="px">${still1(p)}</div><h3 class="t">${p.name}</h3><p>${t}</p></a></li>`}).join('')}</ul>`;
 foot();$('birds').innerHTML=bird(1)+bird(2);
 
 /* over a picture you can open, two small words sit next to the pointer */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('cur');let x=0,y=0,on=false,wait=0;c.textContent='look inside';
  const at=()=>{c.style.transform=`translate3d(${x>innerWidth-130?x-104:x+20}px,${y>innerHeight-60?y-40:y+20}px,0)`};
- const see=t=>{const v=!!(t&&t.closest&&t.closest('.it.act,.pic,.nxt .hp'))&&!document.querySelector('dialog[open]');if(v!=on){on=v;c.classList.toggle('on',v)}};
+ const see=t=>{const v=!!(t&&t.closest&&t.closest('.it.act,.pic,.nxt .hp,.gi .px'))&&!document.querySelector('dialog[open]');if(v!=on){on=v;c.classList.toggle('on',v)}};
  addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;x=e.clientX;y=e.clientY;at();see(e.target)},{passive:true});
  const again=()=>{if(!wait)wait=setTimeout(()=>{wait=0;see(document.elementFromPoint(x,y))},90)};
  addEventListener('scroll',again,{passive:true});addEventListener('hashchange',()=>{see(null);setTimeout(again,900)});document.documentElement.addEventListener('pointerleave',()=>see(null))}
@@ -249,11 +256,11 @@ const paintIn=p=>{for(const e of[$('page'),$('foot')]){e.classList.toggle('theme
 const spot={};let here=null;
 const parse=()=>location.hash.replace(/^#\/?/,'');
 function show(r,back,into){
- if(here!==null)spot[here]=scrollY;here=r;if(r=='about/hire')r=here='pricing';const[a,b]=r.split('/'),p=PROJECTS.find(x=>x.id==a),home=!p&&!['work','about','pricing','hello'].includes(a);
+ if(here!==null)spot[here]=scrollY;here=r;if(r=='about/hire')r=here='pricing';const[a,b]=r.split('/'),all=r=='work/grid',p=PROJECTS.find(x=>x.id==a),home=!p&&!['work','about','pricing','hello'].includes(a);
  $('track').hidden=$('picks').hidden=!home;$('page').hidden=home;$('birds').hidden=!home;OPEN.on(home);document.body.className=home?'home':'inside';$('ask2').innerHTML=U(p?p.ask:'Got something in {mind}?');$('fh').href='#/hello'+(p?'/'+p.g:'');$('foot').hidden=a=='hello';paintIn(p);
  document.title=home?'Vivek Singh | Brand, game and product designer':(p?p.name:{work:'Work',about:'About',pricing:'Pricing',hello:'Say hello'}[a])+' | Vivek Singh';
- if(!home){if(a=='hello')kind=b===undefined?null:b;$('page').innerHTML=p?project(p):a=='work'?work():a=='about'?about():a=='pricing'?pricing():hello();if(a=='hello')wireHello();reel.on(a=='work');dress();if(a=='work'){reel.layout();reel.wire()}$('page').className=(p?'themed ':'')+(back?'':into?'go enter':'go');watch()}else{$('page').innerHTML='';reel.on(false)}
- scrollTo(0,back||home?spot[r]||0:0);if(a=='work')reel.snap(!back&&b?reel.first(b):null,back);
+ if(!home){if(a=='hello')kind=b===undefined?null:b;$('page').innerHTML=p?project(p):all?grid():a=='work'?work():a=='about'?about():a=='pricing'?pricing():hello();if(a=='hello')wireHello();reel.on(a=='work'&&!all);dress();if(all)wireGrid();else if(a=='work'){reel.layout();reel.wire()}$('page').className=(p?'themed ':'')+(back?'':into?'go enter':'go');watch()}else{$('page').innerHTML='';reel.on(false)}
+ scrollTo(0,back||home?spot[r]||0:0);if(a=='work'&&!all)reel.snap(!back&&b?reel.first(b):null,back);
 }
 /* the picture you picked travels into the page it belongs to, and back again */
 let hopping=0;
@@ -268,7 +275,7 @@ const hop=async(r,back,from)=>{
  const root=document.documentElement,into=p&&!back&&from,a=into&&from.getBoundingClientRect();let to=null;
  root.classList.toggle('into',!!into);if(from)from.style.viewTransitionName='frame';
  const t=document.startViewTransition(()=>{if(from)from.style.viewTransitionName='';show(r,back,into);
-  to=p&&!back?hero():inView(document.querySelector(`.it.act[href="#/${old}"] .px`)||document.querySelector(`#track:not([hidden]) .pic.on[href="#/${old}"] i`));if(to)to.style.viewTransitionName='frame'});
+  to=p&&!back?hero():inView(document.querySelector(`.it.act[href="#/${old}"] .px,.gi a[href="#/${old}"] .px`)||document.querySelector(`#track:not([hidden]) .pic.on[href="#/${old}"] i`));if(to)to.style.viewTransitionName='frame'});
  t.ready.then(()=>{if(!into||!to)return;const b=to.getBoundingClientRect(),M=(x,y,w,h)=>({transform:`translate(${x}px,${y}px)`,width:w+'px',height:h+'px'});
   root.animate([M(a.left,a.top,a.width,a.height),M(b.left,b.top,b.width,b.height)],{duration:900,easing:'cubic-bezier(.7,0,.16,1)',fill:'both',pseudoElement:'::view-transition-group(frame)'})}).catch(()=>{});
  t.finished.catch(()=>{}).then(()=>{if(to)to.style.viewTransitionName='';if(me===hopping)root.classList.remove('into')})};
