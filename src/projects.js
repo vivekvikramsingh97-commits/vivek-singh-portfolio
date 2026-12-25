@@ -6,10 +6,10 @@ const F=(n,alt,notes=[],o={})=>({k:'f',n,alt,notes,...o}),K=(n,alt,notes=[],o={}
 
 /* the four kinds of work: key, full name, what it covers, and a short name for phones */
 const GROUPS=[
- ['brand','Brand Design','Names, marks and what they’re printed on.','Brand'],
- ['story','Editorial Design','Books, reports, posters and research.','Editorial'],
- ['game','Game Design','Board and card games.','Games'],
- ['product','Product Design','AI tools, apps and platforms.','Product']];
+ ['brand','Brand design','Names, marks and what they’re printed on.','Brand'],
+ ['story','Editorial design','Books, reports, posters and research.','Editorial'],
+ ['game','Game design','Board and card games.','Games'],
+ ['product','Product design','AI tools, apps and platforms.','Product']];
 /* small headings inside a long list: the project each one starts at */
 const SUBS={zbrain:'AI',squirrel:'Apps and platforms'};
 /* the handwritten line you see when a frame gets bigger on the Work page */
@@ -277,27 +277,38 @@ const PROJECTS=[
   {h:'The bird sees you out',p:'',rows:[['x_nai_bag']],l:[['x_nai_bag','A cream shopping bag with a large green peacock running off its edge, beside a monstera leaf']]}],
  ask:'Have a brand that needs to look after itself?'},
 
-{id:'remindful-care',g:'brand',name:'Remindful Care',line:'A thought, caught before it falls',ac:'#c23a00',cover:['x_rc_film'],film:['remindful-care-loop','x_rc_start'],
+{id:'remindful-care',g:'brand',name:'Remindful Care',line:'A thought, caught before it falls',ac:'#c23a00',cover:['x_rc_cover'],film:['remindful-care-loop','x_rc_start'],
  h:'A brand that reminds you {gently}',
  lede:'Remindful Care helps families look after the people they love, from wherever they are. Its logo starts as a thought about to slip away.',
  meta:[['Role','Brand designer'],['For','Elders and their families'],['Scope','Identity, logo motion, guidelines, launch campaign'],['Year','2026']],
  /* book: a folder of spreads and how many there are. src/brand.js opens it */
  book:['brand/book/',41],
- s:[F('x_rc_start','The Remindful Care logo film: a falling dot is caught by a line, the line becomes waves, and the waves become a person',[],{film:'remindful-care-loop'}),
- F('x_rc_logo','The Remindful Care logo on midnight navy'),
- F('x_rc_couple','An older couple in black and white, sharing a phone, with a ribbon of orange light around them'),
- F('x_rc_water','A woman raising a glass of water, joined to her daughter by a ribbon of light'),
- F('x_rc_type','The two typefaces: Playfair Display in ivory and orange, and Albert Sans in navy'),
- F('x_rc_board','A post: a departure board where the only thing on time is Mom’s morning medicine'),
- F('x_rc_busy','A post: a woman in a navy coat on apricot, with the line Stay on track, even on busy days'),
- F('x_rc_thanks','A post: the words thank you stitched in an embroidery hoop')],
+ s:[F('x_rc_start','The Remindful Care logo film: a falling dot is caught by a line, the line becomes waves, and the waves become a person',[],{film:'remindful-care-loop'})],
+ story:[
+  {h:'Care you can see',p:'One ribbon of warm light. It joins two people, or a person and their phone, however far apart they are.',
+   rows:[['x_rc_hands'],['x_rc_couple','x_rc_water','x_rc_glow']],
+   l:[['x_rc_hands','Two clasped hands in black and white on navy, wrapped in a ribbon of orange light'],['x_rc_couple','An older couple in black and white, sharing a phone, with a ribbon of orange light around them'],['x_rc_water','A woman raising a glass of water, joined to her daughter by a ribbon of light'],['x_rc_glow','Folded hands on a table in the sun, joined to a phone by a thin line of light']]},
+  {h:'Older, not fragile',p:'No hospitals and no pity. Just people with plans, in golden light.',
+   rows:[['x_rc_swim','x_rc_garden','x_rc_window']],
+   l:[['x_rc_swim','A woman in a red cap laughing as she walks out of a lake at sunrise'],['x_rc_garden','A woman checking her phone beside her tomato plants'],['x_rc_window','A man with a mug and a phone, seen through a lit kitchen window at night']]},
+  {h:'One mark, many waves',p:'The waves in the logo grow into a pattern. On a phone, they shrink to an icon.',
+   rows:[['x_rc_logo'],['x_rc_waves','x_rc_icon']],
+   l:[['x_rc_logo','The Remindful Care logo on midnight navy'],['x_rc_waves','Ivory waves repeating across warm apricot'],['x_rc_icon','The Remindful Care icon on a phone’s home screen']]},
+  {h:'A day, drawn by hand',p:'Tablets, water, a family call. Small reminders in a warm room.',
+   rows:[['x_rc_draw1'],['x_rc_draw2','x_rc_draw3']],
+   l:[['x_rc_draw1','A drawing of a woman pouring tea, with a reminder for her morning medication'],['x_rc_draw2','A drawing of a woman with a crossword and a glass of water, a cat asleep at her feet'],['x_rc_draw3','A drawing of a woman on a family call beside a small Christmas tree']]},
+  {h:'Quiet in the app',p:'The same calm colours. Orange only where you need to press.',
+   rows:[['x_rc_app']],l:[['x_rc_app','Three screens of the Remindful Care app: welcome, add a reminder, and the list of reminders']]},
+  {h:'Many posts, one voice',p:'One headline, one human moment, one spark of orange.',
+   rows:[['x_rc_board','x_rc_busy','x_rc_thanks'],['x_rc_morning','x_rc_year','x_rc_sock']],
+   l:[['x_rc_board','A post: a departure board where the only thing on time is Mom’s morning medicine'],['x_rc_busy','A post: a woman in a navy coat on apricot, with the line Stay on track, even on busy days'],['x_rc_thanks','A post: the words thank you stitched in an embroidery hoop'],['x_rc_morning','A post: 8 AM, start the day right, with a woman pouring tea'],['x_rc_year','A post: Resolutions fade by February. Reminders don’t'],['x_rc_sock','A post: Christmas stockings by a fire, with a phone in the one marked Mom']]}],
  ask:'Need a brand people can follow?'},
 
 /* ---------------- worlds ---------------- */
 {id:'ranbhoomi',g:'game',name:'Ranbhoomi',line:'The Mahabharata, on a table',ac:'#c9421f',cover:['img_26-277'],film:['ranbhoomi-loop','x_rb_loop',94.4],
  h:'The Mahabharata, on a {table.}',
  lede:'Ranbhoomi Kurukshetra is a strategy board game that replays an epic war. You take a side and roll. Land well and you charge ahead. Land badly and you fall back, lose a turn, or lose the war.',
- meta:[['Role','Art director, brand identity'],['Client','Sutradhar'],['Team','Akash Rajan, Rushank Ballal'],['Award','DNA Paris 2024'],['Year','2024']],
+ meta:[['Role','Art director, brand identity'],['Client','Sutradhar'],['Team','Akash Rajan, Rushank Ballal'],['Award','<a class="lnk" href="https://dna.paris/social/zoom.php?eid=71-92123-24" target="_blank" rel="noopener">DNA Paris 2024</a>'],['Year','2024']],
  s:[F('img_26-277','The Ranbhoomi box standing on a carved stone ledge',[[.665,.3,'a chariot wheel, mid-battle']]),
  T('A battlefield you can fold away','I designed every piece you touch: the board, the cards, the tokens, the rule book and the box. The board is an isometric battlefield, so the path climbs and drops like real ground.'),
  F('x_rb_board-top','The board from above with card decks laid out around it',[[.76,.44,'the path climbs like real ground'],[.785,.755,'blame the dice']],{c:[0,.08,1,.92]}),
@@ -398,7 +409,15 @@ const PRICE={h:'Every project gets its own {price}',lede:'I take on whole projec
  steps:[['We talk','You tell me the problem. I ask a lot of questions.'],['We scope it','I write down what’s included, what isn’t and how long it takes.'],['You get one price','Fixed, and split into stages. Nothing starts until you’re happy with it.'],['We make it','You see rough ideas early, then the good one, finished and handed over.']],
  moves:[['How much there is','More pieces to design means more time.'],['How soon','A rush means moving other work.'],['How clear it is','A fuzzy idea needs some thinking first.'],['Who’s involved','More people to agree means more rounds.']],
  know:[['How long it takes','CipherStar took a month. MDM Copilot took two.'],['Staying on','I can also join your team by the month while the product grows.'],['When and where','I’m free from January 2027. I work from Lucknow, on India time, which overlaps with mornings in Europe.'],['Got a budget?','Share the number early, and we’ll shape the scope around it.']]};
-const PRAISE=[['Ranbhoomi Kurukshetra Board game is the easiest way to introduce Mahabharata to kids.','Renu Bisht, verified Amazon buyer']];
+/* what people say about the things, not about me: [words, who, where it was said, link text] */
+const PRAISE=[['“Ranbhoomi Kurukshetra Board game is the easiest way to introduce Mahabharata to kids.”','Renu Bisht, verified Amazon buyer','https://dna.paris/social/zoom.php?eid=71-92123-24','Ranbhoomi, winner at DNA Paris'],
+ ['“Now I know my mom took her medication daily, thanks to Remindful Care.”','Andrew R, a son who uses the app','https://www.remindfulcare.com/','Remindful Care'],
+ ['“Every school should have this.”','A teacher, on the Squirrel programme','https://squirreledu.co/','Squirrel'],
+ ['4.9 stars from 395 Google reviews','A salon in Lucknow, as of December 2026','https://share.google/2Lnl7RGj8BJkK2qx6','The Nai and Company']];
+/* where each thing lives in the real world: [address, words, label if it isn't 'See it live'] */
+const LIVE={uvvis:['https://www.uvvisindia.com/','uvvisindia.com'],squirrel:['https://squirreledu.co/','squirreledu.co'],'remindful-care':['https://www.remindfulcare.com/','remindfulcare.com'],remindful:['https://www.remindfulcare.com/','remindfulcare.com'],'the-nai':['https://share.google/2Lnl7RGj8BJkK2qx6','On Google','Find it'],vidhi:['https://vidhilegalpolicy.in/research/holding-healthcare-providers-accountable-consumer-civil-and-criminal-mechanisms/','On Vidhi’s website','Read it'],zbrain:['https://zbrain.ai/','zbrain.ai'],xplr:['https://www.thehackettgroup.com/ai-xplr/','thehackettgroup.com']};
+/* the brand and the app are one job in two parts */
+const KIN={'remindful-care':['remindful','The brand is half of it. The app is the other half.','See the app'],remindful:['remindful-care','The app has a brand behind it, with its own light.','See the brand']};
 const HELLO={h:'Say {hello}',lede:'I’m free from January 2027. A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',behance:'https://www.behance.net/vivekvikramsingh',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
  kinds:[['A brand','brand'],['A book or report','story'],['A game','game'],['A product','product'],['Not sure yet','']]};
 /* the short version at the top of every UX case study: the problem, what I did, how it turned out */

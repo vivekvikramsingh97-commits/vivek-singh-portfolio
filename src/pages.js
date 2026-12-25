@@ -100,7 +100,6 @@ const ROWS={
  uvvis:[['x_uv_cards'],['x_uv_logo','x_uv_dots-blue'],['x_uv_badge','x_uv_letterhead']],
  spectrum:[['x_sp_signage'],['x_sp_stationery',['x_sp_logo','x_sp_product']],['x_sp_campaign'],['x_sp_brochure']],
  deerupt:[['x_de_poster'],[['x_de_logotype','x_de_totes'],'x_de_social'],['de-tee.jpg']],
- 'remindful-care':[['x_rc_logo'],['x_rc_couple','x_rc_water'],['x_rc_type'],['x_rc_board','x_rc_busy','x_rc_thanks']],
  'rise-up-baby':[['x_pp_can-hand'],['pp-pop.jpg','pp-street.jpg'],['x_pp_compare'],['x_pp_billboard',['x_pp_shelter','x_pp_hoodie']]],
  'pop-the-bubble':[['x_pb_spread-data','x_pb_spread-hex'],['x_pb_caps'],['x_pb_stage1','x_pb_stage3']],
  vidhi:[['x_vd_chapter'],[['x_vd_spread-2','x_vd_spread-3'],'x_vd_spread-1'],['x_vd_covers-spread']],
@@ -129,6 +128,8 @@ const study=s=>{const L=[];for(const x of s)x.k=='t'?L.push({h:x.h,p:x.p,l:[]}):
  const put=(l,k)=>l.length?`<section class="s white cs ${k}">${l.map(c=>`<article class="cc"><header><h2 class="t">${c.h}</h2><p class="bd">${c.p}</p></header>${c.l.map(fig).join('')}</article>`).join('')}</section>`:'';
  return put(L.filter(c=>c.l.length),'')+put(L.filter(c=>!c.l.length),'end')};
 /* ---- a project. words live on the left, pictures on the right, and one pencil line runs between them ---- */
+/* two halves of one job point at each other */
+const kin=p=>{const[id,t,b]=KIN[p.id],q=PROJECTS.find(x=>x.id==id);return`<section class="s white kin"><a href="${LK}${id}"><div class="px">${still1(q)}</div><div class="c"><h2 class="T">${t}</h2><span class="btn">${b}</span></div></a></section>`};
 function project(p){
  const at=PROJECTS.indexOf(p),q=PROJECTS[(at+1)%N],nda=(p.note||'').includes('private'),lead=p.s[0],band='th',tone=p.dark?['dk','coal']:['white','tint'];
  /* pictures first, then the kind words and the numbers at the very end */
@@ -136,29 +137,29 @@ function project(p){
  const cs=CASES[p.id],out=cs?CS.page(cs):p.brief?study(rest):p.story?ST(p):gallery(p,flat)+rest.map(x=>
   x.k=='n'?`<section class="s ${band} nums"><div class="r one"><div class="cols k${x.l.length}">${x.l.map(y=>`<div class="c"><b${y[0].length>6?' class="lg"':''}>${y[0]}</b><p>${y[1]}</p></div>`).join('')}</div></div></section>`:
   x.k=='q'?`<section class="s ${tone[1]} say"><div class="r one"><blockquote class="c"><p class="L">“${x.q}”</p><p class="m dim">${x.by}</p></blockquote></div></section>`:'').join('');
- const facts=[['Project',p.name],...(cs?cs.meta:p.meta)],aside=(FROM[p.id]?logo(...FROM[p.id],'cl'):'')+(p.note?`<p class="${nda?'n':'m dim'} nb">${p.note}</p>`:'');
+ const facts=[['Project',p.name],...(cs?cs.meta:p.meta),...(LIVE[p.id]?[[LIVE[p.id][2]||'See it live',`<a class="lnk" href="${LIVE[p.id][0]}" target="_blank" rel="noopener">${LIVE[p.id][1]}</a>`]]:[])],aside=(FROM[p.id]?logo(...FROM[p.id],'cl'):'')+(p.note?`<p class="${nda?'n':'m dim'} nb">${p.note}</p>`:'');
  return`${cs?'<div class="ux">':''}<section class="s ${p.dark?'coal':'sand'} hero">${bar('',`<a href="${LK}work/${p.g}">${group(p.g)[1]}</a>, ${at+1}/${N}`)}<div class="r">${HR}
  <div class="rail"><h1 class="T${p.h.length>36?' lo':''}">${W(p.h)}</h1>${sky()}${list(lead)}</div><div class="hp">${art(lead,{lazy:0,pin:1})}</div>${LINE}</div>
  <dl class="r facts m${cs?' six':''}">${HR}${facts.map(([k,v],i)=>`<div class="c${i?'':' f0'}"><dt class="dim">${k}</dt><dd>${v}</dd></div>`).join('').replace(/(<div class="c f0">.*?<\/div>)([\s\S]*)/,(_,a,b)=>a+`<div class="cols k${facts.length>5?3:facts.length-1}">${b}</div>`)}${LINE}</dl></section>
-<section class="s ${band} say ov"><div class="r${aside?'':' one'}">${aside?`<div class="rail">${aside}</div>`:''}<div class="c">${cs?`<p class="m dim">${cs.crumb.filter(Boolean).join('. ')}</p><p class="L">${cs.tag}</p><p class="lede2">${cs.lede}</p>`:`<p class="L">${p.lede}</p>`}${cs?'':p.brief?`<dl class="brief">${['The problem','What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.brief[i]}</dd></div>`).join('')}</dl>`:p.did?`<dl class="brief two">${['What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.did[i]}</dd></div>`).join('')}</dl>`:''}</div>${aside?LINE:''}</div></section>
-${out}${p.book?BK.door(p):''}
+<section class="s ${band} say ov"><div class="r${aside?'':' one'}">${aside?`<div class="rail">${aside}</div>`:''}<div class="c">${cs?`<p class="m dim">${cs.crumb.filter(Boolean).join('. ')}</p><p class="L">${cs.tag}</p><p class="lede2">${cs.lede}</p>`:`<p class="L">${p.lede}</p>`}${KIN[p.id]?`<p class="kl"><a class="lnk" href="${LK}${KIN[p.id][0]}">${KIN[p.id][2]}</a></p>`:''}${cs?'':p.brief?`<dl class="brief">${['The problem','What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.brief[i]}</dd></div>`).join('')}</dl>`:p.did?`<dl class="brief two">${['What I did','How it turned out'].map((h,i)=>`<div><dt class="m">${h}</dt><dd>${p.did[i]}</dd></div>`).join('')}</dl>`:''}</div>${aside?LINE:''}</div></section>
+${out}${p.book?BK.door(p):''}${KIN[p.id]?kin(p):''}
 ${onward(LK+q.id,`Next project, ${PROJECTS.indexOf(q)+1}/${N}`,q.name,'',still1(q),p.dark?'coal':'sand')}${cs?'</div>':''}`}
 
 /* ---- the Work page. pictures slide sideways, the list on the left opens as you go ---- */
-const kept0=[];/* a project is labelled a concept when its own details say so */
+const kept0=[];
 const TITLE=a=>{const p=PROJECTS.find(x=>x.id==a),o={work:'Work',about:'About',pricing:'Pricing',hello:'Say hello'};return p?`${p.name.replace('!','')}: ${p.line} | Vivek Singh`:o[a]?o[a]+' | Vivek Singh':'Vivek Singh | Brand, game and product designer'};
-const isConcept=p=>p.meta.some(([k,v])=>k=='Type'&&/concept/i.test(v));const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* two ways to look at the work, as two little pencil icons at the foot of the list: one at a time, or all of it at once */
 const views=g=>{const I=d=>`<svg viewBox="0 0 26 22" aria-hidden="true">${d}</svg>`,b=(x,y,w,h)=>`<path d="M${x-.4} ${y+.5}L${x+w+.6} ${y}L${x+w} ${y+h+.5}L${x} ${y+h}L${x+.3} ${y-.6}"/>`;
  return`<div class="vw" role="group" aria-label="View"><a href="${LK}work" title="One at a time" aria-label="One at a time"${g?'':' aria-current="true"'}>${I(b(6.5,3,13,16)+'<path d="M2.300 6L2 16.300M23.800 5.700L24 16"/>')}</a><a href="${LK}work/grid" title="All at once" aria-label="All at once"${g?' aria-current="true"':''}>${I(b(4,2.5,7.4,7)+b(14.8,2.5,7.4,7)+b(4,12.6,7.4,7)+b(14.8,12.6,7.4,7))}</a></div>`};
 let only='';
 const grid=()=>`<h1 class="sr">Things I’ve made</h1><section class="s sand gd">${bar('work')}<div class="gs"><div class="fil" role="group" aria-label="Show">${[['','All work','All'],...GROUPS.map(g=>[g[0],g[1],g[3]])].map(([k,t,s])=>`<button data-only="${k}" aria-pressed="${k==only}"><span class="lg1">${t}</span><span class="sm1">${s}</span></button>`).join('')}</div></div>${V(1)}
- <ul class="gi">${PROJECTS.map(p=>`<li data-g="${p.g}"${only&&only!=p.g?' hidden':''}><a href="${LK}${p.id}"><div class="px">${still1(p)}</div><h2 class="t">${p.name}</h2><p>${p.line}</p>${isConcept(p)?'<span class="m ck">Concept</span>':''}</a></li>`).join('')}</ul>${views(1)}</section>`;
+ <ul class="gi">${PROJECTS.map(p=>`<li data-g="${p.g}"${only&&only!=p.g?' hidden':''}><a href="${LK}${p.id}"><div class="px">${still1(p)}</div><h2 class="t">${p.name}</h2><p>${p.line}</p></a></li>`).join('')}</ul>${views(1)}</section>`;
 const wireGrid=()=>{const B=[...document.querySelectorAll('[data-only]')];B.forEach(b=>b.onclick=()=>{only=b.dataset.only;B.forEach(c=>c.setAttribute('aria-pressed',c==b));document.querySelectorAll('.gi li').forEach(e=>e.hidden=!!only&&e.dataset.g!=only);if(scrollY>0)scrollTo(0,0);dress()})};
 const work=()=>`<h1 class="sr">Things I’ve made</h1><p class="sr" id="now" aria-live="polite"></p><section id="reel" aria-label="All projects, one at a time"><div class="s sand" id="st">
  ${bar('work')}<div class="ruler" role="group" aria-label="All projects">${PROJECTS.map((p,i)=>`<button data-go="${i}" title="${p.name}" aria-label="${p.name}"${i&&PROJECTS[i-1].g!=p.g?' class="gap"':''}></button>`).join('')}<b class="kn" aria-hidden="true"></b></div>
  ${sky()}<nav class="c cats" aria-label="Kinds of work">${GROUPS.map(([k,t,,s])=>`<div class="gp" data-g="${k}"><button data-cat="${k}" aria-label="${t}"><span class="lg1">${t}</span><span class="sm1">${s}</span></button><ul><div>${PROJECTS.map((p,i)=>p.g==k?`${SUBS[p.id]?`<li class="m sub">${SUBS[p.id]}</li>`:''}<li><button data-go="${i}">${p.name}</button></li>`:'').join('')}</div></ul></div>`).join('')}</nav>
- <div class="win">${PROJECTS.map(p=>`<a class="it" href="${LK}${p.id}" tabindex="-1" draggable="false"><div class="px">${p.film?filmBox(p.film[0],p.film[1],'',1,p.film[2]):p.cover.sk?sketch(p.cover.sk):`<img data-src="${src(shot(p))}" alt="" decoding="async" draggable="false">`}</div><div class="cp"><span class="up">${p.name}</span><span class="tg">${isConcept(p)?'<span class="m ck">Concept</span>':''}<u class="m tap">Look inside</u></span></div></a>`).join('')}</div>
+ <div class="win">${PROJECTS.map(p=>`<a class="it" href="${LK}${p.id}" tabindex="-1" draggable="false"><div class="px">${p.film?filmBox(p.film[0],p.film[1],'',1,p.film[2]):p.cover.sk?sketch(p.cover.sk):`<img data-src="${src(shot(p))}" alt="" decoding="async" draggable="false">`}</div><div class="cp"><span class="up">${p.name}</span><span class="tg"><u class="m tap">Look inside</u></span></div></a>`).join('')}</div>
  ${V(1)}<p class="c n note" aria-hidden="true"></p><div class="wire" aria-hidden="true"></div><p class="c m cnt"><span class="num"></span><span class="cue">Scroll</span></p>${views(0)}</div></section>`;
 const reel=(()=>{const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),qa=(s,e=document)=>[...e.querySelectorAll(s)];
  let live=false,o=null,at=0,p=0,rest=0,touch=0,tick=0,last=0,idle=0,nt=0,notch=null,W=[],K=[],held=0;const kept=[];
@@ -232,12 +233,14 @@ ${part('sand','How we get to a price',list3(P.steps))}
 ${part('white','What moves the price',list3(P.moves))}
 ${part('sand','Good to know',list3(P.know))}
 <section class="s white say pad"><div class="top"><h2 class="t">You’d be in good company</h2></div>${wall()}</section>
-${PRAISE.map(([q,by])=>`<section class="s sand say"><div class="r one"><blockquote class="c"><p class="L">“${q}”</p><p class="m dim">${by}</p></blockquote></div></section>`).join('')}`};
+<section class="s sand say pad"><div class="top"><h2 class="t">From people who use the work</h2></div><ul class="prz">${PRAISE.map(([q,by,u,l])=>`<li><p class="L">${q}</p><p class="m dim">${by}</p><a class="m lnk" href="${u}"${u[0]=='h'?' target="_blank" rel="noopener"':''}>${l}</a></li>`).join('')}</ul></section>`};
 let kind='';
-const hello=()=>`<section class="s sand he hero">${bar('hello')}<div class="r">${HR}<div class="rail"><h1 class="T">${W(HELLO.h)}</h1>${sky()}<div class="alt"><p class="n">or skip the form</p><p><a class="lnk" href="mailto:${HELLO.mail}" target="_blank" rel="noopener">${HELLO.mail}</a></p><p><a class="lnk" href="${HELLO.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p><p><a class="lnk" href="${HELLO.behance}" target="_blank" rel="noopener">Behance</a></p></div></div>
+/* every email link opens with a short letter already written. whatever you typed or picked goes into it */
+const mailto=(k,msg)=>{k=k||'';msg=msg||'';if(k=='Not sure yet')k='Something I’m not sure about yet';const t=['Hi Vivek,','',msg||'I saw your work on makewithvivek.com, and I’d like to talk about a project.','','What it is: '+k,...(msg?[]:['What I need: ']),'When I need it: ','Rough budget: ','','Thanks,',''];return`mailto:${HELLO.mail}?subject=${encodeURIComponent('A project for you')}&body=${encodeURIComponent(t.join('\r\n'))}`};
+const hello=()=>`<section class="s sand he hero">${bar('hello')}<div class="r">${HR}<div class="rail"><h1 class="T">${W(HELLO.h)}</h1>${sky()}<div class="alt"><p class="n">or skip the form</p><p><a class="lnk" href="${mailto()}" target="_blank" rel="noopener">${HELLO.mail}</a></p><p><a class="lnk" href="${HELLO.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p><p><a class="lnk" href="${HELLO.behance}" target="_blank" rel="noopener">Behance</a></p></div></div>
  <div class="c form"><p class="L">${HELLO.lede}</p><p class="m" id="kl">What is it?</p><div class="kinds" role="group" aria-labelledby="kl">${HELLO.kinds.map(([t,k])=>`<button data-kind="${t}" aria-pressed="${kind===k}">${t}</button>`).join('')}</div>
  <textarea id="msg" aria-label="Your message" placeholder="So, I have this idea…"></textarea><a class="btn" id="send" target="_blank" rel="noopener">Open it in your email</a></div>${LINE}</div></section>`;
-function wireHello(){const up=()=>{const k=document.querySelector('[data-kind][aria-pressed=true]');$('send').href=`mailto:${HELLO.mail}?subject=${encodeURIComponent('Hello, Vivek'+(k?'. '+k.dataset.kind:''))}&body=${encodeURIComponent($('msg').value)}`};
+function wireHello(){const up=()=>{const k=document.querySelector('[data-kind][aria-pressed=true]');$('send').href=mailto(k&&k.dataset.kind,$('msg').value.trim())};
  document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-kind]').forEach(c=>c.setAttribute('aria-pressed',c==b));up()});$('msg').oninput=up;up()}
 
 /* ---- pencil work: rules, little squares, colouring in, and the lines from each note ---- */
@@ -259,7 +262,7 @@ const watch=()=>{document.querySelectorAll('#page .pc,#page .nt,#page .say,#page
 /* ---- the footer: one question, one address, one line of links ---- */
 function foot(){
  const A=(h,t)=>`<a href="${h}"${h.startsWith(LK)?'':' target="_blank" rel="noopener"'}>${t}</a>`;
- $('foot').innerHTML=`<div class="foot-t"><h2 class="T" id="ask2"></h2><div class="acts"><a class="btn" href="${LK}hello" id="fh">Say hello</a><a class="ma" href="mailto:${HELLO.mail}" target="_blank" rel="noopener" id="ma">${HELLO.mail}</a><button class="m" id="cp">Copy</button></div></div>
+ $('foot').innerHTML=`<div class="foot-t"><h2 class="T" id="ask2"></h2><div class="acts"><a class="btn" href="${LK}hello" id="fh">Say hello</a><a class="ma" href="${mailto()}" target="_blank" rel="noopener" id="ma">${HELLO.mail}</a><button class="m" id="cp">Copy</button></div></div>
 <div class="foot-b m"><span>© ${new Date().getFullYear()} Vivek Singh<span class="ck0" id="clk"></span></span><nav aria-label="Footer">${NAV.slice(0,3).map(([k,t])=>A(LK+k,t)).join('')}${A(HELLO.behance,'Behance')}${A(HELLO.linkedin,'LinkedIn')}</nav><button id="up">Back to top</button></div>`;
  const clk=()=>$('clk').textContent='Lucknow '+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date);clk();setInterval(clk,15000);
  $('up').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
@@ -284,6 +287,8 @@ const paintIn=p=>{for(const e of[$('page'),$('foot')]){e.classList.toggle('theme
 /* on phones, long rows are swiped. a thin line under each shows how far along you are */
 const strips=()=>document.querySelectorAll('.ux .case :is(.fgs,.cmps,.in0,.pile,.who:not(.one),.loop,.tr0,.otw),.stamps,.snaps').forEach(e=>{const n=e.children.length;if(n<2)return;const s=document.createElement('div');s.className='stp';s.setAttribute('aria-hidden','true');s.innerHTML=`<span>1/${n}</span><u><i style="width:${100/n}%"></i></u>`;e.after(s);if(innerWidth<=760){e.tabIndex=0;e.setAttribute('role','group')}
  const t=s.firstChild,b=s.querySelector('i');e.addEventListener('scroll',()=>{const q=Math.min(1,Math.max(0,e.scrollLeft/Math.max(1,e.scrollWidth-e.clientWidth)));t.textContent=`${Math.round(q*(n-1))+1}/${n}`;b.style.transform=`translateX(${q*(n-1)*100}%)`},{passive:true})});
+/* point at a project and its first picture starts to load, so the page is ready when you land */
+{const had=new Set,warm=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const p=PROJECTS.find(x=>a.getAttribute('href')==LK+x.id);if(!p||had.has(p.id))return;had.add(p.id);const n=(p.s[0]&&p.s[0].n)||shot(p);if(n)new Image().src=src(n)};addEventListener('pointerover',warm,{passive:true});addEventListener('focusin',warm)}
 /* ---- moving between pages ---- */
 const spot={};let here=null;
 const parse=()=>REAL?location.pathname.slice(1).replace(/\.html$/,''):location.hash.replace(/^#\/?/,'');
@@ -353,16 +358,15 @@ show(parse());
  L.innerHTML=`<div class="lf"><p class="no"><span>1</span><svg viewBox="0 0 120 76" aria-hidden="true"><path d="M20 44C10 14 48 4 74 8C108 12 118 34 104 52C88 72 34 72 20 52C10 36 26 14 58 10" /></svg></p><svg class="film" viewBox="-6 -6 612 412" aria-hidden="true"><path d="M0 0H600V50H0zM0 350H600V400H0z" fill="var(--fm)"/><path d="${hatch}" stroke="var(--fe)" stroke-width="2.4" opacity=".55"/><path d="${holes}" fill="var(--paper)"/><path class="zig" pathLength="1" d="${zig}"/><path d="${box(2,1,596,398,3)}${box(10,54,580,292,4)}${box(12,52,576,296,5)}" stroke="var(--fe)" stroke-width="2.6"/></svg><p class="say"></p></div><p class="m"><span>0%</span></p>`;
  const zg=L.querySelector('.zig'),no=L.querySelector('.no span'),say=L.querySelector('.say'),pc=L.querySelector('.m span'),lines=['finding the roll','sharpening the pencils','developing the pictures','looking for no. 25'];
  document.fonts.load('40px "Reenie Beanie"').catch(()=>{}).then(()=>L.classList.add('ready'));setTimeout(()=>L.classList.add('ready'),1500);
- let got=0,p=0,line=-1,over=false;/* only the roll's own pictures hold the door. the rest arrive quietly afterwards, three at a time */
- const now=PRE.filter(u=>!u.startsWith('img/')),lean=now.length,rest=PRE.filter(u=>u.startsWith('img/'));
+ let got=0,p=0,line=-1,over=false;/* only the roll's own pictures hold the door. every other page fetches its own when you get there */
+ const now=PRE,lean=now.length;
  now.forEach(u=>{const i=new Image;i.onload=i.onerror=()=>got++;i.src=IM+u;kept0.push(i)});
- const quiet=()=>{const u=rest.shift();if(!u)return;const i=new Image;i.onload=i.onerror=quiet;i.src=IM+u;kept0.push(i)},later=()=>{if(!(navigator.connection&&navigator.connection.saveData))for(let k=0;k<3;k++)quiet()};
  const least=seen?500:1800,most=12000;
  const write=t=>{say.textContent=t;say.style.animation='none';say.offsetWidth;say.style.animation=''};
  /* one click lets the sound play, so the door waits a moment for it. scrolling, or just waiting, opens it too */
  const open=()=>{if(over)return;over=true;if(!snd.on||snd.live){write('come on in');enter();return}
   write((matchMedia('(pointer:coarse)').matches?'tap':'click')+' to come in');let gone=false;const evs=['pointerup','click','keydown','wheel'],inn=e=>{if(gone)return;gone=true;if(e&&e.type!='wheel')snd.play('shutter');clearTimeout(wait);evs.forEach(e=>removeEventListener(e,inn));seen=1;enter()},wait=setTimeout(inn,5000);evs.forEach(e=>addEventListener(e,inn,{passive:true}))};
- const enter=()=>{later();setTimeout(()=>{root.classList.remove('loading');film.sync();under.forEach(e=>e.inert=false);OPEN.pull();L.classList.add('out');setTimeout(()=>L.remove(),700)},seen?150:650)};
+ const enter=()=>{setTimeout(()=>{root.classList.remove('loading');film.sync();under.forEach(e=>e.inert=false);OPEN.pull();L.classList.add('out');setTimeout(()=>L.remove(),700)},seen?150:650)};
  const step=()=>{const t=performance.now()-T0,want=t>most?1:Math.min(got/lean,t/least);p+=(want-p)*.16;if(want==1&&p>.985)p=1;
   zg.style.strokeDashoffset=1-p;no.textContent=1+Math.floor(p*23);pc.textContent=Math.round(p*100)+'%';
   const l=Math.min(3,Math.floor(p*4.7));if(l!=line&&p<1){line=l;say.textContent=lines[l];say.style.animation='none';say.offsetWidth;say.style.animation=''}

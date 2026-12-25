@@ -19,14 +19,14 @@ r("const hq=m?33:min(W*.038,H*.06,50),mk=marks.length;","")
 # the quote, the hello and the nudge sit still on top, while the film runs underneath
 a=js.index("+`<h1 style");c=js.index("+(m?note(mid(8)-fw*.44");js=js[:a]+js[c:]
 r(";\n $('ask').style.top=",""";
- $('fix').innerHTML=`<h1 class="first on" style="left:${pad}px;top:${qt}px;width:${big?hq*17.6:W-2*pad}px;font-size:${hq}px">“To see behind walls, draw closer, to find each other, and to feel.”<cite>from The Secret Life of Walter Mitty</cite></h1><div class="first on hey" style="left:${pad}px;width:${W-2*pad}px;top:${ls?H-70:m?foot:y0+T/2+A+(big?30:40)}px"><p>I’m Vivek. I help startups turn a fuzzy idea into a brand, a game or a product.</p><p class="cray">winner of DNA Paris 2024, with 20+ clients from Microsoft to Hackett to DK</p></div><button class="hand on" id="hint" style="${big?`left:${W*.82}px;width:${W*.18-pad}px;top:${y0}px`:`${m?'left':'right'}:${pad}px;top:${ls?qt+30:m?H-(lo?62:68):y0+T/2+A+32}px`}"><span>scroll</span><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M3 50C16 16 52 12 58 40C62 64 38 66 40 44C43 22 84 30 114 38M92 59L116 39L95 16"/></svg></button>`;
+ $('fix').innerHTML=`<h1 class="first on" style="left:${pad}px;top:${qt}px;width:${big?hq*17.6:W-2*pad}px;font-size:${hq}px">I help startups and big teams turn fuzzy ideas into brands, games and products.</h1><div class="first on hey" style="left:${pad}px;width:${W-2*pad-(big||m||ls?0:170)}px;top:${ls?H-70:m?foot:y0+T/2+A+(big?30:40)}px"><p>I’m Vivek, a designer from Lucknow. I work with people all over the world.</p><p class="cray">winner of DNA Paris 2024, with 20+ clients from Microsoft to Hackett to DK</p></div><button class="hand on" id="hint" style="${big?`left:${W*.82}px;width:${W*.18-pad}px;top:${y0}px`:`${m?'left':'right'}:${pad}px;top:${ls?qt+30:m?H-(lo?62:68):y0+T/2+A+32}px`}"><span>scroll</span><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M3 50C16 16 52 12 58 40C62 64 38 66 40 44C43 22 84 30 114 38M92 59L116 39L95 16"/></svg></button>`;
  $('ask').style.top=""")
 r("$('ask').style.top=(y0+T/2+A+(m?24:14))+'px';","$('hint').onclick=()=>slide(scrollY+st);{const o=$('offer').style,x=anc*W+W*.03+18;o.left=(big?x:pad)+'px';o.width=(big?W-pad-x:ls?W-2*pad:min(W-2*pad,520))+'px';o.top=(big?y0:ls?H-54:y0+T/2+A+(m?46:64))+'px'};{const a=$('ask').style;a.left=pad+'px';a.right=m?pad+'px':'auto';a.top=(big||ls?qt:lo?58:m?66:96)+'px'};")
 r("if(Math.abs(mid(i)-at_)<st*.52&&X>mid(i)+fw*.3)f=i","if(i==0||X>mid(i)+fw*.36)f=i");r("$('c'+i).classList.toggle('on',i==f)","$('p'+i).tabIndex=i==f?0:-1")
 r("$('hint').classList.toggle('on',s<s0+st*.35);","{const open=s>S-st*.12,w=big||s<s0+st*.5?'scroll':s<S-st*1.6?'keep scrolling':'nearly there',h=$('hint');h.classList.toggle('on',!open);if(h.firstChild.textContent!=w)h.firstChild.textContent=w;document.querySelectorAll('.first').forEach(e=>e.classList.toggle('on',!open))}")
 a=js.index("const c=mid(i),q=()=>");b=js.index("caps+=`<div class=\"cap\"")
 js=js[:a]+'''const c=mid(i);
-  pics+=`<a class="pic" id="p${i}" href="${LK}${p[3]}" tabindex="-1" aria-label="${p[1]}, look inside" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i><img src="${IM}bw/${p[0]}.jpg" alt=""><img src="${IM}roll/${p[0]}.jpg" alt=""></i></a>`;
+  pics+=`<a class="pic" id="p${i}" href="${LK}${p[3]}" tabindex="-1" aria-label="${p[1]}, look inside" style="left:${c-fw/2}px;top:${Y(c)-fh/2}px;width:${fw}px;height:${fh}px;transform:rotate(${G(c)}rad)"><i><img src="${IM}bw/${p[0]}.webp" alt=""><img src="${IM}roll/${p[0]}.webp" alt=""></i></a>`;
   '''+js[b:]
 a=js.index('caps+=`<div class="cap"');c=js.index('`})',a);js=js[:a]+'})'+js[c+3:]
 r("requestAnimationFrame(tick)}\nfunction paint","if(live)requestAnimationFrame(tick)}\nfunction paint")
@@ -56,13 +56,12 @@ opening='const OPEN=(()=>{\n'+js.strip()+'\n})();'
 # the site's address. change http to https here once the padlock works, then build again
 SITE='http://makewithvivek.com'
 P=subprocess.run(['node','src/words.js'],capture_output=True,text=True,check=True).stdout+open('src/cases.js').read();pages=open('src/pages.js').read();css='''@font-face{font-family:"Host Grotesk";font-weight:300 800;font-display:swap;src:url(fonts/host-grotesk.woff2) format("woff2")}
-@font-face{font-family:"DM Mono";font-display:swap;src:url(fonts/dm-mono.woff2) format("woff2")}
 @font-face{font-family:"Reenie Beanie";font-display:swap;src:url(fonts/reenie-beanie.woff2) format("woff2")}
-'''+open('src/site.css').read()+open('src/case.css').read()+open('src/brand.css').read()+open('src/read.css').read()+open('src/dark.css').read()+open('src/phone.css').read()
+'''+open('src/site.css').read()+open('src/case.css').read()+open('src/brand.css').read()+open('src/read.css').read()+open('src/dark.css').read()+open('src/phone.css').read()+open('src/letters.css').read()
 # picture sizes, by file name. add a line to sizes.json when you add a picture to img/
 dim=json.load(open('src/sizes.json'))
 AR='<svg class="ar" viewBox="0 0 46 24" aria-hidden="true"><path d="M2 13C14 9 28 15 43 12M32 3L44 12L33 22"/></svg>'
-PRE=[d+'/'+f for d in('roll','bw','img')for f in sorted(os.listdir(d)) if 'x_cl_' not in f and 'clubhouse' not in f and (d!='img' or f.split('.')[0] in P+pages)]
+PRE=[d+'/'+f for d in('roll','bw')for f in sorted(os.listdir(d))]
 html=f'''<!DOCTYPE html>
 <html lang="en">
 <head>

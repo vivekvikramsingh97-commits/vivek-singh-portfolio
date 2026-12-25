@@ -1,0 +1,26 @@
+/* ================ two typefaces, no capitals ================
+   Reenie Beanie for anything handwritten, Host Grotesk for everything else. sentence case everywhere.
+   regular for big headings, medium for small headings, buttons and the menu. small letters need a little less squeeze than capitals did */
+.up,.T,.t,.cap b,#stage h1,#ask h2,.cats,.fil,.nums b,.stats dt,.qt,.cds .t{font-weight:400}
+.up{letter-spacing:-.05em}.T{letter-spacing:-.045em;line-height:1.03}.t{letter-spacing:-.03em;line-height:1.1}.T.lo{letter-spacing:-.04em}#stage h1{letter-spacing:-.045em}.cap b,#ask h2,.cds .t{letter-spacing:-.035em}.cats,.fil{letter-spacing:-.03em;line-height:1.24}.foot-t .T{line-height:1.01;letter-spacing:-.05em}
+.gi .t{font-weight:500;letter-spacing:-.018em}
+.ux .hero .T,.ux .hero .T.lo{letter-spacing:-.045em;line-height:1.03}
+.m,.bar b,.mh b,#stage .bar nav,.cap u,.row :is(button,a),.kinds button,.btn,.mn{font-family:"Host Grotesk",Helvetica,Arial,sans-serif;font-size:14px;letter-spacing:-.005em}.bar b,.mh b,.btn,.row :is(button,a),.kinds button{font-weight:500}
+.ck,.cats .sub{font-size:13px;letter-spacing:0}.ck0,.cnt,.zn,.stp{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.gi .ck,.tg .ck{font-size:12.500px}}
+/* the menu on top and the list at the side are one size */
+:root{--nav:13px}
+.bar b,.bar nav,.bar nav a,.bar .mid,.bar .m,#stage .bar nav,.cats,.cats li button,.cats .sub,.fil{font-size:var(--nav);letter-spacing:-.002em;line-height:1.4}
+@media(max-width:760px){:root{--nav:14px}}
+@media(min-width:761px){
+ .cats,.fil{margin-top:0}.cats>div>button,.fil button{font-weight:500;min-height:28px;display:flex;align-items:center;opacity:.62}.cats .gp.open>button,.cats>div>button:is(:hover,[aria-current=true]),.fil button:is(:hover,[aria-pressed=true]){opacity:1}
+ .cats li button{padding:3px 0}.cats .sub{padding:8px 0 2px;opacity:.6}.cats .sub:first-child{padding-top:3px}.cats li:last-child{padding-bottom:12px}.fil button+button{margin-top:0}.cats .gp+.gp{margin-top:0}
+}
+/* phones: three pictures in a row become a strip you swipe, so a long story stays short */
+@media(max-width:760px){.stl+.gal .gr:has(>.gc:nth-child(3)){flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.stl+.gal .gr::-webkit-scrollbar{display:none}.stl+.gal .gr:has(>.gc:nth-child(3))>.gc{flex:none;height:min(98vw,430px);scroll-snap-align:start}.stl+.gal .gr:has(>.gc:nth-child(3)) .pc{height:100%;flex:none;aspect-ratio:var(--a)}}
+@media(max-width:760px){.cats>div>button:not([aria-current=true]),.fil button:not([aria-pressed=true]){opacity:.72}}
+
+/* quotes, and the bridge between the Remindful brand and its app */
+.prz{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,3.6vw,68px) var(--gap);padding:0}.prz li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);padding-top:18px}.prz .L{max-width:19em;margin-bottom:auto;padding-bottom:16px}
+.kl{margin-top:20px}.kin a{display:grid;grid-template-columns:1fr 1fr;color:inherit;text-decoration:none}.kin .px{aspect-ratio:3/2;overflow:hidden;position:relative}.kin .px img{width:100%;height:100%;object-fit:cover;display:block;transition:scale 1s cubic-bezier(.2,.75,.2,1)}.kin a:hover img{scale:1.03}.kin .c{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:26px;padding:var(--mid) var(--in)}.kin .T{max-width:9em}.kin .btn{position:static}
+@media(max-width:760px){.prz,.kin a{grid-template-columns:minmax(0,1fr)}}
