@@ -14,11 +14,17 @@ const DESIGN={
   ["Cells you can move around","Bags, shirts and posts share the same cells, in a new order."]],
  n:["the photo breaks the grid, the type doesn’t","a flower cut from the logo","two e’s, mirrored","two loud colours carry across the hall","the same cells, stacked for a phone"],
  w:["one cell at a time, printed big","the grid and the portrait, on a back"]},
-"spectrum":{color:["#b3262f","#fff","#ffdcd7","#b3262f","#f3e8e5"],tip:"one letter, a whole system",hero:"x_sp_glass.jpg",
+"spectrum":{color:["#b3262f","#fff","#ffdcd7","#b3262f","#f3e8e5"],tip:"one letter, a whole system",hero:"x_sp_film",
  lede:"A plain, scientific identity for a lab supplier. The U is a striped test tube.",
  t:[["One letter does the work","Only the U changes. Crop it, tilt it or scale it up, and you have the whole language."],
   ["Stripes as a system","The stripes carry across. White space does the rest."]],
- n:["ribbed glass, like the stripes in the logo","stripes read as liquid in a tube","the U, scaled up into a picture","cropped until it’s a pattern","bars of red hold the headline","on the machine, just the name","the curve frames the cover"]},
+ n:["stripes read as liquid in a tube","the U, scaled up into a picture","cropped until it’s a pattern","bars of red hold the headline","on the machine, just the name","the curve frames the cover"]},
+"the-nai":{color:["#0a3735","#eee4cf","#d3b77e","#7a5f2e","#f5efe3"],tip:"nai is Hindi for barber",
+ lede:"Nai is the Hindi word for barber. I gave this salon a peacock, a bird that tends its feathers with patience, and took its colours onto the bottles, the bags and the walls.",
+ t:[],n:[]},
+"remindful-care":{color:["#101123","#faf2e6","#f1b27a","#c23a00","#faf2e6"],tip:"watch the orange dot",
+ lede:"Remindful Care helps families look out for each other from a distance. I designed the brand, from a logo that catches a falling thought to the posts that launched it.",
+ t:[],n:[]},
 "uvvis":{color:["#2b5f96","#fff","#c9e5ff","#2b5f96","#e0ebf5"],tip:"everything sits on a dot grid",
  lede:"Healthcare runs on precision, so this identity is built from a single dot.",
  t:[["Keep the grid, change the picture","Arrows, patterns and even photographs, all from the same small part."],
@@ -147,4 +153,6 @@ for(const p of PROJECTS){const d=DESIGN[p.id],t=[...d.t],n=[...d.n],w=[...(d.w||
  /* a picture never comes before the words about it */
  const k=p.s.findIndex(x=>x.k=='t'),pre=p.s.splice(1,k-1);p.s.splice(2,0,...pre.filter(x=>x.k!='n'));
  const num=pre.filter(x=>x.k=='n');if(num.length){const z=p.s.findIndex((x,i)=>i>1&&x.k!='f'&&x.k!='w');p.s.splice(z<0?p.s.length:z,0,...num)}
- if(d.after){const[e]=p.s.splice(p.s.findIndex(x=>x.n==d.after[0]),1);p.s.splice(p.s.findIndex(x=>x.h==d.after[1])+1,0,e)}}
+ if(d.after){const[e]=p.s.splice(p.s.findIndex(x=>x.n==d.after[0]),1);p.s.splice(p.s.findIndex(x=>x.h==d.after[1])+1,0,e)}
+ /* UX projects keep only their first picture here. the full case study is in src/cases.js */
+ if(ux){p.s=p.s.slice(0,1);p.s[0].notes=[]}}

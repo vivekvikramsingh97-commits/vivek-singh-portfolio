@@ -225,11 +225,11 @@ const PROJECTS=[
  F('x_de_social','Three phones showing Deerupt posts',[[.815,.4,'get ten toes down']],{c:[.1,.03,.9,.95]})],
  ask:'Have an event people should remember?'},
 
-{id:'spectrum',g:'brand',name:'Spectrum',line:'A test tube hiding in a name',ac:'#c8102e',cover:['x_sp_glass.jpg'],
+{id:'spectrum',g:'brand',name:'Spectrum',line:'A test tube hiding in a name',ac:'#c8102e',cover:['x_sp_glass.jpg'],film:['spectrum-work','x_sp_film-work'],
  h:'Evolution, not {revolution}',
  lede:'Spectrum Medical Industries makes products for clinical laboratories. Its new identity is calm and scientific, with one small idea hiding in the name.',
  meta:[['Role','Brand designer'],['Studio','Studio Bandwagon'],['Scope','Complete brand design, publication']],
- s:[F('x_sp_glass.jpg','A scientist in a lab, seen through ribbed glass',[[.13,.5,'ribbed glass']]),
+ s:[F('x_sp_film','The Spectrum brand film: red stripes open onto lab scenes and close into the logo',[],{film:'spectrum'}),
  F('x_sp_logo','The Spectrum logo with a striped red letter U',[[.69,.425,'a test tube, hiding in the U',.2]],{c:[.05,.25,.95,.75]}),
  T('One tube, many jobs','The U becomes a striped test tube. Once you’ve seen it, you can’t stop. So we let it grow, tilt and turn into a pattern.'),
  F('x_sp_signage','A large sign reading Evolution not revolution',[[.31,.45,'the same tube, all grown up']],{L:1}),
@@ -240,11 +240,13 @@ const PROJECTS=[
  F('x_sp_brochure','Two open brochures in red and white',[[.5,.55,'same stripes, now with folds']])],
  ask:'Have a serious company with a human side?'},
 
-{id:'uvvis',g:'brand',name:'UV-VIS',line:'A logo made of dots',ac:'#1a659c',cover:['x_uv_cards'],
+{id:'uvvis',g:'brand',name:'UV-VIS',line:'A logo made of dots',ac:'#1a659c',cover:['x_uv_cards'],film:['uvvis','x_uv_film'],
  h:'A logo made of {dots}',
  lede:'UV-VIS India works in healthcare, where precise and reliable are the whole point. So the middle of the name is built from single dots that only make sense together.',
  meta:[['Role','Brand designer'],['Studio','Studio Bandwagon'],['Scope','Complete brand design, publication, website']],
- s:[F('x_uv_logo','The UV-VIS logo in white on blue, with dots forming letters',[[.585,.375,'up close, just dots',.18]],{c:[.05,.12,.95,.85]}),
+ /* films: film:'uvvis' plays video/uvvis-…, and the picture beside it is its first frame. the one on the project line above is for the Work page */
+ s:[F('x_uv_film','The UV-VIS brand film: dots turn into photographs, a strand of DNA and the logo',[],{film:'uvvis'}),
+ F('x_uv_logo','The UV-VIS logo in white on blue, with dots forming letters',[[.585,.375,'up close, just dots',.18]],{c:[.05,.12,.95,.85]}),
  F('x_uv_cards','Blue business cards with a large dotted arrow',[[.72,.6,'line them up, and you get an arrow']]),
  T('Then the dots took over','Arrows, patterns, photographs. Once the dot was the smallest piece, we could build everything else from it.'),
  F('x_uv_dots-blue','A photograph of gloved hands made of small blue dots',[[.78,.4,'a photo, one dot at a time'],[.95,.62,'and a pattern for the quiet corners']]),
@@ -252,8 +254,47 @@ const PROJECTS=[
  TW(['x_uv_badge','A hand holding a small blue pin badge','small enough to lose'],['x_uv_letterhead','A letter with a dotted pattern along the bottom','a letter, on its best behaviour'])],
  ask:'Have an idea that could go far?'},
 
+{id:'the-nai',g:'brand',name:'The Nai',line:'The best groomed bird there is',ac:'#7a5f2e',cover:['x_nai_logo'],film:['the-nai-loop','x_nai_film'],
+ h:'Grooming, closer to {nature}',
+ lede:'Nai is the Hindi word for barber. For this salon and its own range, I paired the word with a peacock, the bird that takes its time over every feather.',
+ meta:[['Role','Brand designer'],['Client','The Nai and Company'],['Scope','Identity, logo motion, guidelines, Naisarg product range, social posts, bags']],
+ book:['brand/nai/',22],
+ /* the first picture is the one at the top. to put a film there, see uvvis */
+ s:[F('x_nai_film','The Nai logo film: a flower opens, a wet leaf and a peacock follow, and the bird turns into the gold logo',[],{film:'the-nai-loop'})],
+ /* told in short chapters: a line, a sentence, then its pictures in rows. src/brand.js draws it */
+ story:[
+  {h:'Four colours, borrowed from outside',p:'Leaf, sun, sand and clay. Each one became a piece of the room.',
+   cards:[['Green','#0A3735','A leaf, then an arch','x_nai_c-green','The salon’s green panelled arch'],['Gold','#947744','Late sun, then a glowing mirror','x_nai_c-gold','An arched mirror with a gold frame, lit from behind'],['Cream','#EEE4CF','Sand, then the walls','x_nai_c-cream','A cream wall with leaves climbing up it'],['Rust','#9A4526','Clay, then a velvet sofa','x_nai_c-rust','A rust velvet sofa']]},
+  {h:'So you walk into the brand',p:'Arches like garden gates, leaves at the door, low warm light. You feel it before you read the name.',
+   rows:[['x_nai_salon'],['x_nai_arches','x_nai_mirrors','x_nai_shelf']],
+   l:[['x_nai_salon','The salon: a green panelled arch, a rust velvet sofa and shelves of products under warm light'],['x_nai_arches','Green walls with rounded bands of light and dried grasses in wooden holders'],['x_nai_mirrors','Green barber chairs in front of arched, glowing mirrors, with leaves on the cream wall'],['x_nai_shelf','Naisarg bottles on green shelves under two lit posters']]},
+  {h:'Then it fits in a bottle',p:'Naisarg is the salon’s own range. One carved frame for all of them, then a new plant and colour for each.',
+   rows:[['x_nai_range'],['x_nai_saffron','x_nai_oud']],
+   l:[['x_nai_range','Four amber Naisarg bottles with gold pumps on pale stone, each with its own colour and drawing'],['x_nai_saffron','The Saffron Eclat face wash on dark wet stone in golden light'],['x_nai_oud','The Royal Oud body wash on pale stone by clear water, with pieces of oud wood']]},
+  {h:'And lands on your phone',p:'Three posts before the doors opened. An oil, a chair and the bird itself.',
+   rows:[['x_nai_social']],
+   l:[['x_nai_social','The Instagram page of The Nai on a phone, with three launch posts: Coming soon near you, Your throne awaits you, and We will see you in 7 days']]},
+  {h:'The bird sees you out',p:'',rows:[['x_nai_bag']],l:[['x_nai_bag','A cream shopping bag with a large green peacock running off its edge, beside a monstera leaf']]}],
+ ask:'Have a brand that needs to look after itself?'},
+
+{id:'remindful-care',g:'brand',name:'Remindful Care',line:'A thought, caught before it falls',ac:'#c23a00',cover:['x_rc_film'],film:['remindful-care-loop','x_rc_start'],
+ h:'A brand that reminds you {gently}',
+ lede:'Remindful Care helps families look after the people they love, from wherever they are. Its logo starts as a thought about to slip away.',
+ meta:[['Role','Brand designer'],['For','Elders and their families'],['Scope','Identity, logo motion, guidelines, launch campaign'],['Year','2026']],
+ /* book: a folder of spreads and how many there are. src/brand.js opens it */
+ book:['brand/book/',41],
+ s:[F('x_rc_start','The Remindful Care logo film: a falling dot is caught by a line, the line becomes waves, and the waves become a person',[],{film:'remindful-care-loop'}),
+ F('x_rc_logo','The Remindful Care logo on midnight navy'),
+ F('x_rc_couple','An older couple in black and white, sharing a phone, with a ribbon of orange light around them'),
+ F('x_rc_water','A woman raising a glass of water, joined to her daughter by a ribbon of light'),
+ F('x_rc_type','The two typefaces: Playfair Display in ivory and orange, and Albert Sans in navy'),
+ F('x_rc_board','A post: a departure board where the only thing on time is Mom’s morning medicine'),
+ F('x_rc_busy','A post: a woman in a navy coat on apricot, with the line Stay on track, even on busy days'),
+ F('x_rc_thanks','A post: the words thank you stitched in an embroidery hoop')],
+ ask:'Need a brand people can follow?'},
+
 /* ---------------- worlds ---------------- */
-{id:'ranbhoomi',g:'game',name:'Ranbhoomi',line:'The Mahabharata, on a table',ac:'#c9421f',cover:['img_26-277'],
+{id:'ranbhoomi',g:'game',name:'Ranbhoomi',line:'The Mahabharata, on a table',ac:'#c9421f',cover:['img_26-277'],film:['ranbhoomi-loop','x_rb_loop',94.4],
  h:'The Mahabharata, on a {table.}',
  lede:'Ranbhoomi Kurukshetra is a strategy board game that replays an epic war. You take a side and roll. Land well and you charge ahead. Land badly and you fall back, lose a turn, or lose the war.',
  meta:[['Role','Art director, brand identity'],['Client','Sutradhar'],['Team','Akash Rajan, Rushank Ballal'],['Award','DNA Paris 2024'],['Year','2024']],
@@ -345,7 +386,7 @@ const ABOUT={h:'I like a good {puzzle}',
  off:['Off the clock','Running, old places and long stories.',[['run','Vivek smiling after a race, holding up a finisher’s medal','race day, medal earned'],['jaipur','Vivek outside the Hawa Mahal in Jaipur at night','Hawa Mahal, Jaipur'],['sea','Vivek from behind on a wet beach at sunset, shoes in hand','low tide, shoes in hand'],['anime','Vivek in an anime-inspired cowboy hat','anime, worn proudly'],['paris','Vivek at night in front of the lit-up Eiffel Tower','Paris, after dark']]],
  jobs:[['2025 to now','The Hackett Group','Product designer, AI platforms'],['2023 to 2025','Microsoft','UX designer, on contract'],['2021 to 2023','QAI, QGLUE','Brand and communication lead'],['2016 to 2021','NID Kurukshetra','Bachelor of Design']]};
 /* logos sit in img/ as logo-name.webp, one dark shape on a clear background. [file, name, project page, size] */
-const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Group','zbrain',1.4],['squirrel','Squirrel','squirrel',.95],['sutradhar','Sutradhar','ranbhoomi',.86],['ongc','ONGC','',.62],['maharashtra-police','Maharashtra Police','',.76],['dk','DK','',.6],['fable','Fable','',.84],['hum','Hum Chikankari','',.58],['nai','The Nai and Company','',.5]];
+const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Group','zbrain',1.4],['squirrel','Squirrel','squirrel',.95],['sutradhar','Sutradhar','ranbhoomi',.86],['ongc','ONGC','',.62],['maharashtra-police','Maharashtra Police','',.76],['dk','DK','',.6],['fable','Fable','',.84],['hum','Hum Chikankari','',.58],['nai','The Nai and Company','the-nai',.5]];
 /* countries, drawn as passport stamps. [country, what happened there, project page, ink, shape] */
 const PLACES=[['India','Rumi Darwaza, Lucknow','home','','#1f3fb8','#f6b63c'],['United States','Brooklyn Bridge','Microsoft and Hackett','ce-agent','#a8330e','#f2b9a0'],['UAE','Sheikh Zayed Mosque','Squirrel, Abu Dhabi','squirrel','#14614a','#f1c75b'],['Mexico','Chichén Itzá','Ranbhoomi, on sale','ranbhoomi','#7d2358','#f39a5b'],['Australia','Sydney Opera House','Ranbhoomi, shipped','ranbhoomi','#1b5872','#f4ad5e'],['France','Eiffel Tower','an award in Paris','ranbhoomi','#26304f','#ee8d7c']];
 /* the Pricing page. every project is scoped on its own, so there are no fixed packages. like: the project shown beside it, or '' for the empty frame */
@@ -386,8 +427,8 @@ const RESULTS=[
  ['Ranbhoomi','Won at DNA Paris, sells on Amazon, and has shipped to Australia and Mexico.','ranbhoomi'],
  ['UV-VIS and Spectrum','Two complete brands, now running through their spaces and devices.','uvvis'],
  ['Hum Chikankari','A website, branding and packaging that help it sell to people further away.',''],
- ['The Nai and Company','Its own product range, branded and kept consistent, right through to the space.',''],
+ ['The Nai and Company','Its own product range, branded and kept consistent, right through to the space.','the-nai'],
  ['Vidhi','Crucial legal data, told with clarity through charts and stories.','vidhi']];
 /* the order everything appears in, on the reel, in the list and under "Next" */
-const ORDER='uvvis spectrum deerupt rise-up-baby pop-the-bubble vidhi aciar subtleties-of-crime ranbhoomi apocalyptica zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting'.split(' ');
+const ORDER='remindful-care the-nai uvvis spectrum deerupt rise-up-baby pop-the-bubble vidhi aciar subtleties-of-crime ranbhoomi apocalyptica zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting'.split(' ');
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));

@@ -44,7 +44,7 @@ r("blank();\nreturn","\nreturn");r("if(picked>=0)paint(picked,1);","");r(",picke
 # the question sits above, on the right. the note about no. 25 sits below
 a=js.index("+(m?note(mid(8)-fw*.44");b=js.index("\n",a);js=js[:a]+"+(ls?'':note(mid(8)-fw*(m?.4:.36),y0+T/2+(m?12:16),'we never found no. 25',blue,-3,x0+S-st*.12))"+js[b:]
 # the page behind the film is beige, so its holes are too
-js=js.replace('<path d="${h}" fill="#fff"/>','<path d="${h}" fill="#f1e9e1"/>').replace('ry="${ry}" fill="#fff"','ry="${ry}" fill="#f1e9e1"').replace('stroke="#c9c9ce"','stroke="#c4bab0"')
+js=js.replace('<path d="${h}" fill="#fff"/>','<path d="${h}" fill="var(--paper)"/>').replace('ry="${ry}" fill="#fff"','ry="${ry}" fill="var(--paper)"').replace('stroke="#c9c9ce"','stroke="var(--spd)"').replace('fill="#38383d"','fill="var(--fm)"').replace('stroke="#17171a"','stroke="var(--fe)"').replace('#6c6c72','var(--num)').replace("blue='#2447d8'","blue='var(--blue)'")
 # the label on the can asks the visitor something, and the roll pulls out slowly the first time
 a=js.index('font-size="${cw*.42}"');b=js.index('</g>`',a);js=js[:a]+'font-size="${cw*(m?.235:.4)}" fill="#1c1c20"><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.485}">got an</text><text x="${cx+cw*(m?.745:.5)}" y="${cy+ch*.6}">idea?</text>'+js[b:]
 r("max(0,scrollY));","max(0,scrollY));let ease=95;");r(",200)/95)",",200)/ease)")
@@ -55,17 +55,20 @@ r("$('ask').classList.toggle('on',done);","if(done&&!wasDone)snd.play('stop');wa
 opening='const OPEN=(()=>{\n'+js.strip()+'\n})();'
 # the site's address. change http to https here once the padlock works, then build again
 SITE='http://makewithvivek.com'
-P=subprocess.run(['node','src/words.js'],capture_output=True,text=True,check=True).stdout;pages=open('src/pages.js').read();css=open('src/site.css').read()
+P=subprocess.run(['node','src/words.js'],capture_output=True,text=True,check=True).stdout+open('src/cases.js').read();pages=open('src/pages.js').read();css='''@font-face{font-family:"Host Grotesk";font-weight:300 800;font-display:swap;src:url(fonts/host-grotesk.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-display:swap;src:url(fonts/dm-mono.woff2) format("woff2")}
+@font-face{font-family:"Reenie Beanie";font-display:swap;src:url(fonts/reenie-beanie.woff2) format("woff2")}
+'''+open('src/site.css').read()+open('src/case.css').read()+open('src/brand.css').read()+open('src/read.css').read()+open('src/dark.css').read()
 # picture sizes, by file name. add a line to sizes.json when you add a picture to img/
 dim=json.load(open('src/sizes.json'))
 AR='<svg class="ar" viewBox="0 0 46 24" aria-hidden="true"><path d="M2 13C14 9 28 15 43 12M32 3L44 12L33 22"/></svg>'
-PRE=[d+'/'+f for d in('roll','bw','img')for f in sorted(os.listdir(d)) if 'x_cl_' not in f and 'clubhouse' not in f]
+PRE=[d+'/'+f for d in('roll','bw','img')for f in sorted(os.listdir(d)) if 'x_cl_' not in f and 'clubhouse' not in f and (d!='img' or f.split('.')[0] in P+pages)]
 html=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Vivek Singh | Brand, game and product designer</title>
-<meta name="claude:search" content="Vivek Singh's full design portfolio site, a working prototype. It opens on a pencil-drawn film roll that unrolls as you scroll and ends on an empty frame 25. Each of the 22 projects has its own page, led by large pictures of the work: AI products, brands, board and card games, books, posters and research. Includes a work list, an about page and a say hello page.">
+<meta name="claude:search" content="Vivek Singh's full design portfolio site, a working prototype. It opens on a pencil-drawn film roll that unrolls as you scroll and ends on an empty frame 25. Each of the 24 projects has its own page, led by large pictures of the work: AI products, brands, board and card games, books, posters and research. Includes a work list, an about page and a say hello page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Vivek Singh is a designer from Lucknow who turns fuzzy ideas into brands, games and products. Winner of DNA Paris 2024. Open for freelance, worldwide.">
 <link rel="canonical" href="{SITE}/">
@@ -87,7 +90,8 @@ html=f'''<!DOCTYPE html>
 <meta property="og:image:alt" content="A hand-drawn roll of film with two projects by Vivek Singh. I turn fuzzy ideas into brands, games and products.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{SITE}/meta/card.jpg?v=3">
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&family=DM+Mono&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{{if(localStorage.mode=='dark')document.documentElement.classList.add('dark')}}catch(e){{}}</script>
 <style>
 {css}</style>
 </head>
@@ -105,11 +109,12 @@ html=f'''<!DOCTYPE html>
 </main></div>
 <main id="page" hidden></main>
 <footer id="foot"></footer>
+<div id="top" hidden></div>
 <div id="birds" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true"></div>
 <div id="guide" role="status" hidden></div>
 <dialog id="menu" aria-label="Menu"></dialog>
-<dialog id="zoom" aria-label="Larger picture"><img alt=""><button class="btn">Close</button></dialog>
+<dialog id="zoom" aria-label="Larger picture"><p class="m zn"></p><img alt=""><button class="btn">Close</button><button class="pv" aria-label="Previous picture">{AR}</button><button class="nx" aria-label="Next picture">{AR}</button></dialog>
 <script>
 {{
 {P}
@@ -117,9 +122,12 @@ const DIM={json.dumps(dim)};
 const PRE={json.dumps(PRE)};
 {pages.split('/* ---- printer')[0].split("let sd=5;")[0]}
 {open('src/sound.js').read()}
+{open('src/mode.js').read()}
 {open('src/stamps.js').read()}
+{open('src/case.js').read()}
+{open('src/brand.js').read()}
 {opening}
-$('sndhome').outerHTML=snd.button();
+$('sndhome').outerHTML=snd.button()+mode.button();
 {pages.replace("const $=i=>document.getElementById(i);","",1)}
 }}
 </script>
@@ -146,7 +154,7 @@ for g in R['pages']:
     s=one(s,'<title>'+T0,'<title>'+t);s=one(s,'property="og:title" content="'+T0,'property="og:title" content="'+t)
     s=one(s,f'content="{D0}"',f'content="{d}"');s=one(s,f'content="{D1}"',f'content="{d}"')
     s=one(s,f'<link rel="canonical" href="{SITE}/">',f'<link rel="canonical" href="{u}">');s=one(s,f'property="og:url" content="{SITE}/"',f'property="og:url" content="{u}"')
-    s=re.sub('<meta name="claude:search"[^>]*>\n','',s);s=re.sub('href="(favicon|meta/|site\\.web)',r'href="/\1',s)
+    s=re.sub('<meta name="claude:search"[^>]*>\n','',s);s=re.sub('href="(favicon|meta/|fonts/|site\\.web)',r'href="/\1',s).replace('url(fonts/','url(/fonts/')
     card=f"meta/share/{g['id']}.jpg"
     if os.path.exists(card):s=s.replace(SITE+'/meta/card.jpg?v=3',SITE+'/'+card);s=one(s,IA,esc(g['name']+' by Vivek Singh'))
     if g.get('name'):s=one(s,'<style>\n',ld({'@type':'CreativeWork','name':g['name'],'headline':g['title'],'description':g['desc'],'url':u,'genre':g['kind'],'image':SITE+'/'+(card if os.path.exists(card) else 'meta/card.jpg'),'creator':ME})+'<style>\n')

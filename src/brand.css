@@ -1,0 +1,13 @@
+/* ---------------- the brand book: a button, and the book it opens ---------------- */
+.bkd .c{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px var(--gap);padding-block:var(--mid)}
+#bkv{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#f1e9e1;color:#1d1a15;--fg:#1d1a15;--bg:#f1e9e1;overflow:hidden}#bkv[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}#bkv::backdrop{background:#f1e9e1}
+#bkv .btn{position:static;background:#1d1a15;color:#f1e9e1;border-color:#1d1a15}#bkv .btn:hover{background:var(--hot,#cf4517)}.bh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--in)}
+.bk{--bw:min(86vw,calc((100dvh - 170px)*1.6));display:flex;align-items:center;gap:clamp(12px,1.6vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc((100% - var(--bw))/2);position:relative;outline:0}.bk::-webkit-scrollbar{display:none}.bk>div{flex:none;width:var(--bw);scroll-snap-align:center}.bk img{display:block;width:100%;height:auto;background:#e4dad0}
+.bc{display:flex;justify-content:center;align-items:center;gap:22px;padding:14px var(--in) 22px}.bc span{min-width:4em;text-align:center}.bc .btn:disabled{opacity:.35;cursor:default}
+/* ---------------- a brand told in chapters ---------------- */
+.stl .c{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px var(--gap);align-items:end;padding-block:var(--sec) clamp(26px,2.6vw,48px)}.stl .T{max-width:11em}.stl .bd{max-width:25em;padding-bottom:.35em}
+.cds{--g:clamp(6px,.75vw,14px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g)}
+.cds li{display:flex;flex-direction:column;background:var(--c);color:var(--k)}.cds li:nth-child(even){flex-direction:column-reverse}.cds div{padding:clamp(16px,1.5vw,28px);aspect-ratio:1/1.06;display:flex;flex-direction:column}.cds .t{font-size:clamp(28px,3vw,58px);font-weight:300;letter-spacing:-.045em;line-height:1}.cds p:not(.m){margin-top:12px;max-width:13em}.cds .m{margin-top:auto}.cds img{display:block;width:100%;height:auto;aspect-ratio:1/1.06;object-fit:cover}
+@media(max-width:940px){.cds{grid-template-columns:1fr 1fr}.cds li:nth-child(even){flex-direction:column}.cds li:nth-child(n+3){flex-direction:column-reverse}}
+@media(max-width:760px){.stl .c{grid-template-columns:minmax(0,1fr)}.cds .m{padding-top:14px}}
+@media(max-width:760px){.gr:not(.st)>.gc:not(.st)>.pc{aspect-ratio:max(var(--a),.78)}.gc:not(.st)>.pc img{object-fit:cover}}
