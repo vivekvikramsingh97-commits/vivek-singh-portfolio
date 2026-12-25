@@ -59,7 +59,7 @@
 .ux .chs{margin-top:18px}.ux .chs button{opacity:1;color:var(--mut);font-size:15.5px}.ux .chs :is(button:hover,[aria-current]) .h3{color:#191917}.ux .chs u{height:2px;background:var(--rl)}.ux .chs .h3{font-size:17px;font-weight:500}
 /* open and close */
 .ux .mo{border:0;border-block:1px solid var(--rl)}.ux .mo summary{min-height:64px}.ux .mo summary svg{stroke:#191917;stroke-width:1.6;width:20px;height:20px;margin-top:-10px}.ux .mo summary .h3{font-weight:500;font-size:17px}
-.ux .ots>article{border-top:1px solid var(--rl);padding-top:clamp(30px,2.8vw,48px)}.ux .ots>article+article{margin-top:clamp(40px,3.9vw,68px)}.ux .ot{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.ux .ots .mo{border-bottom:0}
+.ux .otw>article{border-top:1px solid var(--rl);padding-top:clamp(30px,2.8vw,48px)}.ux .otw>article+article{margin-top:clamp(40px,3.9vw,68px)}.ux .ot{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.ux .ots .mo{border-bottom:0}
 .ux .op{border-top:1px solid var(--rl);padding-top:22px}.ux .ops i:not(.sq){width:8px;height:1px;margin-right:4px;opacity:.6}.ux .ops .sq{margin-right:4px}.ux .ops li:not(.on) span{opacity:1;color:var(--mut)}
 .ux .de .on{border-top:0;padding:0}.ux .de .cg{border-top:1px solid var(--rl);padding-top:22px}.ux .de .on p{font-weight:400}.ux .de .on .cl0{color:#191917;font-weight:600}
 .ux .tb :is(th,td){border-bottom:1px solid var(--rl);padding-block:14px}.ux .tb td{font-size:16px;line-height:1.5}.ux .tb th{color:var(--mut)}

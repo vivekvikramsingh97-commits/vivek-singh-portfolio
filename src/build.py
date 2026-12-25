@@ -58,7 +58,7 @@ SITE='http://makewithvivek.com'
 P=subprocess.run(['node','src/words.js'],capture_output=True,text=True,check=True).stdout+open('src/cases.js').read();pages=open('src/pages.js').read();css='''@font-face{font-family:"Host Grotesk";font-weight:300 800;font-display:swap;src:url(fonts/host-grotesk.woff2) format("woff2")}
 @font-face{font-family:"DM Mono";font-display:swap;src:url(fonts/dm-mono.woff2) format("woff2")}
 @font-face{font-family:"Reenie Beanie";font-display:swap;src:url(fonts/reenie-beanie.woff2) format("woff2")}
-'''+open('src/site.css').read()+open('src/case.css').read()+open('src/brand.css').read()+open('src/read.css').read()+open('src/dark.css').read()
+'''+open('src/site.css').read()+open('src/case.css').read()+open('src/brand.css').read()+open('src/read.css').read()+open('src/dark.css').read()+open('src/phone.css').read()
 # picture sizes, by file name. add a line to sizes.json when you add a picture to img/
 dim=json.load(open('src/sizes.json'))
 AR='<svg class="ar" viewBox="0 0 46 24" aria-hidden="true"><path d="M2 13C14 9 28 15 43 12M32 3L44 12L33 22"/></svg>'
