@@ -277,31 +277,55 @@ const PROJECTS=[
   {h:'The bird sees you out',p:'',rows:[['x_nai_bag']],l:[['x_nai_bag','A cream shopping bag with a large green peacock running off its edge, beside a monstera leaf']]}],
  ask:'Have a brand that needs to look after itself?'},
 
+{id:'hum',g:'brand',name:'Hum',line:'Old stitches, everyday clothes',ac:'#234689',cover:['x_hm_cover'],film:['hum-loop','x_hm_film'],
+ h:'Hum means {we}',
+ lede:'Hum Chikankari makes hand-embroidered clothes in Lucknow. The name means “we”: the person who stitches, the person who wears, and the city they share.',
+ meta:[['Role','Brand designer'],['For','Anam Khan, founder'],['Scope','Identity, film, guidelines, packaging, website'],['Instagram','<a class="lnk" href="https://www.instagram.com/humchikankari/" target="_blank" rel="noopener">@humchikankari</a>'],['Year','2026']],
+ book:['brand/hum/',27],
+ s:[F('x_hm_film','The Hum film: one blue line becomes the Hindi words for hand, together and we, then a washing line of cloth, then the logo',[],{film:'hum-loop'})],
+ story:[
+  {k:'Design language',h:'One thread, all the way through',p:'The name runs into the vine without lifting, the way a needle would. Indigo leads. The one bright colour comes from the clothes.',
+   pal:[['Kora, cotton','#F7F1E5',25],['Malai, cream','#EDE0C6',25],['Neel, indigo','#234689',30],['Syahi, ink','#14213F',10],['Genda, marigold','#D4692A',10]],
+   rows:[['x_hm_logo'],['x_hm_buti','x_hm_jaal']],
+   l:[['x_hm_logo','The Hum logo: a blue flower-shaped badge with the name in cream script and vines, above the word Chikankari'],['x_hm_buti','Buti, a pattern of cream sprigs on indigo'],['x_hm_jaal','Jaal, a pattern of indigo sprigs inside a fine net, on cotton white']]},
+  {k:'Photography',h:'Light first, then thread',p:'Every launch shows three things: who wears it, the stitch up close, and the hands that made it.',
+   rows:[['x_hm_wearer','x_hm_stitch','x_hm_maker']],
+   l:[['x_hm_wearer','A woman in a pink embroidered kurta against a warm plain wall'],['x_hm_stitch','White thread on a white shirt, close enough to see the stitches'],['x_hm_maker','An artisan’s hands embroidering cloth in a red hoop']]},
+  {k:'Packaging',h:'Too nice to throw away',p:'Sprigs that run right round the bag, a name that grows off the card, and a tag with space for the artisan to sign.',
+   rows:[['x_hm_bag','x_hm_card'],['x_hm_tags']],
+   l:[['x_hm_bag','An indigo paper bag covered in cream sprigs, on a marigold set'],['x_hm_card','Two visiting cards on embroidered cloth: the blue front with the Hum script, and the cream back'],['x_hm_tags','The front and back of a swing tag for the Gulzar shirt, beside a small woven neck label']]},
+  {k:'Posts',h:'Four layouts, one voice',p:'A portrait, a stitch, a product, a campaign. Polite words, and no shouting.',frame:'#EDE0C6',
+   rows:[['x_hm_post1','x_hm_post2','x_hm_post3','x_hm_post4']],
+   l:[['x_hm_post1','A portrait post: a woman in a long pink kurta, with the line logo in the corner'],['x_hm_post2','A craft note: One thread at a time, in cream on indigo with a single sprig'],['x_hm_post3','A product post: the Gulzar men’s shirt, with its name and price'],['x_hm_post4','A campaign post: Where Chikankari meets Kathak, under a green skirt mid-dance']]},
+  {k:'Website',h:'A shop you can reach from anywhere',p:'Each piece gets one beautiful word for a name. Gulzar is a garden. Noor is light.',
+   rows:[['x_hm_web1'],['x_hm_web2','x_hm_web3']],
+   l:[['x_hm_web1','The Hum home page: Timeless Chikankari. Crafted with Adab, beside two people in white embroidered kurtas'],['x_hm_web2','The catalogue, with shirts, kurtas and dresses on marigold and brick'],['x_hm_web3','The page for the Gulzar shirt, with two photographs, the price and a size chart']]}],
+ ask:'Make something by hand that more people should see?'},
+
 {id:'remindful-care',g:'brand',name:'Remindful Care',line:'A thought, caught before it falls',ac:'#c23a00',cover:['x_rc_cover'],film:['remindful-care-loop','x_rc_start'],
  h:'A brand that reminds you {gently}',
  lede:'Remindful Care helps families look after the people they love, from wherever they are. Its logo starts as a thought about to slip away.',
- meta:[['Role','Brand designer'],['For','Elders and their families'],['Scope','Identity, logo motion, guidelines, launch campaign'],['Year','2026']],
+ meta:[['Role','Brand designer'],['For','Elders and their families'],['Scope','Identity, logo motion, website, guidelines, launch campaign'],['Year','2026']],
  /* book: a folder of spreads and how many there are. src/brand.js opens it */
  book:['brand/book/',41],
  s:[F('x_rc_start','The Remindful Care logo film: a falling dot is caught by a line, the line becomes waves, and the waves become a person',[],{film:'remindful-care-loop'})],
+ /* five clear parts. k: the small label. pal: colours with how much of the page each one gets. frame: the pictures sit as cards on this colour */
  story:[
-  {h:'Care you can see',p:'One ribbon of warm light. It joins two people, or a person and their phone, however far apart they are.',
-   rows:[['x_rc_hands'],['x_rc_couple','x_rc_water','x_rc_glow']],
-   l:[['x_rc_hands','Two clasped hands in black and white on navy, wrapped in a ribbon of orange light'],['x_rc_couple','An older couple in black and white, sharing a phone, with a ribbon of orange light around them'],['x_rc_water','A woman raising a glass of water, joined to her daughter by a ribbon of light'],['x_rc_glow','Folded hands on a table in the sun, joined to a phone by a thin line of light']]},
-  {h:'Older, not fragile',p:'No hospitals and no pity. Just people with plans, in golden light.',
-   rows:[['x_rc_swim','x_rc_garden','x_rc_window']],
-   l:[['x_rc_swim','A woman in a red cap laughing as she walks out of a lake at sunrise'],['x_rc_garden','A woman checking her phone beside her tomato plants'],['x_rc_window','A man with a mug and a phone, seen through a lit kitchen window at night']]},
-  {h:'One mark, many waves',p:'The waves in the logo grow into a pattern. On a phone, they shrink to an icon.',
+  {k:'Design language',h:'Simple and warm',p:'Mostly calm, with one bright spark. If something is orange, it matters.',
+   pal:[['Ivory cream','#FAF2E6',38],['Sage grey','#D2D3CB',17],['Warm apricot','#F1B27A',17],['Midnight navy','#101123',20],['Vermilion','#FC4C00',8]],
    rows:[['x_rc_logo'],['x_rc_waves','x_rc_icon']],
    l:[['x_rc_logo','The Remindful Care logo on midnight navy'],['x_rc_waves','Ivory waves repeating across warm apricot'],['x_rc_icon','The Remindful Care icon on a phone’s home screen']]},
-  {h:'A day, drawn by hand',p:'Tablets, water, a family call. Small reminders in a warm room.',
-   rows:[['x_rc_draw1'],['x_rc_draw2','x_rc_draw3']],
-   l:[['x_rc_draw1','A drawing of a woman pouring tea, with a reminder for her morning medication'],['x_rc_draw2','A drawing of a woman with a crossword and a glass of water, a cat asleep at her feet'],['x_rc_draw3','A drawing of a woman on a family call beside a small Christmas tree']]},
-  {h:'Quiet in the app',p:'The same calm colours. Orange only where you need to press.',
-   rows:[['x_rc_app']],l:[['x_rc_app','Three screens of the Remindful Care app: welcome, add a reminder, and the list of reminders']]},
-  {h:'Many posts, one voice',p:'One headline, one human moment, one spark of orange.',
-   rows:[['x_rc_board','x_rc_busy','x_rc_thanks'],['x_rc_morning','x_rc_year','x_rc_sock']],
-   l:[['x_rc_board','A post: a departure board where the only thing on time is Mom’s morning medicine'],['x_rc_busy','A post: a woman in a navy coat on apricot, with the line Stay on track, even on busy days'],['x_rc_thanks','A post: the words thank you stitched in an embroidery hoop'],['x_rc_morning','A post: 8 AM, start the day right, with a woman pouring tea'],['x_rc_year','A post: Resolutions fade by February. Reminders don’t'],['x_rc_sock','A post: Christmas stockings by a fire, with a phone in the one marked Mom']]}],
+  {k:'App',h:'Quiet in your hand',p:'Large words, soft cards, clear buttons. Nothing to work out.',
+   rows:[['x_rc_desk','x_rc_red']],l:[['x_rc_desk','The app’s notifications on a phone, lying on a sunlit wooden desk'],['x_rc_red','The app’s list of reminders on a phone, half tucked under red fabric']]},
+  {k:'Website',h:'A soft voice on a big screen',p:'I designed the website too. Large calm words, plenty of air, and the same spark of orange.',
+   rows:[['x_rc_web1'],['x_rc_web2','x_rc_web3']],
+   l:[['x_rc_web1','The Remindful Care home page: Smart reminders, steady routines, beside three phones showing the app'],['x_rc_web2','The page for caregivers, with a portrait of an older woman wrapped in orange light'],['x_rc_web3','The about page, with four beliefs beside two clasped hands']]},
+  {k:'Posts',h:'Many posts, one voice',p:'One headline, one human moment, one spark of orange.',frame:'#fbf3f0',
+   rows:[['x_rc_insta'],['x_rc_morning','x_rc_thanks','x_rc_sock']],
+   l:[['x_rc_insta','Three posts side by side. The middle one, a departure board, is shown on a phone'],['x_rc_morning','A post: 8 AM, start the day right, with a woman pouring tea'],['x_rc_thanks','A post: the words thank you stitched in an embroidery hoop'],['x_rc_sock','A post: Christmas stockings by a fire, with a phone in the one marked Mom']]},
+  {k:'Story posts',h:'Four cards, one small story',p:'A quiet table, a helping hand, an invitation, a glass of water. You swipe, and it unfolds.',frame:'#d9dad3',
+   rows:[['x_rc_car1','x_rc_car2','x_rc_car3','x_rc_car4']],
+   l:[['x_rc_car1','Card one: a phone on a sunny desk. Something little that means a lot is coming'],['x_rc_car2','Card two: a hand holding the app. Medication. Water. Appointments. Remembered'],['x_rc_car3','Card three: a finger over the family list. Invite Mom and Dad'],['x_rc_car4','Card four: a smiling woman with a phone and a glass of water. Start today']]}],
  ask:'Need a brand people can follow?'},
 
 /* ---------------- worlds ---------------- */
@@ -397,7 +421,7 @@ const ABOUT={h:'I like a good {puzzle}',
  off:['Off the clock','Running, old places and long stories.',[['run','Vivek smiling after a race, holding up a finisher’s medal','race day, medal earned'],['jaipur','Vivek outside the Hawa Mahal in Jaipur at night','Hawa Mahal, Jaipur'],['sea','Vivek from behind on a wet beach at sunset, shoes in hand','low tide, shoes in hand'],['anime','Vivek in an anime-inspired cowboy hat','anime, worn proudly'],['paris','Vivek at night in front of the lit-up Eiffel Tower','Paris, after dark']]],
  jobs:[['2025 to now','The Hackett Group','Product designer, AI platforms'],['2023 to 2025','Microsoft','UX designer, on contract'],['2021 to 2023','QAI, QGLUE','Brand and communication lead'],['2016 to 2021','NID Kurukshetra','Bachelor of Design']]};
 /* logos sit in img/ as logo-name.webp, one dark shape on a clear background. [file, name, project page, size] */
-const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Group','zbrain',1.4],['squirrel','Squirrel','squirrel',.95],['sutradhar','Sutradhar','ranbhoomi',.86],['ongc','ONGC','',.62],['maharashtra-police','Maharashtra Police','',.76],['dk','DK','',.6],['fable','Fable','',.84],['hum','Hum Chikankari','',.58],['nai','The Nai and Company','the-nai',.5]];
+const CLIENTS=[['microsoft','Microsoft','ce-agent',1],['hackett','The Hackett Group','zbrain',1.4],['squirrel','Squirrel','squirrel',.95],['sutradhar','Sutradhar','ranbhoomi',.86],['ongc','ONGC','',.62],['maharashtra-police','Maharashtra Police','',.76],['dk','DK','',.6],['fable','Fable','',.84],['hum','Hum Chikankari','hum',.58],['nai','The Nai and Company','the-nai',.5]];
 /* countries, drawn as passport stamps. [country, what happened there, project page, ink, shape] */
 const PLACES=[['India','Rumi Darwaza, Lucknow','home','','#1f3fb8','#f6b63c'],['United States','Brooklyn Bridge','Microsoft and Hackett','ce-agent','#a8330e','#f2b9a0'],['UAE','Sheikh Zayed Mosque','Squirrel, Abu Dhabi','squirrel','#14614a','#f1c75b'],['Mexico','Chichén Itzá','Ranbhoomi, on sale','ranbhoomi','#7d2358','#f39a5b'],['Australia','Sydney Opera House','Ranbhoomi, shipped','ranbhoomi','#1b5872','#f4ad5e'],['France','Eiffel Tower','an award in Paris','ranbhoomi','#26304f','#ee8d7c']];
 /* the Pricing page. every project is scoped on its own, so there are no fixed packages. like: the project shown beside it, or '' for the empty frame */
@@ -415,7 +439,7 @@ const PRAISE=[['“Ranbhoomi Kurukshetra Board game is the easiest way to introd
  ['“Every school should have this.”','A teacher, on the Squirrel programme','https://squirreledu.co/','Squirrel'],
  ['4.9 stars from 395 Google reviews','A salon in Lucknow, as of December 2026','https://share.google/2Lnl7RGj8BJkK2qx6','The Nai and Company']];
 /* where each thing lives in the real world: [address, words, label if it isn't 'See it live'] */
-const LIVE={uvvis:['https://www.uvvisindia.com/','uvvisindia.com'],squirrel:['https://squirreledu.co/','squirreledu.co'],'remindful-care':['https://www.remindfulcare.com/','remindfulcare.com'],remindful:['https://www.remindfulcare.com/','remindfulcare.com'],'the-nai':['https://share.google/2Lnl7RGj8BJkK2qx6','On Google','Find it'],vidhi:['https://vidhilegalpolicy.in/research/holding-healthcare-providers-accountable-consumer-civil-and-criminal-mechanisms/','On Vidhi’s website','Read it'],zbrain:['https://zbrain.ai/','zbrain.ai'],xplr:['https://www.thehackettgroup.com/ai-xplr/','thehackettgroup.com']};
+const LIVE={hum:['https://humbyanam.in/','humbyanam.in'],uvvis:['https://www.uvvisindia.com/','uvvisindia.com'],squirrel:['https://squirreledu.co/','squirreledu.co'],'remindful-care':['https://www.remindfulcare.com/','remindfulcare.com'],remindful:['https://www.remindfulcare.com/','remindfulcare.com'],'the-nai':['https://share.google/2Lnl7RGj8BJkK2qx6','On Google','Find it'],vidhi:['https://vidhilegalpolicy.in/research/holding-healthcare-providers-accountable-consumer-civil-and-criminal-mechanisms/','On Vidhi’s website','Read it'],zbrain:['https://zbrain.ai/','zbrain.ai'],xplr:['https://www.thehackettgroup.com/ai-xplr/','thehackettgroup.com']};
 /* the brand and the app are one job in two parts */
 const KIN={'remindful-care':['remindful','The brand is half of it. The app is the other half.','See the app'],remindful:['remindful-care','The app has a brand behind it, with its own light.','See the brand']};
 const HELLO={h:'Say {hello}',lede:'I’m free from January 2027. A messy paragraph is fine. So is one line.',mail:'projects.vivekvikramsingh@gmail.com',behance:'https://www.behance.net/vivekvikramsingh',linkedin:'https://www.linkedin.com/in/vivek-vikram-singhh-448014167',
@@ -445,9 +469,9 @@ const RESULTS=[
  ['Squirrel','A money app for a platform used by 80,000+ children in about 100 schools.','squirrel'],
  ['Ranbhoomi','Won at DNA Paris, sells on Amazon, and has shipped to Australia and Mexico.','ranbhoomi'],
  ['UV-VIS and Spectrum','Two complete brands, now running through their spaces and devices.','uvvis'],
- ['Hum Chikankari','A website, branding and packaging that help it sell to people further away.',''],
+ ['Hum Chikankari','A website, branding and packaging that help it sell to people further away.','hum'],
  ['The Nai and Company','Its own product range, branded and kept consistent, right through to the space.','the-nai'],
  ['Vidhi','Crucial legal data, told with clarity through charts and stories.','vidhi']];
 /* the order everything appears in, on the reel, in the list and under "Next" */
-const ORDER='remindful-care the-nai uvvis spectrum deerupt rise-up-baby pop-the-bubble vidhi aciar subtleties-of-crime ranbhoomi apocalyptica zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting'.split(' ');
+const ORDER='remindful-care the-nai hum uvvis spectrum deerupt rise-up-baby pop-the-bubble vidhi aciar subtleties-of-crime ranbhoomi apocalyptica zbrain xplr ce-agent mdm-copilot crestos loom cipherstar squirrel remindful chaperone watchtower-onboarding advanced-hunting'.split(' ');
 PROJECTS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));

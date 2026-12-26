@@ -790,6 +790,13 @@ body{--fm:#38383d;--fe:#1c1c20;--num:#6c6c72;--blue:#2447d8;--spd:#c4bab0;--red:
  .cats button,.fil button{transition:opacity .25s,color .25s}
 }
 @media(prefers-reduced-motion:reduce){#cur b{transition:none}}
+
+/* a brand in clear parts: a small label over each, colours shown in the amounts they are used, and posts as cards on a quiet frame */
+.stl .c>.m.dim{grid-column:1/-1;margin-bottom:-6px}
+.pal{display:flex;gap:0;padding:0}.pal li{flex:var(--w) 1 0;min-width:108px;height:clamp(190px,21vw,400px);background:var(--c);color:var(--k);padding:clamp(14px,1.4vw,26px);display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-size:14px;line-height:1.3}.pal b{font-weight:500}.pal span{opacity:.75}
+.gal.frm{gap:0}.frm .gr:not(.one){box-sizing:border-box;aspect-ratio:auto;background:var(--f);padding:clamp(28px,5.4vw,104px);gap:clamp(14px,2.2vw,42px)}.frm .gr:not(.one) .pc{flex:none;aspect-ratio:var(--a);border-radius:clamp(8px,.9vw,16px);box-shadow:0 1px 2px rgb(16 17 35/.05),0 14px 34px -10px rgb(16 17 35/.2)}.frm .gr:not(.one) .cr{border-radius:inherit}
+@media(max-width:760px){.pal{flex-direction:column}.pal li{flex:none;min-width:0;height:calc(34px + var(--w)*2.1px);flex-direction:row;justify-content:space-between;align-items:flex-end;padding:12px 20px}
+.stl+.gal.frm .gr:has(>.gc:nth-child(3)){padding:28px 20px 40px;gap:14px;scroll-padding-left:20px}.stl+.gal.frm .gr:has(>.gc:nth-child(3))>.gc{height:auto;width:68vw;max-width:300px}.stl+.gal.frm .gr:has(>.gc:nth-child(3)) .pc{height:auto;width:100%}}
 </style>
 </head>
 <body>
@@ -814,6 +821,6 @@ body{--fm:#38383d;--fe:#1c1c20;--num:#6c6c72;--blue:#2447d8;--spd:#c4bab0;--red:
 <div id="guide" role="status" hidden></div>
 <dialog id="menu" aria-label="Menu"></dialog>
 <dialog id="zoom" aria-label="Larger picture"><p class="m zn"></p><img alt=""><button class="btn">Close</button><button class="pv" aria-label="Previous picture"><svg class="ar" viewBox="0 0 46 24" aria-hidden="true"><path d="M2 13C14 9 28 15 43 12M32 3L44 12L33 22"/></svg></button><button class="nx" aria-label="Next picture"><svg class="ar" viewBox="0 0 46 24" aria-hidden="true"><path d="M2 13C14 9 28 15 43 12M32 3L44 12L33 22"/></svg></button></dialog>
-<script src="/app.js?v=198b548086"></script>
+<script src="/app.js?v=5a28fd5455"></script>
 </body>
 </html>

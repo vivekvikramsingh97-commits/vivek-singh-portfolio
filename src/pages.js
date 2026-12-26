@@ -66,7 +66,7 @@ const film=(()=>{const V={};let L=[],io=null;
  const put=e=>{const n=e.dataset.film,v=V[n]||(V[n]=make(n));if(v.parentNode!=e)e.append(v);return v};
  const front=e=>{const i=e.closest('.it');return!i||i.classList.contains('act')};
  const sync=()=>L.forEach(e=>{if(front(e)){const v=put(e);if(e.seen&&!document.documentElement.classList.contains('loading'))v.play().catch(()=>{});else v.pause();if(v.readyState>3)next(v)}else{const v=e.querySelector('video');if(v)v.pause()}});
- const wire=()=>{if(io)io.disconnect();L=[];for(const n in V){V[n].pause();if(/^(remindful-care|the-nai)-loop$/.test(n)&&V[n].currentTime)V[n].currentTime=0}/* these two tell a story, so they start over on every page */if(still||(navigator.connection&&navigator.connection.saveData))return;
+ const wire=()=>{if(io)io.disconnect();L=[];for(const n in V){V[n].pause();if(/^(remindful-care|the-nai|hum)-loop$/.test(n)&&V[n].currentTime)V[n].currentTime=0}/* these tell a story, so they start over on every page */if(still||(navigator.connection&&navigator.connection.saveData))return;
   L=[...document.querySelectorAll('#page .film')];if(!L.length)return;
   io=new IntersectionObserver(l=>{l.forEach(x=>x.target.seen=x.isIntersecting);sync()},{threshold:.05});
   L.forEach(e=>{if(V[e.dataset.film]||!e.closest('.it'))put(e);io.observe(e)})};
@@ -108,12 +108,12 @@ const ROWS={
  ranbhoomi:[['x_rb_board-top',['x_rb_divyastra','x_rb_board-stand']],['x_rb_card-close'],['x_rb_cards-green','x_rb_box-open']],
  apocalyptica:[['x_ap_players'],['x_ap_box','img_27-107']]};
 const ratio=x=>{if(x.sk)return 1.72;const[w,h]=DIM[x.n],c=x.c||[0,0,1,1];return w*(c[2]-c[0])/(h*(c[3]-c[1]))};
-function gallery(p,l,R0){
+function gallery(p,l,R0,fr){
  const by={};l.forEach(x=>by[x.n]=x);
  const rows=(R0||ROWS[p.id]||[]).map(r=>r.map(y=>[].concat(y).map(n=>{const x=by[n];if(!x)throw Error(p.id+': no picture '+n);delete by[n];return x})));
  Object.values(by).forEach(x=>rows.push([[x]]));
  const R=y=>1/y.reduce((s,x)=>s+1/ratio(x),0);
- return`<section class="s ${p.dark?'dk':'white'} gal">${rows.map(r=>`<div class="gr${r.length>1?'':' one'}" style="--r:${r.reduce((s,y)=>s+R(y),0).toFixed(4)}">${r.map(y=>`<div class="gc${y.length>1?' st':''}" style="--w:${R(y).toFixed(4)};--s:${y.reduce((s,x)=>s+ratio(x),0).toFixed(3)}">${y.map(x=>{const c=x.c||[0,0,1,1],w=c[2]-c[0],h=c[3]-c[1],a=ratio(x).toFixed(4);return`<div class="pc" style="--a:${a};--b:${(1/ratio(x)).toFixed(4)}"><button class="cr im" data-zoom="${x.n}" aria-label="See it larger: ${esc(x.alt)}"><img src="${src(x.n)}" alt="${esc(x.alt)}" loading="lazy" decoding="async" style="width:${100/w}%;height:${100/h}%;left:${-c[0]/w*100}%;top:${-c[1]/h*100}%"></button></div>`}).join('')}</div>`).join('')}</div>`).join('')}</section>`}
+ return`<section class="s ${p.dark?'dk':'white'} gal${fr?' frm':''}"${fr?` style="--f:${fr}"`:''}>${rows.map(r=>`<div class="gr${r.length>1?'':' one'}" style="--r:${r.reduce((s,y)=>s+R(y),0).toFixed(4)}">${r.map(y=>`<div class="gc${y.length>1?' st':''}" style="--w:${R(y).toFixed(4)};--s:${y.reduce((s,x)=>s+ratio(x),0).toFixed(3)}">${y.map(x=>{const c=x.c||[0,0,1,1],w=c[2]-c[0],h=c[3]-c[1],a=ratio(x).toFixed(4);return`<div class="pc" style="--a:${a};--b:${(1/ratio(x)).toFixed(4)}"><button class="cr im" data-zoom="${x.n}" aria-label="See it larger: ${esc(x.alt)}"><img src="${src(x.n)}" alt="${esc(x.alt)}" loading="lazy" decoding="async" style="width:${100/w}%;height:${100/h}%;left:${-c[0]/w*100}%;top:${-c[1]/h*100}%"></button></div>`}).join('')}</div>`).join('')}</div>`).join('')}</section>`}
 /* every ending points at what comes next */
 const ARROW='<svg class="arr" viewBox="0 0 240 62" aria-hidden="true"><path pathLength="1" d="M4 38C44 16 96 14 116 32C130 47 108 58 104 42C100 24 150 26 232 32"/><path pathLength="1" d="M206 10L235 32L209 55"/></svg>';
 const onward=(href,label,name,note,shot,tone)=>`<section class="s ${tone} nxt"><a class="r" href="${href}">${HR}<div class="rail"><p class="m">${label}</p><h2 class="T">${name}</h2>${ARROW}${note?`<p class="n">${note}</p>`:''}</div><div class="hp px">${shot}</div>${LINE}</a></section>`;
