@@ -310,8 +310,8 @@ h1 cite{font-size:clamp(22px,1.9vw,36px)!important}
 @media(min-width:761px) and (max-width:1250px){.alt a{font-size:clamp(12px,1.33vw,16px);overflow-wrap:normal;white-space:nowrap}}
 /* a hand-drawn pointer */
 .cray{margin-top:8px;font:400 clamp(26px,2.15vw,40px)/1 "Reenie Beanie",cursive;letter-spacing:.005em;color:#d92f1c;-webkit-text-stroke:.55px currentColor;filter:url(#wax);text-wrap:balance}
-.tap{text-underline-offset:5px}#cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:3px 9px 4px;background:#fffdf9;color:#1d1a15;font:400 23px/1 "Reenie Beanie",cursive;white-space:nowrap;opacity:0;transition:opacity .25s}#cur.on{opacity:1}
-@media(hover:hover) and (pointer:fine){html{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2232%22%20viewBox%3D%220%200%2030%2032%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%203C5%2010%205%2017%206%2025C8%2023%2010%2020%2012%2018C14%2022%2015%2025%2018%2029C19%2028%2021%2028%2022%2026C20%2023%2018%2020%2017%2016C20%2016%2022%2016%2025%2015C18%2011%2011%207%204%203z%22%20fill%3D%22%23fff%22%20stroke%3D%22%231d1a15%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M3%202C5%2011%204%2018%206%2026M5%204C11%208%2019%2012%2026%2015%22%20fill%3D%22none%22%20stroke%3D%22%231d1a15%22%20stroke-width%3D%221.1%22/%3E%3C/svg%3E") 4 3,auto}:is(a,button,.it,#load,#guide):not(.cr){cursor:inherit}.tap{display:none!important}}
+.tap{text-underline-offset:5px}
+@media(hover:hover) and (pointer:fine){.tap{display:none!important}}
 @media(min-width:1000px){.hey{display:flex;align-items:baseline;gap:.42em;white-space:nowrap}.cray{margin:0;font-size:clamp(19px,1.9vw,38px)}}
 @media(max-width:699px){.cray{font-size:min(23px,6.1vw);margin-top:9px}#offer .row a{padding:0 20px!important}}
 @media(min-width:1000px){#hint{justify-content:center;translate:0 -50%}}
@@ -647,7 +647,6 @@ body{--fm:#38383d;--fe:#1c1c20;--num:#6c6c72;--blue:#2447d8;--spd:#c4bab0;--red:
 /* ---------------- finishing touches, both sides ---------------- */
 /* all at once: the concept tag sits beside the name, so every row lines up. the one you point at stays bright */
 @media(min-width:761px){.gi a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}.gi a>:is(.px,p){grid-column:1/-1}.gi .ck{grid-row:2;grid-column:2;margin:0;opacity:.8}}
-@media(hover:hover) and (pointer:fine){.gi .px{transition:opacity .4s}.gi:has(a:hover) a:not(:hover) .px{opacity:.45}}
 /* bigger voices: the opening line of a project, a kind word, the last question */
 .say.ov>.r.one>.c>.L,.themed .say.ov .L{font-size:clamp(23px,2.5vw,46px);line-height:1.24;letter-spacing:-.028em;max-width:25em;font-weight:400}
 .ux .say.ov .L{font-size:clamp(25px,2.35vw,40px)!important;max-width:22em}
@@ -777,6 +776,22 @@ body{--fm:#38383d;--fe:#1c1c20;--num:#6c6c72;--blue:#2447d8;--spd:#c4bab0;--red:
 .prz{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,3.6vw,68px) var(--gap);padding:0}.prz li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);padding-top:18px}.prz .L{max-width:19em;margin-bottom:auto;padding-bottom:16px}
 .kl{margin-top:20px}.kin a{display:grid;grid-template-columns:1fr 1fr;color:inherit;text-decoration:none}.kin .px{aspect-ratio:3/2;overflow:hidden;position:relative}.kin .px img{width:100%;height:100%;object-fit:cover;display:block;transition:scale 1s cubic-bezier(.2,.75,.2,1)}.kin a:hover img{scale:1.03}.kin .c{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:26px;padding:var(--mid) var(--in)}.kin .T{max-width:9em}.kin .btn{position:static}
 @media(max-width:760px){.prz,.kin a{grid-template-columns:minmax(0,1fr)}}
+
+/* ================ pointer and hover ================
+   three rules. a picture grows a little inside its frame. a text link draws its underline. a button fills with colour. nothing else on the page moves or fades */
+#cur{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:0;height:0}
+#cur b{position:absolute;left:-48px;top:-48px;width:96px;height:96px;border-radius:50%;display:grid;place-content:center;text-align:center;padding:0 14px;background:#1d1a15;color:#fdf6ee;box-shadow:0 0 0 1.5px #fdf6ee;font:400 25px/.82 "Reenie Beanie",cursive;letter-spacing:.01em;scale:0;opacity:0;transition:scale .38s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.dot #cur b{scale:1;opacity:1}#cur.dn b{scale:.86!important;transition-duration:.12s}.dark #cur b{background:#fdf6ee;color:#1d1a15;box-shadow:0 0 0 1.5px #1d1a15}
+@media(hover:hover) and (pointer:fine){
+ a,button,summary,.it,#load,#guide{cursor:pointer}.dot,.dot *{cursor:none!important}
+ .pic i img,.it.act .px>*{transition:opacity .7s,scale .9s cubic-bezier(.2,.75,.2,1)}.pic:hover i img{scale:1.04}
+ .gal .im img,.scopes .px img,.kin .px img,.gi .px :is(img,svg){transition:scale .9s cubic-bezier(.2,.75,.2,1)}.gal .im:hover img,:is(.scopes,.kin,.gi) a:hover .px img{scale:1.03!important}
+ .bar nav a:not(.lamp),.foot-b nav a,.lnk{text-decoration-color:transparent;text-decoration-line:underline;text-underline-offset:5px;text-decoration-thickness:1.5px;transition:text-decoration-color .25s,color .25s}
+ .bar nav a:is(:hover,[aria-current]),.foot-b nav a:hover{text-decoration-color:currentColor}.lnk{text-decoration-color:currentColor}.lnk:hover{color:var(--hot)}
+ .btn,.kinds button,.row :is(button,a){transition:background-color .25s,color .25s,border-color .25s}
+ .cats button,.fil button{transition:opacity .25s,color .25s}
+}
+@media(prefers-reduced-motion:reduce){#cur b{transition:none}}
 </style>
 </head>
 <body>
@@ -1466,13 +1481,17 @@ $('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close
 if(!REAL)document.querySelectorAll('.bar a[href^="/"],#offer a').forEach(a=>a.setAttribute('href','#'+a.getAttribute('href')));
 foot();$('birds').innerHTML=bird(1)+bird(2);
 
-/* over a picture you can open, two small words sit next to the pointer */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('cur');let x=0,y=0,on=false,wait=0;c.textContent='look inside';
- const at=()=>{c.style.transform=`translate3d(${x>innerWidth-130?x-104:x+20}px,${y>innerHeight-60?y-40:y+20}px,0)`};
- const see=t=>{const v=!!(t&&t.closest&&t.closest('.it.act,.pic,.nxt .hp,.gi .px'))&&!document.querySelector('dialog[open]');if(v!=on){on=v;c.classList.toggle('on',v)}};
- addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;x=e.clientX;y=e.clientY;at();see(e.target)},{passive:true});
+/* the pointer: an ordinary arrow and hand everywhere. over a picture it becomes one ink dot that says, in my handwriting, what a click will do */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('cur'),W=[['.it.act,.pic,.nxt .hp,.gi .px,.kin .px,.scopes .px:not(.mt)','look inside'],['.it:not(.act)','next one'],['[data-zoom]','look closer'],['#grab','pull me']];
+ let x=0,y=0,X=0,Y=0,word='',raf=0,wait=0,last=0;c.innerHTML='<b></b>';const w=c.firstChild;
+ const put=()=>c.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`;
+ const move=t=>{const k=still?1:1-Math.exp(-Math.min(60,t-last)/42);last=t;X+=(x-X)*k;Y+=(y-Y)*k;put();raf=word||Math.hypot(x-X,y-Y)>.3?requestAnimationFrame(move):0};
+ const go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(move)}};
+ const see=t=>{const h=t&&t.closest&&!document.querySelector('dialog[open]')&&!document.documentElement.classList.contains('loading')?W.find(([q])=>t.closest(q)):null,v=h?h[1]:'';if(v==word)return;if(v&&!word){X=x;Y=y;put()}word=v;if(v)w.textContent=v;document.documentElement.classList.toggle('dot',!!v);if(v)go()};
+ addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;x=e.clientX;y=e.clientY;see(e.target);if(word)go()},{passive:true});
+ addEventListener('pointerdown',()=>c.classList.add('dn'),{passive:true});['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>c.classList.remove('dn'),{passive:true}));
  const again=()=>{if(!wait)wait=setTimeout(()=>{wait=0;see(document.elementFromPoint(x,y))},90)};
- addEventListener('scroll',again,{passive:true});addEventListener('popstate',()=>{see(null);setTimeout(again,900)});document.documentElement.addEventListener('pointerleave',()=>see(null))}
+ addEventListener('click',()=>setTimeout(again,60));addEventListener('scroll',again,{passive:true});addEventListener('popstate',()=>{see(null);setTimeout(again,900)});document.documentElement.addEventListener('pointerleave',()=>see(null));addEventListener('blur',()=>see(null))}
 
 /* every project page wears its own colours, footer included */
 /* in the dark, a project's accent is whichever of its own colours still reads well */

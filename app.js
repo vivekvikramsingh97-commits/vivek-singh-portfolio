@@ -664,13 +664,17 @@ $('menu').innerHTML=`<div class="mh"><b>Vivek Singh</b><button class="btn">Close
 if(!REAL)document.querySelectorAll('.bar a[href^="/"],#offer a').forEach(a=>a.setAttribute('href','#'+a.getAttribute('href')));
 foot();$('birds').innerHTML=bird(1)+bird(2);
 
-/* over a picture you can open, two small words sit next to the pointer */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('cur');let x=0,y=0,on=false,wait=0;c.textContent='look inside';
- const at=()=>{c.style.transform=`translate3d(${x>innerWidth-130?x-104:x+20}px,${y>innerHeight-60?y-40:y+20}px,0)`};
- const see=t=>{const v=!!(t&&t.closest&&t.closest('.it.act,.pic,.nxt .hp,.gi .px'))&&!document.querySelector('dialog[open]');if(v!=on){on=v;c.classList.toggle('on',v)}};
- addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;x=e.clientX;y=e.clientY;at();see(e.target)},{passive:true});
+/* the pointer: an ordinary arrow and hand everywhere. over a picture it becomes one ink dot that says, in my handwriting, what a click will do */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('cur'),W=[['.it.act,.pic,.nxt .hp,.gi .px,.kin .px,.scopes .px:not(.mt)','look inside'],['.it:not(.act)','next one'],['[data-zoom]','look closer'],['#grab','pull me']];
+ let x=0,y=0,X=0,Y=0,word='',raf=0,wait=0,last=0;c.innerHTML='<b></b>';const w=c.firstChild;
+ const put=()=>c.style.transform=`translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,0)`;
+ const move=t=>{const k=still?1:1-Math.exp(-Math.min(60,t-last)/42);last=t;X+=(x-X)*k;Y+=(y-Y)*k;put();raf=word||Math.hypot(x-X,y-Y)>.3?requestAnimationFrame(move):0};
+ const go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(move)}};
+ const see=t=>{const h=t&&t.closest&&!document.querySelector('dialog[open]')&&!document.documentElement.classList.contains('loading')?W.find(([q])=>t.closest(q)):null,v=h?h[1]:'';if(v==word)return;if(v&&!word){X=x;Y=y;put()}word=v;if(v)w.textContent=v;document.documentElement.classList.toggle('dot',!!v);if(v)go()};
+ addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;x=e.clientX;y=e.clientY;see(e.target);if(word)go()},{passive:true});
+ addEventListener('pointerdown',()=>c.classList.add('dn'),{passive:true});['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>c.classList.remove('dn'),{passive:true}));
  const again=()=>{if(!wait)wait=setTimeout(()=>{wait=0;see(document.elementFromPoint(x,y))},90)};
- addEventListener('scroll',again,{passive:true});addEventListener('popstate',()=>{see(null);setTimeout(again,900)});document.documentElement.addEventListener('pointerleave',()=>see(null))}
+ addEventListener('click',()=>setTimeout(again,60));addEventListener('scroll',again,{passive:true});addEventListener('popstate',()=>{see(null);setTimeout(again,900)});document.documentElement.addEventListener('pointerleave',()=>see(null));addEventListener('blur',()=>see(null))}
 
 /* every project page wears its own colours, footer included */
 /* in the dark, a project's accent is whichever of its own colours still reads well */

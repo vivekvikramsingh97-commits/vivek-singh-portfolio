@@ -54,7 +54,6 @@ body{--fm:#38383d;--fe:#1c1c20;--num:#6c6c72;--blue:#2447d8;--spd:#c4bab0;--red:
 /* ---------------- finishing touches, both sides ---------------- */
 /* all at once: the concept tag sits beside the name, so every row lines up. the one you point at stays bright */
 @media(min-width:761px){.gi a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline}.gi a>:is(.px,p){grid-column:1/-1}.gi .ck{grid-row:2;grid-column:2;margin:0;opacity:.8}}
-@media(hover:hover) and (pointer:fine){.gi .px{transition:opacity .4s}.gi:has(a:hover) a:not(:hover) .px{opacity:.45}}
 /* bigger voices: the opening line of a project, a kind word, the last question */
 .say.ov>.r.one>.c>.L,.themed .say.ov .L{font-size:clamp(23px,2.5vw,46px);line-height:1.24;letter-spacing:-.028em;max-width:25em;font-weight:400}
 .ux .say.ov .L{font-size:clamp(25px,2.35vw,40px)!important;max-width:22em}
